@@ -61,7 +61,7 @@ function parseJson(text: string): Row[] | null {
 const COLUMNS: Record<string, string[]> = {
   command: ['processcommandline', 'commandline', 'processcommandlinetext', 'eventdatacommandline', 'cmdline', 'command', 'cmd'],
   image: ['newprocessname', 'image', 'processexecutable', 'folderpath', 'imagefilename', 'processpath', 'exe', 'processname', 'filename'],
-  parentImage: ['parentimage', 'parentprocessname', 'creatorprocessname', 'initiatingprocessfolderpath', 'processparentexecutable', 'parentbasefilename'],
+  parentImage: ['parentimage', 'parentprocessname', 'creatorprocessname', 'initiatingprocessfolderpath', 'processparentexecutable', 'parentbasefilename', 'initiatingprocessfilename'],
   parentCommand: ['parentcommandline', 'initiatingprocesscommandline', 'processparentcommandline'],
   original: ['originalfilename', 'processversioninfooriginalfilename', 'processpeoriginalfilename'],
   script: ['scriptblocktext', 'powershellfilescriptblocktext'],

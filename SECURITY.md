@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Please use [private vulnerability reporting](https://github.com/cybrintl/huntdeck/security/advisories/new) and not a public issue. If that page is not available to you, open an issue that asks for a private contact and leave out the details. Only the newest release gets fixes.
+Please use [private vulnerability reporting](https://github.com/Var5h1l/HuntDeck/security/advisories/new) and not a public issue. If that page is not available to you, open an issue that asks for a private contact and leave out the details. Only the newest release gets fixes.
 
 ## What HuntDeck protects
 
