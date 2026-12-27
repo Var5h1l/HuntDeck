@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A page with every attacker command that no public Sigma rule matches, by program, with its age and the nearest rule.
+
 ## 2.0.1
 
 - An alert that names the parent program without its folder now uses it.

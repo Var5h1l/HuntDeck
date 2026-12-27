@@ -11,6 +11,15 @@ export const longDate = (iso: string): string => new Date(`${iso}T00:00:00Z`)
 export const list = (items: string[]): string =>
   items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 
+/** Time since a date in words, rounded down. */
+export function age(from: string, today: string): string {
+  const days = Math.max(0, Math.floor((Date.parse(today) - Date.parse(from)) / 86_400_000))
+  const [a, b] = [new Date(from), new Date(today)]
+  const months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() - (b.getUTCDate() < a.getUTCDate() ? 1 : 0)
+  const [n, unit] = months < 2 ? [days, 'day'] : months < 24 ? [months, 'month'] : [Math.floor(months / 12), 'year']
+  return n ? `${n} ${plural(n, unit)} ago` : 'today'
+}
+
 /** Stable choice between equivalent phrasings, so a rebuild never rewrites history. */
 export function pick<T>(seed: string, options: readonly T[]): T {
   let hash = 7

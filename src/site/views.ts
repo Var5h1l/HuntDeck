@@ -4,7 +4,7 @@ import { total, type Accuracy, type Counts } from '../triage/score.ts'
 import type { Baseline } from '../triage/baseline.ts'
 import { triageCard, type Seen } from './triage.ts'
 import { plainTypography } from '../editorial/style.ts'
-import { longDate, plural } from '../editorial/words.ts'
+import { age, longDate, plural } from '../editorial/words.ts'
 import { eventsFor, programOf } from '../engine/events.ts'
 import { publishedFor, type Published } from '../engine/published.ts'
 import type { Site } from '../pipeline/publish.ts'
@@ -18,7 +18,7 @@ import type { Attack, Hunt, Knowledge, ProgramNote } from '../pipeline/knowledge
 import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
 import { markdown, type Page } from './html.ts'
-import { commandRow, hunting, resultCard, ruleRow, type Saved } from './result.ts'
+import { closestRule, commandRow, hunting, resultCard, ruleRow, ruleUrl, wants, type Saved } from './result.ts'
 import { escape, icon, LABEL, MEANING, ORDER, short, type Icon } from './text.ts'
 
 export interface SiteData {
@@ -41,6 +41,8 @@ export interface SiteData {
   hunts: Record<string, Hunt>
   picks: Record<string, string>
   commit: string
+  /** The day of the last update. Ages are counted up to it. */
+  updated: string
   since: (b: Behaviour) => string | undefined
   programs: Map<string, ProgramEntry>
 }
@@ -184,7 +186,7 @@ function home(data: SiteData): Page {
   const { stats, briefs, reports, hunts, rules, queries } = data
   const roles: [title: string, text: string, links: [href: string, text: string][]][] = [
     ['I answer alerts', 'Decide faster, and leave a note that others can follow.', [['triage/', 'Check an alert'], ['connect/', 'Right-click in your SIEM'], ['logs/', 'Check a log export'], ['toolbox/', 'Decode text']]],
-    ['I hunt', 'Look for what no rule reports.', [['hunts/', `${Object.keys(hunts).length} ready-made hunts`], ['behaviors/?outcome=silent', `${stats.outcomes.silent} attacks that public rules miss`], ['programs/', 'How attackers use a tool'], ['list/', 'My hunt list']]],
+    ['I hunt', 'Look for what no rule reports.', [['hunts/', `${Object.keys(hunts).length} ready-made hunts`], ['missed/', `${stats.outcomes.silent} attacks that public rules miss`], ['programs/', 'How attackers use a tool'], ['list/', 'My hunt list']]],
     ['I write detections', 'Find the holes, then fill them.', [['my-rules/', 'Test my KQL or Sigma'], ['check/', 'Would a rule catch this?'], ['rules/', `${number(Object.keys(queries).length)} rules as tested KQL`], ['logging/', 'What my logs cannot show']]],
   ]
   return {
@@ -202,7 +204,7 @@ ${data.accuracy ? `<section><h2>Measured, not promised</h2><p>HuntDeck knows bot
 
 <section><h2>What it knows</h2><div class="stats">${([
   [stats.behaviours, 'commands that attackers ran', 'behaviors/'], [stats.reports, 'public threat reports, read daily', 'reports/'],
-  [rules.length, 'public Sigma rules', 'rules/'], [stats.outcomes.silent, 'attacker commands that none of them match', 'behaviors/?outcome=silent'],
+  [rules.length, 'public Sigma rules', 'rules/'], [stats.outcomes.silent, 'attacker commands that none of them match', 'missed/'],
 ] as [number, string, string][]).map(([n, text, href]) => `<a class="stat" href="{root}${href}"><b>${number(n)}</b><span>${text}</span></a>`).join('')}</div></section>
 
 <section class="two"><div><h2>From the blog</h2>${briefCards(briefs.slice(0, 3))}</div><div><h2>New reports</h2>${reportRows([...reports].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 4), data)}</div></section>`,
@@ -560,11 +562,50 @@ const nextPosts = (briefs: StoredBrief[], current: StoredBrief): string => {
   return others.length ? `<section><h2>More from the blog</h2>${briefCards(others)}</section>` : ''
 }
 
+const SHELLS = new Set(['cmd.exe', 'sh', 'bash', 'zsh', 'sudo'])
+const KINDS = { registry: 'Registry keys', pipe: 'Named pipes', script: 'powershell.exe', file: 'Files', command: 'Other commands' }
+
+/** Commands that no rule matches, by the program that does the work. Biggest group first, oldest command first. */
+export function missedByProgram(tracked: Behaviour[], programs: ReadonlyMap<string, unknown>): [name: string, items: Behaviour[]][] {
+  const nameOf = (b: Behaviour): string =>
+    programsOf(b).find(name => programs.has(name) && !SHELLS.has(name)) ?? b.artifact.program ?? KINDS[b.artifact.kind]
+  const missed = tracked.filter(b => b.verdict.outcome === 'silent').sort((a, b) => a.firstReported.localeCompare(b.firstReported))
+  return [...Map.groupBy(missed, nameOf)].sort(([a, x], [b, y]) => y.length - x.length || a.localeCompare(b))
+}
+
+/** Which rule came closest, and the text it wanted. */
+export function nearest({ verdict }: Pick<Behaviour, 'verdict'>, commit: string): string {
+  const name = (rule: Pick<Rule, 'path' | 'title'>): string => `<a href="${escape(ruleUrl(rule, commit))}" rel="noopener">${escape(rule.title)}</a>`
+  const rule = closestRule(verdict)
+  if (rule) return `Nearest rule: ${name(rule)}. It needs ${rule.expected.map(wants).join(', and ')}.`
+  const parent = verdict.underParent[0]
+  return parent ? `Would match only if a specific program had started it: ${name(parent)}.` : 'No public Sigma rule comes close.'
+}
+
+function missedPage({ tracked, programs, commit, updated }: SiteData): Page {
+  const groups = missedByProgram(tracked, programs)
+  const items = groups.flatMap(([, list]) => list)
+  const year = `${Number(updated.slice(0, 4)) - 1}${updated.slice(4)}`
+  const anchor = (name: string): string => (name.includes(' ') ? name.toLowerCase().replaceAll(' ', '-') : slug(name))
+  const title = (name: string): string => (programs.has(name) ? `<a href="{root}programs/${slug(name)}/">${escape(name)}</a>` : escape(name))
+  return {
+    path: 'missed/', title: 'What public rules miss', script: 'filter.js', wide: true,
+    description: `${items.length} commands from real attacks that no public Sigma rule matches, by program, with their age and the nearest rule.`,
+    body: `${heading('What public rules miss', 'Attackers used these in reported break-ins, and no public Sigma rule matches them today. You see how long ago each was first reported. Where a rule comes close, you also see which one and the text it wanted.', finder('Filter commands'))}
+<div class="stats">${([[items.length, 'attacker commands without a matching rule'], [items.filter(b => b.firstReported <= year).length, 'of them first reported more than a year ago'], [items.filter(b => closestRule(b.verdict)).length, 'have a rule that comes close']] as const).map(([n, text]) => `<div class="stat"><b>${number(n)}</b><span>${text}</span></div>`).join('')}</div>
+<p>Missed does not always mean that a rule is needed. Some of these would be too noisy to alert on, and are better hunted. Queries from Microsoft, Elastic and Splunk are not counted here. Where they exist, the page of the command lists them. <a href="{root}method/#what-missed-does-not-say">What this result does not say</a>.</p>
+<nav class="examples" aria-label="Programs with the most missed commands">${groups.filter(([, list]) => list.length > 3).map(([name, list]) => `<a class="chip" href="#${anchor(name)}">${escape(name)} ${list.length}</a>`).join('')}</nav>
+${groups.map(([name, list]) => `<section data-group id="${anchor(name)}"><h2>${title(name)} <span class="meta">${list.length} missed</span></h2><ul class="commands">${list.map(b => commandRow({
+    ...savedItem(b), id: b.id, outcome: b.verdict.outcome, source: b.reports[0]!.sourceName, date: b.firstReported, age: age(b.firstReported, updated), detail: nearest(b, commit),
+  }, '{root}')).join('')}</ul></section>`).join('\n')}`,
+  }
+}
+
 export function allPages(data: SiteData, texts: Record<string, string>): Page[] {
   const { briefs, tracked, reports } = data
   const article = (source: string): string => `<div class="article">${markdown(source)}</div>`
   return [
-    home(data), triagePage(data), ...accuracyPage(data), ...toolPages(data), ...huntPages(data), ...programPages(data), ...coveragePages(data),
+    home(data), triagePage(data), missedPage(data), ...accuracyPage(data), ...toolPages(data), ...huntPages(data), ...programPages(data), ...coveragePages(data),
     {
       path: 'briefs/', title: 'Blog', description: 'What attackers did, what normal looks like and which rules notice.',
       body: `${heading('Blog', `Published by <a href="${escape(data.site.author.url)}">${escape(data.site.author.name)}</a>. What attackers did in a recent report, what normal looks like, and which rules notice. Follow by <a href="{root}feed.xml">RSS</a>.`)}${briefCards(briefs)}`,

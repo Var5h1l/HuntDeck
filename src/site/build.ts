@@ -88,7 +88,7 @@ export async function buildSite(): Promise<void> {
   const notes = { ...knowledge.all, sigmaOnly: [...sigmaOnly] }
   const desk = openDesk({ rules: { commit, programs: corpus.programs, rules }, behaviors: library as DeskFiles['behaviors'], parts, microsoft: { queries: microsoft }, baseline, notes }, engine)
   const data: SiteData = {
-    desk, baseline, accuracy, site, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit,
+    desk, baseline, accuracy, site, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
