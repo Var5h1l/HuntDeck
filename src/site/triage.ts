@@ -41,6 +41,29 @@ ${linked ? '' : '<p class="meta">The log has no process IDs, so steps are listed
 <div class="actions"><button type="button" class="primary" data-copy="${escape(text)}">${icon('copy')}<span>Copy note for the ticket</span></button></div></article>`
 }
 
+/**
+ * The command with its known parts marked, each with the number of its explanation. A part that overlaps
+ * an earlier one stays unmarked. CSS draws the number, so a copied command holds nothing extra. Returns HTML.
+ */
+export function markParts(text: string, parts: readonly Finding[]): string {
+  let html = '', from = 0
+  const places = parts.map((part, i) => {
+    // A long piece was cut for its explanation. Here the mark runs on to the end of the word.
+    const cut = part.piece.endsWith(' ...'), start = cut ? part.piece.slice(0, -4) : part.piece
+    const at = start ? text.indexOf(start) : -1
+    return { at, piece: cut && at >= 0 ? start + /^[^\s"']*/.exec(text.slice(at + start.length))![0] : start, odd: part.odd, n: i + 1 }
+  })
+  for (const { at, piece, odd, n } of places.sort((a, b) => a.at - b.at)) {
+    if (at < from) continue
+    html += `${escape(text.slice(from, at))}<mark${odd ? ' class="odd"' : ''} data-n="${n}">${escape(piece)}</mark>`
+    from = at + piece.length
+  }
+  return html + escape(text.slice(from))
+}
+
+/** One kind of evidence under its name. The body is HTML. */
+const fact = (title: string, body: string): string => (body ? `<section class="fact"><h3>${title}</h3><div>${body}</div></section>` : '')
+
 /** One answer for one command. Every line can be traced to its source. */
 export function triageCard(result: Triage, context: TriageContext): string {
   const { artifact, normal, parent, level, reasons, matches, verdict, microsoft, decoded, parts, questions, indicators } = result
@@ -51,16 +74,15 @@ export function triageCard(result: Triage, context: TriageContext): string {
   return `<article class="card triage t-${level}" data-level="${level}"${context.id ? ` id="${context.id}"` : ''}>
 <header><b class="mark" aria-hidden="true">${MARK[level]}</b><div><h2>${HEADLINE[level]}</h2><ul>${(reasons.length ? reasons : [DETAIL[level]]).map(text => `<li>${escape(text)}</li>`).join('')}</ul></div></header>
 ${decision ? decisionLine(decision, artifact.raw) : ''}
-<pre class="command"><code>${escape(artifact.raw)}</code></pre>${parent ? `<p class="meta">Started by <code>${escape(parent)}</code></p>` : ''}
-${last ? `<h3>Decoded</h3><pre class="command"><code>${escape(short(last.text, 3000))}</code></pre>` : ''}
-<div class="triage-grid"><section><h3>What it does</h3>${parts.length
-  ? `<dl class="parts">${parts.map(part => `<div${part.odd ? ' class="odd"' : ''}><dt><code>${escape(part.piece)}</code>${part.odd ? '<span class="tag rare">Unusual</span>' : ''}</dt><dd>${escape(part.text)}${measured(part, normal?.of)}</dd></div>`).join('')}</dl>`
-  : `<p class="meta">${note ? 'No part of it stands out. The notes on the program are below.' : 'HuntDeck has no notes on this command.'}</p>`}${note ? `<details class="how"${parts.length ? '' : ' open'}><summary>What is normal for ${escape(artifact.program!)}</summary><dl class="advice"><dt>Normal</dt><dd>${escape(note.normal)}</dd><dt>Suspicious</dt><dd>${escape(note.odd)}</dd></dl></details>` : ''}</section>
-<section>${questions.length ? `<h3>Check next</h3><ul class="todo">${questions.map(text => `<li><label><input type="checkbox"><span>${escape(text)}</span></label></li>`).join('')}</ul>` : ''}</section></div>
-${seen.length ? `<h3>Seen in real attacks</h3><ul class="seen">${seen.map(({ match, item }) => `<li><span class="tag${match.same ? ' rare' : ''}">${match.same ? 'Same command' : 'Similar'}</span><div><a href="${escape(item.url)}" rel="noopener">${escape(item.title)}</a><p class="meta">${escape(item.source)}, ${longDate(item.date)}${item.more ? `, and ${item.more} more ${item.more === 1 ? 'report' : 'reports'}` : ''}. <a href="${root}behaviors/${escape(item.id)}/">Details</a></p><code>${escape(short(item.text, 200))}</code></div></li>`).join('')}</ul>` : ''}
-${rules.length || microsoft.length ? `<details class="how"><summary>${rules.length ? `${rules.length} public Sigma ${rules.length === 1 ? 'rule matches' : 'rules match'}` : 'Microsoft has KQL for this'}. Get the KQL to look for it on other computers</summary>${rules.length ? `<ul class="rules">${rules.slice(0, 8).map(rule => ruleRow(rule, commit)).join('')}</ul>` : ''}${microsoftQueries(microsoft)}</details>` : ''}
-${indicators.length ? `<details class="how"><summary>${indicators.length} ${indicators.length === 1 ? 'address, hash or CVE' : 'addresses, hashes or CVEs'}</summary><ul class="links">${indicators.map(({ type, value }) => `<li><span class="tag">${type}</span><code>${escape(defang(value))}</code></li>`).join('')}</ul></details>` : ''}
-<div class="actions">${live ? `<button type="button" class="primary" data-ticket="${escape(context.text)}">${icon('copy')}<span>Copy note for the ticket</span></button><button type="button" class="ghost" data-decide="normal">Normal here</button><button type="button" class="ghost" data-decide="bad">This was an attack</button><button type="button" class="ghost" data-link>Copy link</button>` : copyButton(context.text, 'Copy note for the ticket')}</div>
-${live ? '<form class="decide" hidden><label>Why? The next person will read this.<input name="note" maxlength="300" autocomplete="off" placeholder="Inventory script, change 4711"></label><button type="submit" class="primary">Save</button></form>' : ''}
+<div class="exhibit">${parent ? `<p class="meta"><code>${escape(parent)}</code> started</p>` : ''}<pre class="command marked"><code>${markParts(artifact.raw, parts)}</code></pre>${last ? `<p class="meta">Decoded</p><pre class="command marked"><code>${markParts(short(last.text, 3000), parts)}</code></pre>` : ''}</div>
+<div class="sides">${fact('What it does', `${parts.length
+  ? `<ol class="parts">${parts.map(part => `<li${part.odd ? ' class="odd"' : ''}><p>${escape(part.text)}${part.odd ? ' <span class="tag rare">Unusual</span>' : ''}</p><code>${escape(part.piece)}</code>${measured(part, normal?.of)}</li>`).join('')}</ol>`
+  : `<p class="meta">${note ? 'No part of it stands out. The notes on the program are below.' : 'HuntDeck has no notes on this command.'}</p>`}${note ? `<details class="how"${parts.length ? '' : ' open'}><summary>What is normal for ${escape(artifact.program!)}</summary><dl class="advice"><dt>Normal</dt><dd>${escape(note.normal)}</dd><dt>Suspicious</dt><dd>${escape(note.odd)}</dd></dl></details>` : ''}`)}
+${fact('Check next', questions.length ? `<ul class="todo">${questions.map(text => `<li><label><input type="checkbox"><span>${escape(text)}</span></label></li>`).join('')}</ul>` : '')}</div>
+${fact('Seen in real attacks', seen.length ? `<ul class="seen">${seen.map(({ match, item }) => `<li><span class="tag${match.same ? ' rare' : ''}">${match.same ? 'Same command' : 'Similar'}</span><div><a href="${escape(item.url)}" rel="noopener">${escape(item.title)}</a><p class="meta">${escape(item.source)}, ${longDate(item.date)}${item.more ? `, and ${item.more} more ${item.more === 1 ? 'report' : 'reports'}` : ''}. <a href="${root}behaviors/${escape(item.id)}/">Details</a></p><code>${escape(short(item.text, 200))}</code></div></li>`).join('')}</ul>` : '')}
+${fact('Rules', rules.length || microsoft.length ? `<details class="how"><summary>${rules.length ? `${rules.length} public Sigma ${rules.length === 1 ? 'rule matches' : 'rules match'}` : 'Microsoft has KQL for this'}. Get the KQL to look for it on other computers</summary>${rules.length ? `<ul class="rules">${rules.slice(0, 8).map(rule => ruleRow(rule, commit)).join('')}</ul>` : ''}${microsoftQueries(microsoft)}</details>` : '')}
+${fact('Indicators', indicators.length ? `<details class="how"><summary>${indicators.length} ${indicators.length === 1 ? 'address, hash or CVE' : 'addresses, hashes or CVEs'}</summary><ul class="links">${indicators.map(({ type, value }) => `<li><span class="tag">${type}</span><code>${escape(defang(value))}</code></li>`).join('')}</ul></details>` : '')}
+<div class="answer-bar"><div class="actions">${live ? `<button type="button" class="primary" data-ticket="${escape(context.text)}">${icon('copy')}<span>Copy note for the ticket</span></button><button type="button" class="ghost" data-decide="normal">Normal here</button><button type="button" class="ghost" data-decide="bad">This was an attack</button><button type="button" class="ghost" data-link>Copy link</button>` : copyButton(context.text, 'Copy note for the ticket')}</div>
+${live ? '<form class="decide" hidden><label>Why? The next person will read this.<input name="note" maxlength="300" autocomplete="off" placeholder="Inventory script, change 4711"></label><button type="submit" class="primary">Save</button></form>' : ''}</div>
 </article>`
 }

@@ -7,7 +7,7 @@ import { loadCorpus } from '../src/pipeline/corpus.ts'
 import { loadParts } from '../src/pipeline/knowledge.ts'
 import { buildBehaviours, isTracked } from '../src/pipeline/ledger.ts'
 import { loadReports } from '../src/pipeline/store.ts'
-import { triageCard } from '../src/site/triage.ts'
+import { markParts, triageCard } from '../src/site/triage.ts'
 import { zip } from '../src/site/zip.ts'
 import { readAlert, readEvents } from '../src/triage/alert.ts'
 import { ticket, triage, type Triage } from '../src/triage/assess.ts'
@@ -143,6 +143,15 @@ test('the card and the ticket escape and defang what they are given', { skip }, 
   const text = ticket(result, () => [], 'abc', '2026-01-01')
   assert.match(text, /hxxp:\/\/evil\[\.\]example/)
   assert.doesNotMatch(text, /http:\/\/evil/)
+})
+
+test('a marked command keeps its exact text and numbers each part once', () => {
+  const part = (piece: string, odd = false) => ({ piece, text: '', odd })
+  const plain = (html: string): string => html.replace(/<[^>]+>/g, '')
+  assert.equal(markParts('a -x <b> -y', [part('-x <b>', true), part('<b>'), part('-y'), part('none')]), 'a <mark class="odd" data-n="1">-x &lt;b&gt;</mark> <mark data-n="3">-y</mark>')
+  const long = `-enc ${'A'.repeat(200)}`
+  assert.equal(plain(markParts(`${long} end`, [part(`${long.slice(0, 86)} ...`)])), `${long} end`)
+  assert.match(markParts(`${long} end`, [part(`${long.slice(0, 86)} ...`)]), /A<\/mark> end$/)
 })
 
 test('the extension asks for the menu entry and nothing else', async () => {

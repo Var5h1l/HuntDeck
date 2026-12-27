@@ -91,13 +91,13 @@ export interface Row extends Saved {
   id: string; outcome: Outcome; source: string; date: string; reason?: string
   /** How long ago the date was, in words. */
   age?: string
-  /** A second line as HTML. The caller escapes it. */
+  /** A second line as HTML. The caller escapes it. Such a list has one result only, so the label is left out. */
   detail?: string
 }
 
 /** One line in a list of commands. */
 export function commandRow({ outcome, source, date, reason, age, detail, ...item }: Row, root: string): string {
-  return `<li>${pill(outcome)}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(item.raw, 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}${detail ? `<p>${detail}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}${age ? `, ${age}` : ''}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
+  return `<li>${detail === undefined ? pill(outcome) : ''}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(item.raw, 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}${detail ? `<p>${detail}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}${age ? `, ${age}` : ''}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
 }
 
 export function resultCard(artifact: Artifact, verdict: Verdict, context: CardContext): string {
