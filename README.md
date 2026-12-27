@@ -59,6 +59,7 @@ That command turns off a Microsoft Defender driver. It comes from a [2021 ransom
 - **Check your logging.** Tick the logs you collect and see what stays invisible.
 - **Run a ready-made hunt.** Eleven questions with steps and the real commands to search for.
 - **Browse 1,600+ attacker commands,** each with its result, the closest rule and the reports that mention it.
+- **See what public rules miss.** [Every attacker command without a matching rule](https://huntdeck.tech/missed/), by program, with its age and the nearest rule.
 - **Look up a program** such as certutil or rundll32: normal use, suspicious use and what attackers ran.
 - **Get KQL.** 2,300+ public rules, of which 2,100+ come as KQL for Microsoft Defender XDR, each run in Microsoft's Kusto engine before it is published. Download one, a whole search, or a file for each hunt.
 - **See rules per ATT&CK technique,** with a layer for ATT&CK Navigator.
