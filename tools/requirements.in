@@ -1,0 +1,4 @@
+# What the KQL step needs, one version per line. requirements.txt pins the rest by hash.
+# pip-compile --generate-hashes --strip-extras --pip-args "--uploaded-prior-to P7D" requirements.in
+pysigma==1.5.1
+pysigma-backend-kusto==1.0.1
