@@ -47,7 +47,7 @@ export interface Page {
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
   ['Alerts', [['triage/', 'Check an alert', 'alert'], ['logs/', 'Check my logs', 'logs'], ['connect/', 'Add to your SIEM', 'connect'], ['accuracy/', 'How often it is right', 'rules']]],
   ['Rules', [['check/', 'Rule coverage', 'check'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging'], ['rules/', 'KQL and Sigma rules', 'rules']]],
-  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library']]],
+  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library'], ['missed/', 'What rules miss', 'missed']]],
   ['Look up', [['programs/', 'Attacker tools', 'tools'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
   ['Read', [['briefs/', 'Blog', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
 ]

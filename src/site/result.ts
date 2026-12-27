@@ -1,4 +1,4 @@
-import type { Artifact, Expectation, RuleRef, Verdict } from '../engine/types.ts'
+import type { Artifact, Expectation, NearMiss, RuleRef, Verdict } from '../engine/types.ts'
 import type { Published } from '../engine/published.ts'
 import type { ProgramNote, TelemetryNote } from '../pipeline/knowledge.ts'
 import { longDate } from '../editorial/words.ts'
@@ -83,18 +83,28 @@ export const addButton = (item: Saved): string =>
 export const copyButton = (text: string, label = 'Copy'): string =>
   `<button type="button" class="ghost" data-copy="${escape(text)}">${icon('copy')}<span>${label}</span></button>`
 
-export interface Row extends Saved { id: string; outcome: Outcome; source: string; date: string; reason?: string }
+/** The rule that came closest to a command that no rule matches, if one is close enough to be worth reading. */
+export const closestRule = (verdict: Verdict): NearMiss | undefined =>
+  (verdict.hits.length || verdict.depends.length ? undefined : verdict.near.find(rule => rule.closeness >= 1))
+
+export interface Row extends Saved {
+  id: string; outcome: Outcome; source: string; date: string; reason?: string
+  /** How long ago the date was, in words. */
+  age?: string
+  /** A second line as HTML. The caller escapes it. */
+  detail?: string
+}
 
 /** One line in a list of commands. */
-export function commandRow({ outcome, source, date, reason, ...item }: Row, root: string): string {
-  return `<li>${pill(outcome)}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(item.raw, 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
+export function commandRow({ outcome, source, date, reason, age, detail, ...item }: Row, root: string): string {
+  return `<li>${pill(outcome)}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(item.raw, 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}${detail ? `<p>${detail}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}${age ? `, ${age}` : ''}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
 }
 
 export function resultCard(artifact: Artifact, verdict: Verdict, context: CardContext): string {
   const { commit, note, telemetry, full } = context
   const saved: Saved = { raw: artifact.raw, kind: artifact.kind, platform: artifact.platform, ...(artifact.program && { program: artifact.program }), ...(context.id && { id: context.id }) }
   const [first, ...more] = verdict.hits
-  const near = verdict.hits.length || verdict.depends.length ? undefined : verdict.near.find(rule => rule.closeness >= 1)
+  const near = closestRule(verdict)
   const parent = verdict.hits.length ? undefined : verdict.underParent[0]
   const advice = verdict.outcome === 'routine' ? '' : hunting(note, telemetry)
   const open = verdict.outcome === 'silent' || full
