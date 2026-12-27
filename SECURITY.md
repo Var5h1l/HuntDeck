@@ -16,7 +16,9 @@ People paste command lines from real incidents into this tool. Those can hold na
 | A copied note contains a live address | Web addresses and IP addresses in notes are defanged. |
 | The browser extension reads pages | It has one permission, for its menu entry. A test fails if more is added. |
 | A threat report contains hostile text | Reports are parsed as data. The site shows titles, links and commands, all escaped. |
-| An action or a package is replaced | Actions are pinned to a commit, packages to a hash in the lock file. Workflows get only the permissions that they need. |
+| An action or a package is replaced | Actions are pinned to a commit, npm and Python packages to a hash. Packages cannot run code when they are installed. |
+| A new version of a package is hijacked | A version has to be seven days old before the checks accept it. They also look for known malware, known holes and missing registry signatures. A person reviews each update. |
+| A bad package runs during the daily build | The job that runs packages can only read the repository. A separate job saves the data, and it installs nothing. |
 | A web page talks to a local server | The API accepts only `application/json` and sends no cross-origin headers, so a page on another site cannot use it. |
 
 ## What it does not protect against
