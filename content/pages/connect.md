@@ -12,7 +12,7 @@ It works in Chrome and Edge, on every page that lets you select text: Defender, 
 
 Then select a command, right-click and choose "Check with HuntDeck".
 
-The extension asks for one permission, to add that menu entry. It cannot read your pages. You can check that yourself, because [the whole code](https://github.com/cybrintl/huntdeck/blob/main/extension/background.js) fits on one screen. Some companies block extensions that are not in the store. Ask before you install it on a work computer.
+The extension asks for one permission, to add that menu entry. It cannot read your pages. You can check that yourself, because [the whole code](https://github.com/Var5h1l/HuntDeck/blob/main/extension/background.js) fits on one screen. Some companies block extensions that are not in the store. Ask before you install it on a work computer.
 
 ## A link, for tools that support them
 
@@ -34,11 +34,11 @@ https://huntdeck.tech/triage/#c=$CommandLine$&p=$ParentImage$
 https://huntdeck.tech/triage/#c={{value}}
 ```
 
-These two follow the vendors' documentation. They have not been tried on a live Splunk or Elastic system yet. If one needs a change, please [open an issue](https://github.com/cybrintl/huntdeck/issues).
+These two follow the vendors' documentation. They have not been tried on a live Splunk or Elastic system yet. If one needs a change, please [open an issue](https://github.com/Var5h1l/HuntDeck/issues).
 
 ## An API, for playbooks and closed networks
 
-Run HuntDeck on your own machine. It needs [Node 22](https://nodejs.org/) and no internet connection. Download the [latest release](https://github.com/cybrintl/huntdeck/releases/latest), unzip it and start it:
+Run HuntDeck on your own machine. It needs [Node 22](https://nodejs.org/) and no internet connection. Download the [latest release](https://github.com/Var5h1l/HuntDeck/releases/latest), unzip it and start it:
 
 ```text
 node huntdeck.mjs serve

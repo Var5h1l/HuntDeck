@@ -11,6 +11,9 @@ HuntDeck is free, needs no account and runs in your browser. It says whether a c
 | Have coverage audited inside your SIEM | [SOC Prime Attack Detective](https://socprime.com/attack-detective/) or [CardinalOps](https://cardinalops.com/) | They are commercial products that connect to your systems. [Check my rules](https://huntdeck.tech/my-rules/) works on KQL or Sigma files you open yourself. |
 | Browse a large catalog of rules | [detection.fyi](https://detection.fyi/) or [detections.ai](https://detections.ai/) | [Our list](https://huntdeck.tech/rules/) is smaller. It shows how many real attacker commands each rule catches. |
 | Test a script against Sigma in a build | [opseclint](https://github.com/ezekiellabs/opseclint) | It is made for scripts and pipelines. HuntDeck starts from published break-ins and keeps a record of what they showed. |
+| Understand a Linux command | [explainshell](https://explainshell.com/) | It explains shell commands from their manual pages. HuntDeck is made for Windows, and adds real attacks and rules. |
+| Decode or convert any data | [CyberChef](https://gchq.github.io/CyberChef/) | It has far more operations. [Our decoder](https://huntdeck.tech/toolbox/) undoes the encodings common in attacker commands, and the alert page does it for you. |
+| See how a Windows program can be abused | [LOLBAS](https://lolbas-project.github.io/) | It is a catalog by program. HuntDeck starts from the command you have. |
 | Collect and share hunt ideas | [HEARTH](https://github.com/THORCollective/HEARTH) | HuntDeck links to matching HEARTH hunts and adds the commands to search for. |
 
 ## What is different here
@@ -26,4 +29,4 @@ HuntDeck is free, needs no account and runs in your browser. It says whether a c
 - It knows public Sigma rules and part of Microsoft's published KQL. It cannot see what a commercial product detects.
 - Its attack collection comes from public reports, which favor Windows and ransomware.
 
-This page describes other tools as of December 2026. If something is out of date, [open an issue](https://github.com/cybrintl/huntdeck/issues).
+This page describes other tools as of December 2026. If something is out of date, [open an issue](https://github.com/Var5h1l/HuntDeck/issues).
