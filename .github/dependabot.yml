@@ -1,12 +1,22 @@
+# New versions wait a week, because a hijacked release is usually found within
+# days. Fixes for known holes do not wait. Nothing is merged without a person.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    groups: { all: { patterns: ['*'] } }
+    cooldown: { default-days: 7, semver-major-days: 30 }
+    groups: { all: { patterns: ['*'], update-types: [minor, patch] } }
+  - package-ecosystem: pip
+    directory: /tools
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7, semver-major-days: 30 }
+    groups: { all: { patterns: ['*'], update-types: [minor, patch] } }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
