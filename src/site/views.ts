@@ -157,7 +157,7 @@ function accuracyPage({ accuracy, baseline }: SiteData): Page[] {
 <li>In ${total(recordings) - recordings.serious - recordings.check} of the ${total(recordings)} recorded attacks no process is flagged. In many of them the technique runs inside a program that was already open, so it leaves no process event. In others there is a trace that HuntDeck does not flag, such as an unknown program started from the download folder.</li>
 <li>Many public rules were written after these reports. That helps the result for old attacks, and a new technique will do worse.</li>
 <li>Only Windows commands are measured. There is no picture of normal for Linux or macOS yet.</li></ul>
-<p>You can repeat the measurement with <code>npm run measure</code>. The <a href="https://github.com/cybrintl/huntdeck/blob/main/src/cli/measure.ts">code</a> and the <a href="https://github.com/cybrintl/huntdeck/tree/main/data">data</a> are public.</p></section>`,
+<p>You can repeat the measurement with <code>npm run measure</code>. The <a href="https://github.com/Var5h1l/HuntDeck/blob/main/src/cli/measure.ts">code</a> and the <a href="https://github.com/Var5h1l/HuntDeck/tree/main/data">data</a> are public.</p></section>`,
   }]
 }
 
@@ -175,7 +175,7 @@ ${desk('', '')}
 <li><strong>Real attacks.</strong> ${number(stats.behaviours)} commands from ${stats.reports} public reports. "Same command" means that only names, addresses or numbers differ.</li>
 <li><strong>Normal machines.</strong> ${number(data.baseline.starts)} process starts from ${data.baseline.machines.length} healthy Windows machines. They show which commands, folders and parent programs are ordinary.</li>
 <li><strong>Public rules.</strong> ${number(rules.length)} Sigma rules and the KQL that Microsoft publishes, evaluated against this exact command.</li>
-<li><strong>Notes.</strong> ${data.desk.parts.length} short explanations of command options, kept in <a href="https://github.com/cybrintl/huntdeck/blob/main/knowledge/parts.yml">one public file</a>. A correction is welcome.</li></ul>
+<li><strong>Notes.</strong> ${data.desk.parts.length} short explanations of command options, kept in <a href="https://github.com/Var5h1l/HuntDeck/blob/main/knowledge/parts.yml">one public file</a>. A correction is welcome.</li></ul>
 <p>Fixed rules add these up. No AI model sees your command, and the same input always gives the same answer. It never says that a command is safe, because the text alone cannot show that. See <a href="{root}accuracy/">how often it is right</a>.</p></section>`,
   }
 }

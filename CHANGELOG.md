@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+- An alert that names the parent program without its folder now uses it.
+- The site moved to huntdeck.tech, and the repository to a new account.
+- The README says plainly what HuntDeck will not do.
+
 ## 2.0.0
 
 ### Added

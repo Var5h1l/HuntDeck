@@ -76,6 +76,12 @@ test('the parent decides rules that need it', { skip }, () => {
   assert.ok(ask('cmd.exe /c whoami', 'C:\\Windows\\System32\\inetsrv\\w3wp.exe').verdict.hits.length > alone)
 })
 
+test('a parent without its folder still counts', { skip }, () => {
+  const result = ask('{"ProcessCommandLine":"cmd.exe /c whoami","InitiatingProcessFileName":"w3wp.exe"}')
+  assert.equal(result.parent, 'w3wp.exe')
+  assert.equal(result.level, 'serious')
+})
+
 test('encoded text is never called the same command', { skip }, () => {
   const encoded = (text: string): string => `powershell.exe -nop -w hidden -enc ${Buffer.from(text, 'utf16le').toString('base64')}`
   const library = [{ id: 'a', kind: 'command' as const, platform: 'windows' as const, program: 'powershell.exe', text: encoded('Invoke-Something -Address one.example'), outcome: 'fires' as const }]
