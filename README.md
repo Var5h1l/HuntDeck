@@ -174,14 +174,6 @@ data/            Reports, seen URLs and the verdict ledger
 
 Setup for your own copy is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a source, a note or a fix, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Related work
-
-[How HuntDeck compares](https://huntdeck.tech/compare/) lists other tools and when to choose them.
-
-- [HEARTH](https://github.com/THORCollective/HEARTH) collects hunt hypotheses. HuntDeck links to them where they match.
-- [TI Mindmap HUB](https://ti-mindmap-hub.com) summarizes and structures threat reports.
-- [RSigma](https://github.com/timescale/rsigma) evaluates Sigma rules against your logs. HuntDeck evaluates them against published reporting.
-
 ## Limits
 
 - Commands shown only in screenshots are missed.
