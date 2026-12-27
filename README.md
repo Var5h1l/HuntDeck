@@ -2,7 +2,9 @@
 
 You have an alert with a command line. Is it an attack, or just Windows being Windows?
 
-Paste it into HuntDeck. It knows both sides: what attackers ran in more than 330 published break-ins, and what clean Windows machines run all day. You see what each part does, how common it is, which public rules match and what to check next. Copy the note into your ticket. It runs in your browser, needs no account and sends nothing anywhere.
+Paste a command line from Windows. HuntDeck shows what each part does, whether clean machines run it, which real break-ins used it and which public rules would notice. When no rule does, it shows the nearest one and the text it wanted.
+
+It runs in your browser, needs no account and sends nothing anywhere. No AI model takes part in an answer, so the same input gives the same result.
 
 [Site](https://huntdeck.tech/) | [Blog](https://huntdeck.tech/briefs/) | [Check an alert](https://huntdeck.tech/triage/) | [Browser extension](https://huntdeck.tech/connect/) | [Guide](https://huntdeck.tech/guide/) | [How it works](https://huntdeck.tech/method/)
 
@@ -17,6 +19,30 @@ Paste it into HuntDeck. It knows both sides: what attackers ran in more than 330
 | 113 recorded attack simulations, whole logs | 67% flagged. In many of the others the attack leaves no process event |
 
 These numbers are from December 23, 2026. The current ones, with their limits, are on the [accuracy page](https://huntdeck.tech/accuracy/). CI measures them on every change.
+
+## From the command line
+
+```text
+$ npx tsx src/cli/main.ts check commands.txt
+
+SILENT       reg add "HKLM\System\CurrentControlSet\Services\WdFilter" /v "Start" /t REG_DWORD /d "4" /f
+             nearest  Security Service Disabled Via Reg.EXE, wants CommandLine contains v Start and d 4
+```
+
+That command turns off a Microsoft Defender driver. It comes from a [2021 ransomware intrusion](https://thedfirreport.com/2021/10/18/icedid-to-xinglocker-ransomware-in-24-hours/). Sigma has a rule for it, but the rule looks for `v Start` and `d 4`, and the operators put quotes around both values. Reading the report next to an ATT&CK matrix would not show that.
+
+## Why not a chatbot or a SIEM?
+
+- **A chatbot** needs your command, with its computer names, users and tokens, on someone else's server. It can also name a KQL column that does not exist. HuntDeck reads the command in your browser, and its KQL ran in Microsoft's engine before it was published.
+- **A SIEM or SOC platform** collects alerts and manages the work on them. HuntDeck does neither. It has no queue, cases, assignments or users, and it will not get them. Use it next to the tools you have.
+
+## Known limits
+
+- **Seven machines are few.** They show what clean Windows runs, not what your company runs. On the hardest of the seven, a Windows 11 client, only 40% of commands were recognized as normal. The rest mostly got "No evidence", and one was called serious.
+- **Windows first.** The library has some Linux and macOS commands, but there is no picture of normal for them.
+- **Commands only.** Cloud, identity and network logs are not covered.
+- **Administrators look like attackers.** `net group "Domain Admins" /domain` is called serious, because attackers run it. Who ran it decides.
+- **"No evidence" does not mean safe.**
 
 ## For people who answer alerts
 
@@ -41,25 +67,14 @@ These numbers are from December 23, 2026. The current ones, with their limits, a
 
 ## Run it yourself
 
-The [release](https://github.com/cybrintl/huntdeck/releases/latest) needs Node 22, no installation and no internet connection:
+The [release](https://github.com/Var5h1l/HuntDeck/releases/latest) needs Node 22, no installation and no internet connection:
 
 ```sh
 node huntdeck.mjs serve                          # the site and POST /api/triage on 127.0.0.1:8080
 node huntdeck.mjs triage --json export.csv       # for scripts. Exit code 3 means serious
 ```
 
-There is also a container image, `ghcr.io/cybrintl/huntdeck`. The [connect page](https://huntdeck.tech/connect/) describes the API, and [SECURITY.md](SECURITY.md) says what is protected and what is not.
-
-## From the command line
-
-```text
-$ npx tsx src/cli/main.ts check commands.txt
-
-SILENT       reg add "HKLM\System\CurrentControlSet\Services\WdFilter" /v "Start" /t REG_DWORD /d "4" /f
-             nearest  Security Service Disabled Via Reg.EXE, wants CommandLine contains v Start and d 4
-```
-
-That command turns off a Microsoft Defender driver. It comes from a [2021 ransomware intrusion](https://thedfirreport.com/2021/10/18/icedid-to-xinglocker-ransomware-in-24-hours/). Sigma has a rule for it, but the rule looks for `v Start` and `d 4`, and the operators put quotes around both values. Reading the report next to an ATT&CK matrix would not show that.
+There is also a container image, `ghcr.io/var5h1l/huntdeck`. The [connect page](https://huntdeck.tech/connect/) describes the API, and [SECURITY.md](SECURITY.md) says what is protected and what is not.
 
 ## The problem
 
@@ -94,6 +109,15 @@ The rest are everyday commands, depend on detail the report leaves out, or are c
 It runs on GitHub Actions and GitHub Pages. There is no server, database or paid service.
 
 ## What it will not do
+
+HuntDeck answers questions about a command. It will stay out of these areas:
+
+- **Case work:** alert queues, assignments, incidents, SLAs, users and roles.
+- **Collection:** agents, log storage, live connections to a SIEM or EDR.
+- **Threat intelligence lookups:** reputation of addresses, domains or files.
+- **AI verdicts:** no model decides a result or writes a rule or query.
+- **Accounts or telemetry.**
+- **Raw `.evtx` files:** Hayabusa and Chainsaw do that well. Export to CSV or JSON.
 
 It never generates a query, a rule or a verdict with a language model. If a report ships queries, HuntDeck names them and links to the publisher.
 
@@ -161,7 +185,6 @@ Setup for your own copy is in [docs/OPERATIONS.md](docs/OPERATIONS.md). To add a
 ## Limits
 
 - Commands shown only in screenshots are missed.
-- Cloud, identity and network rules are not evaluated yet.
 - Silent means that no public Sigma rule fires on the text. Matching queries that Microsoft publishes are listed separately. Commercial and private rules are outside the test.
 
 ## License

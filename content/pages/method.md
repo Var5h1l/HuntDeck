@@ -8,7 +8,7 @@ HuntDeck answers one question about each published threat report: if the command
 
 - **Real attacks.** The command is compared with every command in the library. Names, addresses and random strings are ignored. Shared words count more when they are rare, so `-urlcache` weighs more than `/c`. Commands with encoded text are never called the same, only similar.
 - **Rules.** All public Sigma rules are evaluated. If you name the parent program, rules that look at it are decided as well.
-- **Notes.** [One file](https://github.com/cybrintl/huntdeck/blob/main/knowledge/parts.yml) explains command options and marks the ones that are rare in normal use. A mark is dropped when at least two clean machines use the option too. Next to each note you see both counts.
+- **Notes.** [One file](https://github.com/Var5h1l/HuntDeck/blob/main/knowledge/parts.yml) explains command options and marks the ones that are rare in normal use. A mark is dropped when at least two clean machines use the option too. Next to each note you see both counts.
 - **Clean machines.** Process logs of seven Windows machines show which commands, folders, options and parent programs are ordinary. The logs come from [evtx-baseline](https://github.com/NextronSystems/evtx-baseline), a collection made to find false alarms in detection rules.
 
 The answer is "serious" in any of these cases:

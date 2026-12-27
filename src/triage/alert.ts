@@ -38,7 +38,7 @@ export function readAlert(source: string, vocabulary: Extractor): Input[] {
   const row = /^[[{]/.test(text) ? null : labelled(text)
   if (row || /^[[{]/.test(text)) {
     const { entries } = readLog(row ? JSON.stringify(row) : text)
-    if (entries.length) return entries.slice(0, 20).map(({ artifact, event }) => ({ artifact, parent: parentOf(event) || programOf(row?.ParentImage ?? row?.ParentCommandLine ?? ''), image: event.fields.Image?.[0]?.openStart ? '' : event.fields.Image?.[0]?.text ?? '' }))
+    if (entries.length) return entries.slice(0, 20).map(({ artifact, event, parent }) => ({ artifact, parent: parentOf(event) || parent || programOf(row?.ParentImage ?? row?.ParentCommandLine ?? ''), image: event.fields.Image?.[0]?.openStart ? '' : event.fields.Image?.[0]?.text ?? '' }))
   }
   const found = findCommands(vocabulary, text)
   if (text.includes('\n')) return found.slice(0, 20).map(artifact => ({ artifact, parent: '' }))
