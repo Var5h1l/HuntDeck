@@ -45,11 +45,11 @@ export interface Page {
 }
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
-  ['Alerts', [['triage/', 'Check an alert', 'alert'], ['logs/', 'Check my logs', 'logs'], ['connect/', 'Add to your SIEM', 'connect'], ['accuracy/', 'How often it is right', 'rules']]],
-  ['Rules', [['check/', 'Check a command', 'check'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging'], ['rules/', 'KQL and Sigma rules', 'rules']]],
-  ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library'], ['missed/', 'What rules miss', 'missed']]],
-  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
-  ['Read', [['briefs/', 'Blog', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
+  ['Today', [['', 'Today', 'home']]],
+  ['This week', [['week/', 'This week', 'briefs']]],
+  ['Hunts', [['hunts/', 'Ready-made hunts', 'hunts'], ['missed/', 'What rules miss', 'missed'], ['my-rules/', 'Test my rules', 'own'], ['list/', 'My hunt list', 'list']]],
+  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['behaviors/', 'Attack library', 'library'], ['rules/', 'KQL and Sigma rules', 'rules'], ['coverage/', 'ATT&CK map', 'coverage']]],
+  ['Read', [['reports/', 'Threat reports', 'reports'], ['briefs/', 'Blog', 'briefs'], ['guide/', 'Guide', 'guide']]],
 ]
 
 /** Three cards of a hand, the front one with a cursor. */
@@ -96,14 +96,14 @@ ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 <header class="deck">
 <a class="brand" href="${root}"${current('')}>${LOGO}${escape(site.name)}</a>
 <nav class="hand" aria-label="Main">
-${NAV.map(([group, items]) => `<details name="deck"${items.some(([href]) => page.path.startsWith(href)) ? ' class="here"' : ''}><summary>${group}</summary><div>${items.map(entry => item(...entry)).join('')}</div></details>`).join('')}
+${NAV.map(([group, items]) => items.length === 1 ? `<a class="pull${current(items[0]![0]) && ' here'}" href="${root}${items[0]![0]}"${current(items[0]![0])}>${group}</a>` : `<details name="deck"${items.some(([href]) => page.path.startsWith(href)) ? ' class="here"' : ''}><summary>${group}</summary><div>${items.map(entry => item(...entry)).join('')}</div></details>`).join('')}
 </nav>
 <div class="reach"><button type="button" class="find" id="find" hidden>${icon('search')}<span>Search</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button" id="theme" aria-label="Switch between light and dark" hidden>${icon('theme')}</button></div>
 </header>
 <main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
 <footer class="site">
-<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}accuracy/">Accuracy</a>, <a href="${root}compare/">How it compares</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
+<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports and the CISA list. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
 <p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
 </footer>
 </main>

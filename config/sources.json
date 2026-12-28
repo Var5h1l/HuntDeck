@@ -11,5 +11,6 @@
   { "id": "welivesecurity", "name": "ESET WeLiveSecurity", "feed": "https://www.welivesecurity.com/en/rss/feed/" },
   { "id": "sentinellabs", "name": "SentinelLABS", "feed": "https://www.sentinelone.com/labs/feed/", "paged": true },
   { "id": "checkpoint", "name": "Check Point Research", "feed": "https://research.checkpoint.com/feed/", "paged": true },
-  { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" }
+  { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" },
+  { "id": "cisa", "name": "CISA", "feed": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "only": "/cybersecurity-advisories/aa" }
 ]

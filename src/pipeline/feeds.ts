@@ -2,7 +2,11 @@ import { XMLParser } from 'fast-xml-parser'
 import { parseHTML } from 'linkedom'
 import { readFile } from 'node:fs/promises'
 
-export interface Source { id: string; name: string; feed: string; paged?: boolean }
+export interface Source {
+  id: string; name: string; feed: string; paged?: boolean
+  /** Reads only the articles whose address contains this text. */
+  only?: string
+}
 
 export interface FeedItem {
   source: string

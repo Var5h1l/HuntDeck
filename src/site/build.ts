@@ -20,12 +20,13 @@ import { loadAttack, loadHunts, loadKnowledge, loadParts, loadPicks } from '../p
 import { buildBehaviours, isTracked, summarize } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
 import { loadLedger, loadReports } from '../pipeline/store.ts'
+import { loadNews } from '../pipeline/stories.ts'
 import { layout, markdown, NAV } from './html.ts'
 import { escape } from './text.ts'
 import { allPages, queryFiles, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
-const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage']
+const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage', 'today']
 
 function feed(briefs: StoredBrief[], site: Site): string {
   const items = briefs.slice(0, 30).map(brief => {
@@ -64,12 +65,12 @@ function navigator({ attack, rules }: SiteData) {
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy, news] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
     Promise.all(['guide', 'method', 'about', 'compare', 'connect'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>), loadParts(),
     Promise.all(['manifest.json', 'background.js', 'icon-48.png', 'icon-128.png'].map(async name => ({ name, data: await readFile(`extension/${name}`) }))),
-    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined),
+    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined), loadNews(),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))
@@ -88,7 +89,7 @@ export async function buildSite(): Promise<void> {
   const notes = { ...knowledge.all, sigmaOnly: [...sigmaOnly] }
   const desk = openDesk({ rules: { commit, programs: corpus.programs, rules }, behaviors: library as DeskFiles['behaviors'], parts, microsoft: { queries: microsoft }, baseline, notes }, engine)
   const data: SiteData = {
-    desk, baseline, accuracy, site, queries, microsoft, briefs, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
+    desk, baseline, accuracy, site, queries, microsoft, briefs, news, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
