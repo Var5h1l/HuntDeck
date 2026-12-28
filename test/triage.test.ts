@@ -243,3 +243,8 @@ test('the API answers JSON, and refuses what a foreign web page could send', { s
     assert.equal((await fetch(url)).headers.get('access-control-allow-origin'), null)
   } finally { app.close(); app.closeAllConnections() }
 })
+
+test('a browser that forces dark pages leaves the light theme alone', async () => {
+  // Plain "light" lets Chromium repaint the page, and the theme button then seems to do nothing.
+  assert.match(await readFile('web/style.css', 'utf8'), /:root \{[^}]*color-scheme: only light;/)
+})
