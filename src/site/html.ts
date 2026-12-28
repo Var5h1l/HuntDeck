@@ -46,11 +46,14 @@ export interface Page {
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
   ['Alerts', [['triage/', 'Check an alert', 'alert'], ['logs/', 'Check my logs', 'logs'], ['connect/', 'Add to your SIEM', 'connect'], ['accuracy/', 'How often it is right', 'rules']]],
-  ['Rules', [['check/', 'Rule coverage', 'check'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging'], ['rules/', 'KQL and Sigma rules', 'rules']]],
+  ['Rules', [['check/', 'Check a command', 'check'], ['my-rules/', 'My rules', 'own'], ['logging/', 'My logging', 'logging'], ['rules/', 'KQL and Sigma rules', 'rules']]],
   ['Hunt', [['hunts/', 'Ready-made hunts', 'hunts'], ['list/', 'My hunt list', 'list'], ['behaviors/', 'Attack library', 'library'], ['missed/', 'What rules miss', 'missed']]],
   ['Look up', [['programs/', 'Attacker tools', 'tools'], ['coverage/', 'ATT&CK map', 'coverage'], ['toolbox/', 'Decoder', 'toolbox']]],
   ['Read', [['briefs/', 'Blog', 'briefs'], ['reports/', 'Threat reports', 'reports'], ['guide/', 'Guide', 'guide']]],
 ]
+
+/** Three cards of a hand, the front one with a cursor. */
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="5" width="14" height="20" rx="3" transform="rotate(-24 15 27)"/><rect x="9" y="5" width="14" height="20" rx="3" transform="rotate(-4 16 27)"/><g transform="rotate(16 17 27)"><rect class="front" x="10" y="5" width="14" height="20" rx="3"/><path d="M13.5 19h6"/></g></svg>'
 
 export function layout(page: Page, site: Site, assets: string): string {
   const depth = page.path === '404.html' ? null : page.path.split('/').length - 1
@@ -90,17 +93,13 @@ ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 </head>
 <body data-root="${root}"${page.bodyAttributes ? ` ${page.bodyAttributes}` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-<button type="button" class="icon-button menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Menu">${icon('menu')}</button>
-<a class="brand" href="${root}"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 24v-5h3v5zM14.5 24v-8h3v8z"/><path class="miss" d="M21 24V8h3v16z"/></svg>${escape(site.name)}</a>
-<button type="button" class="find" id="find" hidden>${icon('search')}<span>Search commands, tools, rules</span><kbd>Ctrl K</kbd></button>
-<button type="button" class="icon-button" id="theme" aria-label="Switch between light and dark" hidden>${icon('theme')}</button>
-<a class="source-link" href="${escape(site.repository)}">GitHub</a>
-</header>
-<nav class="side" id="side" aria-label="Main">
-${item('', 'Home', 'home')}
-${NAV.map(([group, items]) => `<h2 id="nav-${group.toLowerCase().replace(' ', '-')}">${group}</h2>${items.map(entry => item(...entry)).join('')}`).join('')}
+<header class="deck">
+<a class="brand" href="${root}"${current('')}>${LOGO}${escape(site.name)}</a>
+<nav class="hand" aria-label="Main">
+${NAV.map(([group, items]) => `<details name="deck"${items.some(([href]) => page.path.startsWith(href)) ? ' class="here"' : ''}><summary>${group}</summary><div>${items.map(entry => item(...entry)).join('')}</div></details>`).join('')}
 </nav>
+<div class="reach"><button type="button" class="find" id="find" hidden>${icon('search')}<span>Search</span><kbd>Ctrl K</kbd></button><button type="button" class="icon-button" id="theme" aria-label="Switch between light and dark" hidden>${icon('theme')}</button></div>
+</header>
 <main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
 <footer class="site">
@@ -108,7 +107,7 @@ ${page.body.replaceAll('{root}', root)}
 <p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
 </footer>
 </main>
-<dialog class="palette" id="palette" aria-label="Search"><label class="visually-hidden" for="palette-input">Search</label><input id="palette-input" type="search" placeholder="Try certutil, ransomware or T1003" autocomplete="off" spellcheck="false"><div id="palette-results"></div></dialog>
+<dialog class="palette" id="palette" aria-label="Search"><label class="visually-hidden" for="palette-input">Search</label><input id="palette-input" type="search" placeholder="Try certutil, ransomware or T1003" autocomplete="off" spellcheck="false"><div id="palette-results"></div><button type="button" class="ghost" id="palette-close">Close</button></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="${root}app.js?${assets}"></script>
 ${page.script ? `<script type="module" src="${root}${page.script}?${assets}"></script>` : ''}
