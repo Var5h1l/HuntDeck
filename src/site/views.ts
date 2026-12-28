@@ -169,8 +169,8 @@ function triagePage(data: SiteData): Page {
   const { stats, rules } = data
   return {
     path: 'triage/', title: 'Check an alert', script: 'triage.js', description: promise,
-    body: `${heading('Check an alert', promise)}
-${desk('', '')}
+    body: `<div class="stage">${heading('Check an alert', promise)}
+${desk('', '')}</div>
 <section id="output" aria-live="polite"></section>
 <section><h2>What you decided before</h2><p>Most alerts come back. Save your answer once and HuntDeck shows it the next time the same program runs the same command. It stays in this browser. To share it, save the file and send it to a colleague.</p><div id="memory"></div></section>
 <section><h2>Where the answer comes from</h2><ul>
@@ -191,16 +191,16 @@ function home(data: SiteData): Page {
   ]
   return {
     path: '', title: 'HuntDeck', script: 'triage.js', description: promise,
-    body: `<section class="hero"><h1>Attack, or just Windows being Windows?</h1>
+    body: `<section class="stage hero"><h1>Attack, or just Windows being Windows?</h1>
 <p class="lede">${promise} Free, no account, and nothing leaves your browser.</p>
 ${desk(ALERTS[0]![1], ALERTS[0]![2]!)}</section>
 <section id="output" aria-live="polite">${sampleCard(data)}</section>
 
-${data.accuracy ? `<section><h2>Measured, not promised</h2><p>HuntDeck knows both sides: what attackers ran in ${stats.reports} reported break-ins, and what ${data.baseline.machines.length} healthy Windows machines run all day.</p><div class="stats">${([[percent(data.accuracy.normal.normal, data.accuracy.normal), 'of normal commands recognized as normal'], [percent(data.accuracy.normal.serious, data.accuracy.normal, 2), 'of normal commands called serious by mistake'], [percent(data.accuracy.attacks.serious + data.accuracy.attacks.check, data.accuracy.attacks), 'of attacker commands flagged']] as const).map(([n, text]) => `<a class="stat" href="{root}accuracy/"><b>${n}</b><span>${text}</span></a>`).join('')}</div><p><a class="more-link" href="{root}accuracy/">How this is measured, and its limits${icon('arrow')}</a></p></section>` : ''}
+<section><h2>What do you do?</h2><div class="roles">${roles.map(([title, text, links]) => `<div class="role"><h3>${title}</h3><p>${text}</p><ul>${links.map(([href, name]) => `<li><a href="{root}${href}">${name}</a></li>`).join('')}</ul></div>`).join('')}</div></section>
 
-<section class="card strip"><div><h2>Use it where you work</h2><p>Select a command in Defender, Sentinel, Splunk or Elastic, right-click and choose "Check with HuntDeck". The browser extension is a few lines of code and cannot read your pages.</p></div><a class="button" href="{root}connect/">Set it up</a></section>
+${data.accuracy ? `<section><h2>Measured, not promised</h2><p>HuntDeck knows both sides: what attackers ran in ${stats.reports} reported break-ins, and what ${data.baseline.machines.length} healthy Windows machines run all day.</p><div class="stats">${([[percent(data.accuracy.normal.normal, data.accuracy.normal), 'of normal commands recognized as normal'], [percent(data.accuracy.normal.serious, data.accuracy.normal, 2), 'of normal commands called serious by mistake'], [percent(data.accuracy.attacks.serious + data.accuracy.attacks.check, data.accuracy.attacks), 'of attacker commands flagged']] as const).map(([n, text]) => `<a class="stat" href="{root}accuracy/"><b>${n}</b><span>${text}</span></a>`).join('')}</div><p><a class="more-link" href="{root}accuracy/">How this is measured, and its limits</a></p></section>` : ''}
 
-<section><h2>What do you do?</h2><div class="cards">${roles.map(([title, text, links]) => `<div class="card role"><h3>${title}</h3><p>${text}</p><ul>${links.map(([href, name]) => `<li><a href="{root}${href}">${name}${icon('arrow')}</a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="strip"><div><h2>Use it where you work</h2><p>Select a command in Defender, Sentinel, Splunk or Elastic, right-click and choose "Check with HuntDeck". The browser extension is a few lines of code and cannot read your pages.</p></div><a class="button" href="{root}connect/">Set it up</a></section>
 
 <section><h2>What it knows</h2><div class="stats">${([
   [stats.behaviours, 'commands that attackers ran', 'behaviors/'], [stats.reports, 'public threat reports, read daily', 'reports/'],
@@ -268,7 +268,7 @@ function reportPage(report: ReportRecord, data: SiteData): Page {
   return {
     path: `reports/${report.id}/`, title, description: `${tracked.length} commands taken from this ${report.sourceName} report and tested against public detection rules.`,
     body: `<p class="crumbs"><a href="{root}reports/">Threat reports</a> / ${escape(report.sourceName)}</p>
-<h1>${escape(title)}</h1><p class="lede">${escape(report.sourceName)}, ${longDate(report.published)}. ${link(report.url, 'Read the original report')}.</p>
+<div class="page-head"><div><h1>${escape(title)}</h1><p class="lede">${escape(report.sourceName)}, ${longDate(report.published)}. ${link(report.url, 'Read the original report')}.</p></div></div>
 ${tracked.length ? `<h2>${tally(tracked)}</h2>${split(tracked)}<div class="actions">${addAll(tracked.filter(b => b.verdict.outcome === 'silent' || b.verdict.outcome === 'depends').slice(0, 20), 'Add the missed ones to my hunt list')}</div>${commandList(tracked)}` : ''}
 ${report.queries.length ? `<h2>Queries in the report</h2><p>Written by the publisher and available in the original.</p><ul>${report.queries.map(query => `<li>${query.language}: ${escape(plainTypography(query.title))}</li>`).join('')}</ul>` : ''}
 ${files.length ? `<h2>Files mentioned</h2><ul class="plain">${files.slice(0, 40).map(b => `<li><code>${escape(b.artifact.raw)}</code></li>`).join('')}</ul>` : ''}
@@ -317,7 +317,7 @@ function programPages(data: SiteData): Page[] {
 ${heading(escape(name), `Attackers ran it in ${items.length} of the commands collected here${/\.\w{2,4}$/.test(name) ? '' : ', on Linux or macOS'}.`)}${split(items)}
 ${note ? `<div class="card">${hunting(note, data.knowledge.telemetry(items[0]!.artifact))}<p>${link(note.ref, 'Program documentation')}</p></div>` : ''}
 <h2>Commands attackers ran</h2>${commandList(items.slice(0, 40))}
-${items.length > 40 ? `<p><a class="more-link" href="{root}behaviors/?q=${encodeURIComponent(name.replace(/\.exe$/, ''))}">Search all of them${icon('arrow')}</a></p>` : ''}
+${items.length > 40 ? `<p><a class="more-link" href="{root}behaviors/?q=${encodeURIComponent(name.replace(/\.exe$/, ''))}">Search all of them</a></p>` : ''}
 ${top.length ? `<h2>Rules that catch it most often</h2><ul class="rules boxed">${top.map(({ rule, n }) => ruleRow(rule, data.commit, `Catches ${n} of these commands.`)).join('')}</ul>` : ''}`,
     }
   })]
@@ -420,7 +420,7 @@ ${heading(`${escape(technique.name)} <small>${id}</small>`, `${own.length} publi
 <p>${link(`https://attack.mitre.org/techniques/${id}/`, 'Description on attack.mitre.org')}${subs.length ? `. Includes ${subs.map(([sub, entry]) => `${escape(entry.name)} (${sub})`).join(', ')}` : ''}.</p>
 ${items.length ? `<h2>Attacker commands</h2>${commandList(items.slice(0, 15))}` : ''}
 <h2>Rules</h2><ul class="rules boxed">${own.slice(0, 20).map(rule => ruleRow(rule, commit)).join('')}</ul>
-${own.length > 20 ? `<p><a class="more-link" href="{root}rules/?technique=${id}">See all ${own.length} in the rule list${icon('arrow')}</a></p>` : ''}`,
+${own.length > 20 ? `<p><a class="more-link" href="{root}rules/?technique=${id}">See all ${own.length} in the rule list</a></p>` : ''}`,
     }
   })]
 }
@@ -595,7 +595,7 @@ function missedPage({ tracked, programs, commit, updated }: SiteData): Page {
 <div class="stats">${([[items.length, 'attacker commands without a matching rule'], [items.filter(b => b.firstReported <= year).length, 'of them first reported more than a year ago'], [items.filter(b => closestRule(b.verdict)).length, 'have a rule that comes close']] as const).map(([n, text]) => `<div class="stat"><b>${number(n)}</b><span>${text}</span></div>`).join('')}</div>
 <p>Missed does not always mean that a rule is needed. Some of these would be too noisy to alert on, and are better hunted. Queries from Microsoft, Elastic and Splunk are not counted here. Where they exist, the page of the command lists them. <a href="{root}method/#what-missed-does-not-say">What this result does not say</a>.</p>
 <nav class="examples" aria-label="Programs with the most missed commands">${groups.filter(([, list]) => list.length > 3).map(([name, list]) => `<a class="chip" href="#${anchor(name)}">${escape(name)} ${list.length}</a>`).join('')}</nav>
-${groups.map(([name, list]) => `<section data-group id="${anchor(name)}"><h2>${title(name)} <span class="meta">${list.length} missed</span></h2><ul class="commands">${list.map(b => commandRow({
+${groups.map(([name, list]) => `<section data-group id="${anchor(name)}"><h2>${title(name)} <span class="meta">${list.length} missed</span></h2><ul class="commands plainly">${list.map(b => commandRow({
     ...savedItem(b), id: b.id, outcome: b.verdict.outcome, source: b.reports[0]!.sourceName, date: b.firstReported, age: age(b.firstReported, updated), detail: nearest(b, commit),
   }, '{root}')).join('')}</ul></section>`).join('\n')}`,
   }
@@ -621,6 +621,6 @@ export function allPages(data: SiteData, texts: Record<string, string>): Page[] 
     { path: 'connect/', title: 'Add HuntDeck to your SIEM', description: 'Check a command with a right-click in Defender, Sentinel, Splunk or Elastic.', body: article(texts.connect!) },
     { path: 'compare/', title: 'How it compares', description: 'When to use HuntDeck, and when another tool is the better choice.', body: article(texts.compare!) },
     { path: 'about/', title: 'About', description: 'What HuntDeck is, what it is not, and who it depends on.', body: article(texts.about!) },
-    { path: '404.html', title: 'Not found', description: 'This page does not exist.', body: '<h1>Page not found</h1><p class="lede">This address does not exist. <a href="{root}">Go to the home page</a>.</p>' },
+    { path: '404.html', title: 'Not found', description: 'This page does not exist.', body: '<div class="page-head"><div><h1>Page not found</h1><p class="lede">This address does not exist. <a href="{root}">Go to the home page</a>.</p></div></div>' },
   ]
 }

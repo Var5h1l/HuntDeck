@@ -35,11 +35,41 @@ function branch(step: Step, cards: ReadonlyMap<Step, string>, depth = 0): string
 export function storyCard(story: Story, cards: ReadonlyMap<Step, string>, text: string): string {
   const { level, total, flagged, hosts, users, from, to, roots, linked } = story
   const list = (names: string[], one: string, many: string): string => (names.length ? `${names.length === 1 ? one : many} ${names.slice(0, 5).map(name => `<strong>${escape(name)}</strong>`).join(', ')}${names.length > 5 ? ` and ${names.length - 5} more` : ''}` : '')
-  return `<article class="card triage story t-${level}" data-level="${level}"><header><b class="mark" aria-hidden="true">${MARK[level]}</b><div><h2>${STORY[level]}</h2><p>${flagged.length ? `${flagged.length} of ${total} processes stand out` : `${total} processes, none of which stands out`}. ${[list(hosts, 'On', 'On'), list(users, 'as', 'as')].filter(Boolean).join(', ')}</p>${from ? `<p class="meta">The log covers ${escape(from)} to ${escape(to)}.</p>` : ''}${flagged.length ? '' : `<p>${BLIND}</p>`}</div></header>
+  return `<article class="triage story t-${level}" data-level="${level}"><div class="flood"><header><b class="mark" aria-hidden="true">${MARK[level]}</b><h2>${STORY[level]}</h2><div><p>${flagged.length ? `${flagged.length} of ${total} processes stand out` : `${total} processes, none of which stands out`}. ${[list(hosts, 'On', 'On'), list(users, 'as', 'as')].filter(Boolean).join(', ')}</p>${from ? `<p class="meta">The log covers ${escape(from)} to ${escape(to)}.</p>` : ''}${flagged.length ? '' : `<p>${BLIND}</p>`}</div></header></div>
 ${roots.length ? `<h3>What ran, and what started it</h3><ul class="tree">${roots.slice(0, 60).map(root => branch(root, cards)).join('')}</ul>${roots.length > 60 ? `<p class="meta">The first 60 of ${roots.length} branches are shown.</p>` : ''}` : ''}
 ${linked ? '' : '<p class="meta">The log has no process IDs, so steps are listed by time and not as a tree. Add the process ID and parent process ID columns to see who started what.</p>'}
 <div class="actions"><button type="button" class="primary" data-copy="${escape(text)}">${icon('copy')}<span>Copy note for the ticket</span></button></div></article>`
 }
+
+/**
+ * A command taken apart: one row for each known part, with its explanation beside it, and the text between
+ * them on rows of its own. A row starts and ends with whole words. All of the text stays, in order.
+ * `used` collects the parts that got a row, so a second layer does not repeat them. Returns HTML.
+ */
+export function takeApart(text: string, parts: readonly Finding[], used: Set<Finding>, of?: number): string {
+  const row = (code: string, size: number, part?: Finding): string => `<li${part ? ` class="known${part.odd ? ' odd' : ''}"` : ''}><code${size > 70 ? ' class="long"' : ''}>${code}</code>${part ? `<p>${part.odd ? '<strong>Unusual.</strong> ' : ''}${escape(part.text)}${measured(part, of)}</p>` : ''}</li>`
+  const plain = (words: string): string => (words.trim() ? row(escape(words.trim()), words.length) : '')
+  const places = parts.filter(part => !used.has(part)).map(part => {
+    // A long piece was cut for the ticket. Here it runs on to the end of the word.
+    const cut = part.piece.endsWith(' ...'), start = cut ? part.piece.slice(0, -4) : part.piece
+    const at = start ? text.indexOf(start) : -1
+    return { at, end: at + start.length + (cut && at >= 0 ? /^[^\s"']*/.exec(text.slice(at + start.length))![0].length : 0), part }
+  }).filter(place => place.at >= 0).sort((a, b) => a.at - b.at)
+  let html = '', from = 0
+  places.forEach(({ at, end, part }, i) => {
+    if (at < from) return
+    used.add(part)
+    const next = places.slice(i + 1).find(place => place.at >= end)?.at ?? text.length
+    const head = from + /\S*$/.exec(text.slice(from, at))!.index
+    const tail = Math.min(next, end + /^\S*/.exec(text.slice(end))![0].length)
+    html += plain(text.slice(from, head)) + row(`${escape(text.slice(head, at))}<mark>${escape(text.slice(at, end))}</mark>${escape(text.slice(end, tail))}`, tail - head, part)
+    from = tail
+  })
+  return html + plain(text.slice(from))
+}
+
+/** One kind of evidence under its name. The body is HTML. */
+const fact = (title: string, body: string): string => (body ? `<section class="fact"><h3>${title}</h3><div>${body}</div></section>` : '')
 
 /** One answer for one command. Every line can be traced to its source. */
 export function triageCard(result: Triage, context: TriageContext): string {
@@ -48,19 +78,25 @@ export function triageCard(result: Triage, context: TriageContext): string {
   const seen = matches.flatMap(match => { const item = context.seen(match.id); return item ? [{ match, item }] : [] })
   const rules = [...verdict.hits].sort((a, b) => Number(isAlerting(b)) - Number(isAlerting(a)))
   const last = decoded.at(-1)
-  return `<article class="card triage t-${level}" data-level="${level}"${context.id ? ` id="${context.id}"` : ''}>
-<header><b class="mark" aria-hidden="true">${MARK[level]}</b><div><h2>${HEADLINE[level]}</h2><ul>${(reasons.length ? reasons : [DETAIL[level]]).map(text => `<li>${escape(text)}</li>`).join('')}</ul></div></header>
+  const used = new Set<Finding>()
+  const taken = takeApart(artifact.raw, parts, used, normal?.of)
+  const inside = last ? takeApart(short(last.text, 3000), parts, used, normal?.of) : ''
+  const rest = parts.filter(part => !used.has(part))
+  return `<article class="triage t-${level}" data-level="${level}"${context.id ? ` id="${context.id}"` : ''}>
+<div class="flood"><header><b class="mark" aria-hidden="true">${MARK[level]}</b><h2>${HEADLINE[level]}</h2><ul>${(reasons.length ? reasons : [DETAIL[level]]).map(text => `<li>${escape(text)}</li>`).join('')}</ul></header>
+${parent ? `<p class="from"><code>${escape(parent)}</code> started</p>` : ''}<ul class="apart">${taken}</ul>
+${inside ? `<p class="from">Decoded, it says</p><ul class="apart">${inside}</ul>` : ''}
+${rest.length ? `<p class="from">It also contains</p><ul class="apart">${rest.map(part => takeApart(part.piece.replace(/ \.\.\.$/, ''), [{ ...part, piece: part.piece.replace(/ \.\.\.$/, '') }], new Set(), normal?.of)).join('')}</ul>` : ''}</div>
+<div class="evidence"><aside>
 ${decision ? decisionLine(decision, artifact.raw) : ''}
-<pre class="command"><code>${escape(artifact.raw)}</code></pre>${parent ? `<p class="meta">Started by <code>${escape(parent)}</code></p>` : ''}
-${last ? `<h3>Decoded</h3><pre class="command"><code>${escape(short(last.text, 3000))}</code></pre>` : ''}
-<div class="triage-grid"><section><h3>What it does</h3>${parts.length
-  ? `<dl class="parts">${parts.map(part => `<div${part.odd ? ' class="odd"' : ''}><dt><code>${escape(part.piece)}</code>${part.odd ? '<span class="tag rare">Unusual</span>' : ''}</dt><dd>${escape(part.text)}${measured(part, normal?.of)}</dd></div>`).join('')}</dl>`
-  : `<p class="meta">${note ? 'No part of it stands out. The notes on the program are below.' : 'HuntDeck has no notes on this command.'}</p>`}${note ? `<details class="how"${parts.length ? '' : ' open'}><summary>What is normal for ${escape(artifact.program!)}</summary><dl class="advice"><dt>Normal</dt><dd>${escape(note.normal)}</dd><dt>Suspicious</dt><dd>${escape(note.odd)}</dd></dl></details>` : ''}</section>
-<section>${questions.length ? `<h3>Check next</h3><ul class="todo">${questions.map(text => `<li><label><input type="checkbox"><span>${escape(text)}</span></label></li>`).join('')}</ul>` : ''}</section></div>
-${seen.length ? `<h3>Seen in real attacks</h3><ul class="seen">${seen.map(({ match, item }) => `<li><span class="tag${match.same ? ' rare' : ''}">${match.same ? 'Same command' : 'Similar'}</span><div><a href="${escape(item.url)}" rel="noopener">${escape(item.title)}</a><p class="meta">${escape(item.source)}, ${longDate(item.date)}${item.more ? `, and ${item.more} more ${item.more === 1 ? 'report' : 'reports'}` : ''}. <a href="${root}behaviors/${escape(item.id)}/">Details</a></p><code>${escape(short(item.text, 200))}</code></div></li>`).join('')}</ul>` : ''}
-${rules.length || microsoft.length ? `<details class="how"><summary>${rules.length ? `${rules.length} public Sigma ${rules.length === 1 ? 'rule matches' : 'rules match'}` : 'Microsoft has KQL for this'}. Get the KQL to look for it on other computers</summary>${rules.length ? `<ul class="rules">${rules.slice(0, 8).map(rule => ruleRow(rule, commit)).join('')}</ul>` : ''}${microsoftQueries(microsoft)}</details>` : ''}
-${indicators.length ? `<details class="how"><summary>${indicators.length} ${indicators.length === 1 ? 'address, hash or CVE' : 'addresses, hashes or CVEs'}</summary><ul class="links">${indicators.map(({ type, value }) => `<li><span class="tag">${type}</span><code>${escape(defang(value))}</code></li>`).join('')}</ul></details>` : ''}
+${fact('Check next', questions.length ? `<ul class="todo">${questions.map(text => `<li><label><input type="checkbox"><span>${escape(text)}</span></label></li>`).join('')}</ul>` : '')}
 <div class="actions">${live ? `<button type="button" class="primary" data-ticket="${escape(context.text)}">${icon('copy')}<span>Copy note for the ticket</span></button><button type="button" class="ghost" data-decide="normal">Normal here</button><button type="button" class="ghost" data-decide="bad">This was an attack</button><button type="button" class="ghost" data-link>Copy link</button>` : copyButton(context.text, 'Copy note for the ticket')}</div>
 ${live ? '<form class="decide" hidden><label>Why? The next person will read this.<input name="note" maxlength="300" autocomplete="off" placeholder="Inventory script, change 4711"></label><button type="submit" class="primary">Save</button></form>' : ''}
+</aside><div>
+${fact('Seen in real attacks', seen.length ? `<ul class="seen">${seen.map(({ match, item }) => `<li><span class="tag${match.same ? ' rare' : ''}">${match.same ? 'Same command' : 'Similar'}</span><div><a href="${escape(item.url)}" rel="noopener">${escape(item.title)}</a><p class="meta">${escape(item.source)}, ${longDate(item.date)}${item.more ? `, and ${item.more} more ${item.more === 1 ? 'report' : 'reports'}` : ''}. <a href="${root}behaviors/${escape(item.id)}/">Details</a></p><code>${escape(short(item.text, 200))}</code></div></li>`).join('')}</ul>` : '')}
+${fact('Rules', rules.length || microsoft.length ? `<details class="how"><summary>${rules.length ? `${rules.length} public Sigma ${rules.length === 1 ? 'rule matches' : 'rules match'}` : 'Microsoft has KQL for this'}. Get the KQL to look for it on other computers</summary>${rules.length ? `<ul class="rules">${rules.slice(0, 8).map(rule => ruleRow(rule, commit)).join('')}</ul>` : ''}${microsoftQueries(microsoft)}</details>` : '')}
+${fact('Indicators', indicators.length ? `<details class="how"><summary>${indicators.length} ${indicators.length === 1 ? 'address, hash or CVE' : 'addresses, hashes or CVEs'}</summary><ul class="links">${indicators.map(({ type, value }) => `<li><span class="tag">${type}</span><code>${escape(defang(value))}</code></li>`).join('')}</ul></details>` : '')}
+${fact('What is normal', note ? `<dl class="advice"><dt>Normal</dt><dd>${escape(note.normal)}</dd><dt>Suspicious</dt><dd>${escape(note.odd)}</dd></dl>` : parts.length ? '' : '<p class="meta">HuntDeck has no notes on this command.</p>')}
+</div></div>
 </article>`
 }
