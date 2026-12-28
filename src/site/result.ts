@@ -1,3 +1,4 @@
+import { readOnly } from '../safe.ts'
 import type { Artifact, Expectation, NearMiss, RuleRef, Verdict } from '../engine/types.ts'
 import type { Published } from '../engine/published.ts'
 import type { ProgramNote, TelemetryNote } from '../pipeline/knowledge.ts'
@@ -97,7 +98,7 @@ export interface Row extends Saved {
 
 /** One line in a list of commands. */
 export function commandRow({ outcome, source, date, reason, age, detail, ...item }: Row, root: string): string {
-  return `<li>${detail === undefined ? pill(outcome) : ''}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(item.raw, 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}${detail ? `<p>${detail}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}${age ? `, ${age}` : ''}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
+  return `<li>${detail === undefined ? pill(outcome) : ''}<div><a href="${root}behaviors/${item.id}/"><code>${escape(short(readOnly(item.raw), 170))}</code></a>${reason ? `<p>${escape(reason)}</p>` : ''}${detail ? `<p>${detail}</p>` : ''}<p class="meta">${escape(source)}, ${longDate(date)}${age ? `, ${age}` : ''}</p></div><button type="button" class="icon-button" data-add="${escape(JSON.stringify(item))}" aria-label="Add to hunt list" title="Add to hunt list">${icon('plus')}</button></li>`
 }
 
 export function resultCard(artifact: Artifact, verdict: Verdict, context: CardContext): string {

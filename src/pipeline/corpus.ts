@@ -41,7 +41,52 @@ export interface Reference {
   terms: string
 }
 
+/** A detection rule that one of the publishers added lately. A title, a date and a link, for rules of every kind. */
+export interface FreshRule { source: string; title: string; url: string; date: string; techniques: string[]; /** What it reads, in the publisher's words. */ area: string }
+
+/** How far back the list of new rules goes, counted from the newest one. */
+const FRESH_DAYS = 45
+
+const day = (value: unknown): string => (/^(\d{4})[/-](\d\d)[/-](\d\d)/.exec(value instanceof Date ? value.toISOString() : String(value ?? '')) ?? []).slice(1).join('-')
+
+/** Reads only the head of each file, because none of these rules is run. */
+async function freshRules(base: string): Promise<FreshRule[]> {
+  const out: FreshRule[] = []
+  const lists: [string, string, string, RegExp, (doc: Record<string, any>) => { title?: string; date: unknown; techniques: unknown }][] = [
+    ['sigma', 'Sigma', 'https://github.com/SigmaHQ/sigma/blob/master', /\.yml$/, doc => ({ title: doc.title, date: doc.date, techniques: doc.tags })],
+    ['elastic', 'Elastic', 'https://github.com/elastic/detection-rules/blob/main', /\.toml$/, doc => ({ title: doc.rule?.name, date: doc.metadata?.creation_date, techniques: doc.rule?.threat })],
+    ['splunk', 'Splunk', 'https://github.com/splunk/security_content/blob/develop', /\.yml$/, doc => ({ title: doc.name, date: doc.creation_date ?? doc.date, techniques: doc.tags ?? doc.mitre_attack_id })],
+  ]
+  for (const [id, source, web, extension, read] of lists) {
+    const root = path.join(base, id)
+    const folders = id === 'sigma' ? ['rules', 'rules-emerging-threats', 'rules-threat-hunting'] : id === 'elastic' ? ['rules'] : ['detections']
+    for (const folder of folders) for await (const file of walk(path.join(root, folder), extension)) {
+      if (file.includes('_deprecated')) continue
+      const text = await readFile(file, 'utf8')
+      // Parsing 8,000 files takes a while, so the date is looked for first.
+      const date = day(/^(?:creation_)?date\s*[:=]\s*['"]?(\d{4}[/-]\d\d[/-]\d\d)/m.exec(text)?.[1])
+      if (!date || date < new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10)) continue
+      try {
+        const item = read(id === 'elastic' ? parseToml(text) : parseAllDocuments(text)[0]?.toJS() ?? {})
+        const relative = path.relative(root, file)
+        if (item.title) out.push({ source, title: String(item.title).trim(), url: `${web}/${relative.split(path.sep).map(encodeURIComponent).join('/')}`, date: day(item.date) || date, techniques: techniquesIn(JSON.stringify(item.techniques ?? '')), area: areaOf(relative) })
+      } catch { /* a broken file is no news */ }
+    }
+  }
+  const newest = out.reduce((last, rule) => (rule.date > last ? rule.date : last), '')
+  return out.filter(rule => Date.parse(newest) - Date.parse(rule.date) < FRESH_DAYS * 86_400_000).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
+}
+
+const WATCHES: [RegExp, string][] = [
+  [/kubernetes|[\\/_](?:aws|azure|gcp)[\\/_]|[\\/]cloud[\\/]/i, 'Cloud'], [/okta|o365|m365|entra|identity|google_workspace/i, 'Identity and mail'], [/github|saas/i, 'SaaS'],
+  [/[\\/](?:web|webserver_generic|proxy|application)[\\/]|[\\/]web_/i, 'Web'], [/[\\/](?:network|dns|firewall|zeek)[\\/]/i, 'Network'],
+  [/windows|powershell|[\\/]win/i, 'Windows'], [/linux/i, 'Linux'], [/macos/i, 'macOS'], [/cross-platform/i, 'Several systems'],
+]
+/** What a rule watches, read from the folder it lives in. */
+export const areaOf = (file: string): string => WATCHES.find(([pattern]) => pattern.test(file))?.[1] ?? 'Other'
+
 export interface Corpus {
+  fresh: FreshRule[]
   commits: Record<string, string>
   rules: Rule[]
   references: Reference[]
@@ -223,7 +268,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
   const cached = await readFile(cacheFile, 'utf8').catch(() => null)
   if (cached) return JSON.parse(cached) as Corpus
 
-  const { rules, skipped } = await sigmaRules(path.join(base, 'sigma'))
+  const [{ rules, skipped }, fresh] = await Promise.all([sigmaRules(path.join(base, 'sigma')), freshRules(base)])
   if (rules.length < 1500) throw new Error(`only ${rules.length} Sigma rules compiled; refusing to publish verdicts`)
   const microsoft = await microsoftReferences(path.join(base, 'microsoft'))
   const references = [
@@ -232,7 +277,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
     ...await hearthReferences(path.join(base, 'hearth')),
     ...microsoft.references,
   ]
-  const corpus: Corpus = { commits, rules, references, microsoft: microsoft.queries, programs: programsIn(rules), skipped }
+  const corpus: Corpus = { commits, fresh, rules, references, microsoft: microsoft.queries, programs: programsIn(rules), skipped }
   await mkdir('.cache', { recursive: true })
   await writeFile(cacheFile, JSON.stringify(corpus))
   return corpus

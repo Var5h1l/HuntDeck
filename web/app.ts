@@ -1,7 +1,9 @@
+import { readOnly } from '../src/safe.ts'
 import type { Saved } from '../src/site/result.ts'
 import { copyButton } from '../src/site/result.ts'
 import { escape, LABEL, short } from '../src/site/text.ts'
-import { $, debounce, failed, load, matches, readList, root, toast, writeList, type Known } from './shared.ts'
+import type { Language } from '../src/engine/hunt.ts'
+import { $, copyText, debounce, failed, load, matches, readLanguage, readList, root, toast, writeLanguage, writeList, type Known } from './shared.ts'
 
 /** The frame around every page: theme, menu, search, hunt list and copy buttons. */
 const theme = $<HTMLButtonElement>('theme')
@@ -28,11 +30,30 @@ document.addEventListener('huntdeck:list', count)
 addEventListener('storage', () => document.dispatchEvent(new Event('huntdeck:list')))
 count()
 
+/** The query language someone picked once is the one they use, so every page opens with it. */
+function showLanguage(language: Language, keep = false): void {
+  if (keep) writeLanguage(language)
+  for (const tab of document.querySelectorAll<HTMLElement>('[data-lang-tab]')) tab.setAttribute('aria-pressed', String(tab.dataset.langTab === language))
+  for (const pane of document.querySelectorAll<HTMLElement>('[data-lang]')) pane.hidden = pane.dataset.lang !== language
+}
+for (const tabs of document.querySelectorAll<HTMLElement>('.langs')) tabs.hidden = false
+if (document.querySelector('.langs')) showLanguage(readLanguage())
+
 document.addEventListener('click', event => {
-  const target = (event.target as Element).closest<HTMLElement>('[data-add], [data-copy]')
+  const target = (event.target as Element).closest<HTMLElement>('[data-add], [data-copy], [data-copy-query], [data-copy-file], [data-lang-tab]')
   if (!target) return
+  if (target.dataset.langTab) { showLanguage(target.dataset.langTab as Language, true); return }
+  if (target.dataset.copyQuery !== undefined) { copyText(target.closest('.query')!.querySelector('pre')!.textContent!); return }
+  if (target.dataset.copyFile) {
+    // The text is handed over as a promise, because Safari forgets the click while the file loads.
+    const text = fetch(target.dataset.copyFile).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text() })
+    const done = typeof ClipboardItem === 'function'
+      ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(value => new Blob([value], { type: 'text/plain' })) })]) : text.then(value => navigator.clipboard.writeText(value))
+    void done.then(() => toast('Copied. Paste it into any AI chat, or into your notes.'), error => toast(failed(error)))
+    return
+  }
   if (target.dataset.copy !== undefined) {
-    void navigator.clipboard.writeText(target.dataset.copy).then(() => toast('Copied'), () => toast('The browser blocked copying. Select the text instead.'))
+    copyText(target.dataset.copy)
     return
   }
   const added = [JSON.parse(target.dataset.add!) as Saved | Saved[]].flat()
@@ -93,7 +114,7 @@ async function search(): Promise<void> {
     const pages = query ? entries.filter(entry => matches(`${entry.title} ${entry.hint}`.toLowerCase(), query)) : entries.filter(entry => entry.group === 'Pages')
     const groups = Map.groupBy(pages, entry => entry.group)
     const commands = known.filter(b => matches(b.text.toLowerCase(), query))
-    if (commands.length) groups.set('Attacker commands', commands.slice(0, 5).map(b => ({ group: '', title: short(b.text, 90), hint: LABEL[b.outcome], href: `behaviors/${b.id}/` })))
+    if (commands.length) groups.set('Attacker commands', commands.slice(0, 5).map(b => ({ group: '', title: short(readOnly(b.text), 90), hint: LABEL[b.outcome], href: `behaviors/${b.id}/` })))
     const rows = [...groups].map(([group, items]) => `<h2>${escape(group)}</h2>${items.slice(0, group === 'Pages' ? 12 : 5).map(item => `<a href="${root}${escape(item.href)}"><span>${escape(item.title)}</span><small>${escape(short(item.hint, 60))}</small></a>`).join('')}`)
     if (query) rows.push(`<h2>Keep looking</h2><a href="${root}rules/?q=${encodeURIComponent(query)}"><span>Find rules for "${escape(short(query, 40))}"</span></a><a href="${root}behaviors/?q=${encodeURIComponent(query)}"><span>Find attacks with "${escape(short(query, 40))}"</span></a>`)
     results.innerHTML = rows.join('')

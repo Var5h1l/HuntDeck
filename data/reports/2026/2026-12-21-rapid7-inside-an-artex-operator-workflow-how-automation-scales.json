@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-21-rapid7-inside-an-artex-operator-workflow-how-automation-scales",
+ "source": "rapid7",
+ "sourceName": "Rapid7",
+ "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access",
+ "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access",
+ "published": "2026-12-21",
+ "summary": "Update (December 23, 2026): Security Joes has published independent research into an exposed ARTEX operation that overlaps significantly with the findings below, including the n8n credential export of 174 records across 14 container identifiers. We recommend reading both reports together. Thanks to Ido Naor and the Security Joes team for reaching out.An offline review of an ARTEX operator’s working files shows intrusion run as a pipeline: targets in, credentials out. The techniques are familiar. What changed is how many of them one operator can keep moving at once.The most revealing file in th",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rhoE 'sk-ant-[A-Za-z0-9_-]{40,}' \\",
+   "program": "grep",
+   "section": "Search collected data for credentials and higher-value access"
+  }
+ ]
+}

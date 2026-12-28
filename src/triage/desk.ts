@@ -1,4 +1,5 @@
 import { Extractor } from '../engine/extract.ts'
+import { asRun } from '../safe.ts'
 import { Engine } from '../engine/verdict.ts'
 import type { Published } from '../engine/published.ts'
 import type { Outcome, Rule } from '../engine/types.ts'
@@ -21,7 +22,9 @@ export const DESK_FILES = ['rules', 'behaviors', 'parts', 'microsoft', 'baseline
 
 export interface OpenDesk extends Desk { baseline: Baseline; vocabulary: Extractor; commit: string; notes: DeskFiles['notes']; reportsOf(id: string): Precedent[]; item(id: string): LibraryItem | undefined }
 
-export function openDesk({ rules, behaviors, parts, microsoft, baseline, notes }: DeskFiles, engine = new Engine(rules.rules)): OpenDesk {
+export function openDesk({ rules, behaviors: stored, parts, microsoft, baseline, notes }: DeskFiles, engine = new Engine(rules.rules)): OpenDesk {
+  // The files under `api/` hold no working address.
+  const behaviors = stored.map(item => ({ ...item, text: asRun(item.text) }))
   const byId = new Map(behaviors.map(item => [item.id, item]))
   return {
     engine, precedents: new Precedents(behaviors), microsoft: microsoft.queries, baseline, notes, commit: rules.commit, programs: notes.programs,

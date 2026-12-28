@@ -1,0 +1,69 @@
+{
+ "id": "2026-10-14-group-ib-kgb-rat-a-fully-undetectable-windows-trojan-built-to-spy-steal",
+ "source": "group-ib",
+ "sourceName": "Group-IB",
+ "title": "KGB RAT: A Fully Undetectable Windows Trojan Built to Spy, Steal, and Terrorize",
+ "url": "https://www.group-ib.com/blog/kgb-rat-windows-fud-trojan/",
+ "published": "2026-10-14",
+ "summary": "Group-IB researchers analyze KGB RAT, a Windows Remote Access Trojan advertised on underground forums as being fully undetectable, featuring a built-in crypter, HVNC, credential theft, ransomware, and an unusual set of psychological harassment capabilities.",
+ "techniques": [
+  "T1056.001",
+  "T1113",
+  "T1115",
+  "T1560.002",
+  "T1082",
+  "T1057",
+  "T1518",
+  "T1012",
+  "T1033",
+  "T1614",
+  "T1087",
+  "T1010",
+  "T1083",
+  "T1497.001",
+  "T1027",
+  "T1140",
+  "T1620",
+  "T1112",
+  "T1564.003",
+  "T1070.004",
+  "T1222",
+  "T1547.001",
+  "T1053.005",
+  "T1546.001",
+  "T1134",
+  "T1047",
+  "T1059.001",
+  "T1497",
+  "T1497.002",
+  "T1036",
+  "T1027.002",
+  "T1562",
+  "T1070",
+  "T1564",
+  "T1564.001",
+  "T1497.003",
+  "T1555.004",
+  "T1016",
+  "T1518.001",
+  "T1614.001",
+  "T1071.001",
+  "T1565"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "SQL",
+   "title": "Each query serves a distinct operational purpose",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Classes\\ms-settings\\shell\\open\\command",
+   "section": "Evasion (anti-analysis) capabilities"
+  }
+ ]
+}

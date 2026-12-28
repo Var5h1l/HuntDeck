@@ -1,0 +1,45 @@
+{
+ "id": "2026-09-14-group-ib-smish-click-drained-inside-the-smishing-triads-phishing",
+ "source": "group-ib",
+ "sourceName": "Group-IB",
+ "title": "Smish. Click. Drained: Inside the Smishing Triad’s Phishing Cockpit",
+ "url": "https://www.group-ib.com/blog/smishing-triad-outsider-jwr/",
+ "published": "2026-09-14",
+ "summary": "A deep technical analysis of the Smishing Triad’s JWR phishing kit and Outsider operator cluster, revealing its real-time victim control, encrypted WebSocket communications, multi-stage credential theft, AES-256-CTR implementation, infrastructure, and actionable indicators for defenders.",
+ "techniques": [
+  "T1660",
+  "T1566.002",
+  "T1204.001",
+  "T1027",
+  "T1027.013",
+  "T1140",
+  "T1622",
+  "T1497",
+  "T1217",
+  "T1614",
+  "T1056.003",
+  "T1119",
+  "T1071.001",
+  "T1095",
+  "T1573.001",
+  "T1571",
+  "T1041"
+ ],
+ "cves": [],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA rule covering the JS bundle",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "xxd -l 64 getSyncSettings.txt",
+   "program": "xxd",
+   "section": "What we captured"
+  }
+ ]
+}

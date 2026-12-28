@@ -12,8 +12,10 @@
 | [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) | Apache-2.0, Nextron Systems and the people who donated logs | `data/baseline.json` counts which programs, options and folders were seen. `data/normal-sample.jsonl.gz` holds 2,388 command lines from it for measuring accuracy, with user names replaced |
 | [Security-Datasets](https://github.com/OTRF/Security-Datasets) | MIT, (c) Open Threat Research Forge | `data/recordings.json.gz` holds process events of recorded attack simulations, for measuring accuracy. `content/proxylogon.jsonl` is the example on the triage page |
 | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), [Spline Sans Mono](https://github.com/SorkinType/SplineSansMono) | SIL Open Font License 1.1 | Site typefaces |
-| [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
+| [EPSS](https://www.first.org/epss/) | Free to use with credit, by FIRST | The forecast of exploitation shown beside a flaw |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Public domain | The list of flaws that attackers use |
+| [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. Names, first sentences and techniques of groups and software, in `knowledge/names.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
 
-Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description and short quotations of commands. It does not store or republish articles.
+Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description, short quotations of commands, and the addresses and hashes that the report marks as hostile. It does not store or republish articles.
 
 If you own a source and want it removed, open an issue.
