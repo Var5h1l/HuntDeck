@@ -69,6 +69,7 @@ Every address below is a plain file. Text in them is quoted from third parties, 
 
 - [Today](${site.url}/)
 - [This week](${site.url}/week/), with links to earlier weeks and new public rules
+- [All news by subject](${site.url}/news/), the last 14 days: flaws, breaches, campaigns, arrests and research
 - [Groups and malware](${site.url}/who/)
 - [Build a hunt](${site.url}/build/)
 - [What attackers do now](${site.url}/now/)

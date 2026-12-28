@@ -113,6 +113,9 @@ async function forecast(news: News): Promise<News> {
   }
 }
 
+/** Longest quotation from a newspaper, in characters. */
+const PRESS_TEASER = 200
+
 /** Old articles opened in one run, so that a run stays short. */
 const AGAIN = 60
 
@@ -151,6 +154,10 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
         for (const item of batch) visited.add(item.url)
         for (const item of batch) {
           items++
+          if (source.press) {
+            if (!told.has(item.url) && !isPromotion(item.title) && daysBetween(item.published, today) <= KEPT_DAYS) found.push({ ...toStory(item, source.name), summary: teaser(item.summary, [], PRESS_TEASER), press: true })
+            continue
+          }
           const isNews = !isPromotion(item.title) && daysBetween(item.published, today) <= KEPT_DAYS
           // Read before there was a news page. The feed still has the headline and the summary.
           if (seen[item.url] && isNews && !told.has(item.url)) found.push(toStory(item, source.name, item.html.length < FULL_TEXT ? undefined : parseReport(item.html)))
@@ -189,7 +196,7 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
     found.push({ url: report.url, source: report.source, sourceName: report.sourceName, title: report.title, published: report.published, summary: teaser(report.summary), cves: mainCves(report.title, report.summary) })
   }
   const next = updateNews(news, found, exploited, today)
-  const unread = next.stories.filter(story => !story.read && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
+  const unread = next.stories.filter(story => !story.read && !story.press && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
   sighted.push(...await readAgain(unread, (story, parsed) => { story.read = true; name(story.url, story.title, parsed) }))
   await Promise.all([saveSeen(seen), saveNamed(named), saveNews(await forecast(next)), saveSigns(mergeSigns(signs, sighted, today))])
   return results
