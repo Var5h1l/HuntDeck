@@ -14,7 +14,7 @@
 | [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), [Spline Sans Mono](https://github.com/SorkinType/SplineSansMono) | SIL Open Font License 1.1 | Site typefaces |
 | [EPSS](https://www.first.org/epss/) | Free to use with credit, by FIRST | The forecast of exploitation shown beside a flaw |
 | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Public domain | The list of flaws that attackers use |
-| [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
+| [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. Names, first sentences and techniques of groups and software, in `knowledge/names.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
 
 Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description, short quotations of commands, and the addresses and hashes that the report marks as hostile. It does not store or republish articles.
 

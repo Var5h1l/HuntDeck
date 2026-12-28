@@ -21,16 +21,17 @@ import { buildBehaviours, isTracked, summarize } from '../pipeline/ledger.ts'
 import type { Site } from '../pipeline/publish.ts'
 import { loadLedger, loadReports } from '../pipeline/store.ts'
 import { countSigns, loadSigns } from '../pipeline/signs.ts'
-import { loadNews } from '../pipeline/stories.ts'
+import { loadNamed, loadNames } from '../pipeline/names.ts'
+import { AREAS, loadNews } from '../pipeline/stories.ts'
 import { agentGuide, huntFeed, todayJson } from './feeds.ts'
 import { loadNormal, writeHunts } from './hunts.ts'
 import { select } from './today.ts'
 import { layout, markdown, NAV } from './html.ts'
 import { escape } from './text.ts'
-import { allPages, commandsIn, dossiersOf, nowOf, queryFiles, collectPrograms, slug, techniquesOf, type SiteData } from './views.ts'
+import { allPages, commandsIn, dossiersOf, nowOf, queryFiles, collectPrograms, shippedHunts, slug, techniquesOf, whoOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
-const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage', 'today', 'signs']
+const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage', 'today', 'signs', 'build']
 
 function feed(briefs: StoredBrief[], site: Site): string {
   const items = briefs.slice(0, 30).map(brief => {
@@ -45,11 +46,13 @@ ${items.join('\n')}
 }
 
 /** What the search box looks through, besides the commands. */
-function searchIndex({ hunts, programs, attack, rules, reports }: SiteData) {
+function searchIndex(data: SiteData) {
+  const { hunts, programs, attack, rules, reports } = data
   const covered = new Set(rules.flatMap(rule => rule.techniques.map(id => id.slice(0, 5))))
   return [
     ...NAV.flatMap(([, items]) => items.map(([href, title]) => ({ group: 'Pages', title, hint: '', href }))),
     ...Object.entries(hunts).map(([id, hunt]) => ({ group: 'Hunts', title: hunt.title, hint: hunt.question, href: `hunts/${id}/` })),
+    ...[...whoOf(data).values()].map(who => ({ group: 'Groups and malware', title: who.name, hint: who.entry?.also?.slice(0, 6).join(', ') ?? '', href: `who/${who.slug}/` })),
     ...[...programs.values()].map(({ name, items }) => ({ group: 'Attacker tools', title: name, hint: `${items.length} commands`, href: `programs/${slug(name)}/` })),
     ...Object.entries(attack.techniques).filter(([id]) => covered.has(id)).map(([id, { name }]) => ({ group: 'ATT&CK', title: `${id} ${name}`, hint: '', href: `techniques/${id}/` })),
     ...reports.map(report => ({ group: 'Reports', title: plainTypography(report.title), hint: report.sourceName, href: `reports/${report.id}/` })),
@@ -80,12 +83,12 @@ function navigatorNow(data: SiteData) {
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy, news, sightings, normal] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy, news, sightings, normal, named, entries] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
     Promise.all(['guide', 'method', 'about', 'compare', 'connect'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>), loadParts(),
     Promise.all(['manifest.json', 'background.js', 'icon-48.png', 'icon-128.png'].map(async name => ({ name, data: await readFile(`extension/${name}`) }))),
-    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined), loadNews(), loadSigns(), loadNormal(),
+    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined), loadNews(), loadSigns(), loadNormal(), loadNamed(), loadNames(),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))
@@ -105,7 +108,7 @@ export async function buildSite(): Promise<void> {
   const notes = { ...knowledge.all, sigmaOnly: [...sigmaOnly] }
   const desk = openDesk({ rules: { commit, programs: corpus.programs, rules }, behaviors: library as DeskFiles['behaviors'], parts, microsoft: { queries: microsoft }, baseline, notes }, engine)
   const data: SiteData = {
-    desk, baseline, accuracy, site, queries, microsoft, briefs, news, sightings, written, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
+    desk, baseline, accuracy, site, queries, microsoft, briefs, news, sightings, fresh: corpus.fresh, named, entries, written, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
@@ -121,9 +124,10 @@ export async function buildSite(): Promise<void> {
   const repeated = pages.find((page, i) => pages.findIndex(other => other.path === page.path) !== i)
   if (repeated) throw new Error(`two pages share the address ${repeated.path}`)
   const stories = select({ news, reports, commandsOf: report => commandsIn(report, data) }).all
-  const today = todayJson(stories, dossiersOf(data), news, site)
+  const today = todayJson(stories, dossiersOf(data), news, site, named)
   const api: Record<string, unknown> = {
     today,
+    hunts: shippedHunts(data),
     signs: sightings.filter(item => countSigns(item.signs)).map(({ id, title, sourceName, published, signs }) => ({ id, title: plainTypography(title), source: sourceName, date: published, signs })),
     'navigator-now': navigatorNow(data),
     stats: { updated: ledger.updated, commits: corpus.commits, ...stats },
@@ -162,6 +166,7 @@ export async function buildSite(): Promise<void> {
     write('huntdeck-extension.zip', zip(extension)),
     write('feed.xml', feed(briefs, site)),
     write('hunts.xml', huntFeed(today, site)),
+    ...AREAS.map(area => write(`hunts-${area.toLowerCase().replace(/\W+/g, '-')}.xml`, huntFeed(today, site, area))),
     write('llms.txt', agentGuide(site)),
     ...[...dossiersOf(data)].map(([id, item]) => write(`reports/${id}/hunt.md`, item.notes)),
     ...(site.indexNow ? [write(`${site.indexNow}.txt`, site.indexNow)] : []),

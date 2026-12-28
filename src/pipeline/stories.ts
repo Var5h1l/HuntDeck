@@ -38,6 +38,8 @@ export interface News {
 
 const FILE = 'data/news.json'
 export const KEPT_DAYS = 45
+/** Older stories stay for the pages of past weeks. */
+export const ARCHIVE_DAYS = 400
 export const CATALOG = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
 
 export const FORECAST = 'https://api.first.org/data/v1/epss?cve='
@@ -168,7 +170,7 @@ export function readCatalog(text: string, today: string): { day: string; ids: Se
   const valid = vulnerabilities.filter(item => /^CVE-\d{4}-\d{4,7}$/.test(item.cveID) && /^\d{4}-\d\d-\d\d$/.test(item.dateAdded))
   return {
     day: dateReleased!.slice(0, 10), ids: new Set(valid.map(item => item.cveID)),
-    recent: valid.filter(item => daysBetween(item.dateAdded, today) <= KEPT_DAYS)
+    recent: valid.filter(item => daysBetween(item.dateAdded, today) <= ARCHIVE_DAYS)
       .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded) || a.cveID.localeCompare(b.cveID))
       .map(item => ({
         cve: item.cveID, vendor: item.vendorProject, product: item.product, name: item.vulnerabilityName, text: item.shortDescription.slice(0, 500),
@@ -182,8 +184,8 @@ export function updateNews(news: News, found: Omit<Story, 'added' | 'exploited'>
   const stories = new Map(news.stories.map(story => [story.url, story]))
   for (const item of found) if (!stories.has(item.url)) stories.set(item.url, { ...item, added: today, exploited: [] })
   return {
-    ...news, updated: today, catalog: catalog?.day ?? news.catalog, exploited: catalog?.recent ?? news.exploited.filter(item => daysBetween(item.added, today) <= KEPT_DAYS),
-    stories: [...stories.values()].filter(story => daysBetween(story.published, today) <= KEPT_DAYS && story.published <= today && !isPromotion(story.title))
+    ...news, updated: today, catalog: catalog?.day ?? news.catalog, exploited: catalog?.recent ?? news.exploited.filter(item => daysBetween(item.added, today) <= ARCHIVE_DAYS),
+    stories: [...stories.values()].filter(story => daysBetween(story.published, today) <= ARCHIVE_DAYS && story.published <= today && !isPromotion(story.title))
       .map(story => ({ ...story, exploited: catalog ? story.cves.filter(cve => catalog.ids.has(cve)) : story.exploited }))
       .sort((a, b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url)),
   }

@@ -87,10 +87,17 @@ function forProcess(artifact: Artifact, id: string, field: Field): Hunted | null
   return { kind: 'process', platform, ...(program && { program }), all: best.list, raw, others: best.others, ...(normal && { normal: best.noise }) }
 }
 
+/** Keys that Windows and ordinary programs write all day, or that attackers only read, which these logs do not show. */
+const BUSY_KEY = /^(?:(?:software\\)?microsoft\\windows(?: nt)?\\currentversion(?:\\(?:run|runonce|windows|winlogon|group|image file execution options|uninstall|svchost|ubr|productid|policies\\system|internet settings|winevt\\channels|explorer\\uuid))?|control\\(?:session manager|terminal ?server|secureboot)|services\\system|software\\(?:classes\\clsid|microsoft\\(?:office|cryptography\\machineguid|identitycrl\\storedidentities)|google\\update\\clientstate))$|\\(?:installed components|services|classes|policies)$/
+
+/** Files that every Windows has in its own folders. Seeing one there is no sign of anybody. */
+const OWN_FILE = /^(?:advapi32|amsi|bcrypt|clipup|combase|comsvcs|crypt32|cryptbase|dbghelp|dllhost|finger|gdi32|gpupdate|iexplore|infdefaultinstall|kernel32|kernelbase|mobsync|monitor|msedge|msmpeng|msra|mscoree|msvcrt|netapi32|notepad|ntdll|ntoskrnl|ole32|oleaut32|onedrivesetup|printfilterpipelinesvc|rpcrt4|runonce|runtimebroker|samlib|searchindexer|sechost|secur32|securityhealthsystray|servermanager|shell32|shlwapi|smss|spoolsv|sspicli|systemsettingsadminflows|taskhostw|taskmgr|termsrv|tieringengineservice|tiworker|trustedinstaller|user32|userinit|vaultcli|wdfilter|wermgr|win32k|wininet|wininit|winver|wldap32|wmiprvse|ws2_32|wshom|wuauclt)\.\w{3}$/
+const OWN_FOLDER = /(?:[\\/%](?:windows|winows|systemroot|windir)%?[\\/](?:system32|syswow64|winsxs|servicing)(?:[\\/](?:wbem|drivers|drivers[\\/]wd|dllcache))?|windows defender[\\/]platform[\\/][\d.-]+|program files(?: \(x86\))?[\\/]internet explorer|%programfiles%[\\/]internet explorer)[\\/][^\\/]+$/
+
 function forRegistry({ raw, platform }: Artifact): Hunted | null {
-  const path = shape(raw).replace(/^(?:registry::|computer\\)?(?:hk\w+|hkey_\w+):?\\/, '').replace(/^(?:s-1-[\d-]+|\*)\\/, '').replace(/^system\\(?:currentcontrolset|controlset\d+)\\/, '')
+  const path = shape(raw).replace(/^(?:registry::|computer\\)?(?:hk\w+|hkey_\w+):?\\/, '').replace(/^(?:s-1-[\d-]+|sid|\*)\\/, '').replace(/^system\\(?:currentcontrolset|controlset\d+)\\/, '')
   const piece = path.split('*').map(part => part.replace(/^\\+|\\+$/g, '')).sort((a, b) => b.length - a.length)[0] ?? ''
-  if (piece.length < 14 || !isAscii(piece) || !raw.toLowerCase().includes(piece) || /\.{3}/.test(piece) || /^software\\microsoft\\windows(?: nt)?\\currentversion(?:\\(?:run|runonce|windows|winlogon|group|image file execution options))?$|\\(?:installed components|services|classes|policies)$/.test(piece)) return null
+  if (piece.length < 14 || !isAscii(piece) || !raw.toLowerCase().includes(piece) || /\.{3}/.test(piece) || /[{}<>[\]]|malicious|placeholder/.test(piece) || BUSY_KEY.test(piece)) return null
   return { kind: 'registry', platform, all: [piece], raw, others: 0 }
 }
 
@@ -100,9 +107,9 @@ function forFile({ raw, platform }: Artifact): Hunted | null {
   const name = parts.at(-1) ?? ''
   const bare = name.replace(/\.\w{2,4}$/, '')
   // The name of an ordinary program finds that program.
-  if (name.includes('*') || bare.length < 5 || !/\.\w{2,5}$/.test(name) || barePlatform(bare, '') !== null || /^(?:svchost|explorer|lsass|winlogon|services|csrss|index|config|setup|install|update|readme)$/.test(bare)) return null
+  if (/[*%?{}<>[\]]/.test(name) || (OWN_FILE.test(name) && OWN_FOLDER.test(raw.toLowerCase())) || bare.length < 5 || !/\.\w{2,5}$/.test(name) || barePlatform(bare, '') !== null || /^(?:svchost|explorer|lsass|winlogon|services|csrss|index|config|setup|install|update|readme)$/.test(bare)) return null
   const folder = parts.at(-2) ?? ''
-  const piece = `${folder && !/[*%$:]/.test(folder) ? `${slash}${folder}` : ''}${slash}${name}`
+  const piece = `${folder && !/[*%$:{}<>[\]]|^\.+$/.test(folder) ? `${slash}${folder}` : ''}${slash}${name}`
   if (!isAscii(piece) || !raw.toLowerCase().replace(/[\\/]/g, slash).includes(piece)) return null
   return { kind: 'file', platform, all: [piece], raw, others: 0 }
 }

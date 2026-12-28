@@ -59,7 +59,7 @@ test('a broken CISA answer throws, and the list from before stays', () => {
   const catalog = readCatalog(list(entry('CVE-2026-1111', '2026-12-23'), entry('not a cve', '2026-12-23')), TODAY)
   assert.deepEqual(catalog.recent.map(item => item.cve), ['CVE-2026-1111'])
   const empty: News = { updated: '', catalog: '', exploited: [], stories: [] }
-  const found = [story({ cves: ['CVE-2026-1111'] }), story({ url: 'https://example.net/old', published: '2026-10-01' })]
+  const found = [story({ cves: ['CVE-2026-1111'] }), story({ url: 'https://example.net/old', published: '2025-10-01' })]
   const first = updateNews(empty, found, catalog, '2026-12-28')
   assert.deepEqual(first.stories.map(item => item.exploited), [['CVE-2026-1111']])
   const next = updateNews(first, found, undefined, '2026-12-29')
@@ -68,7 +68,7 @@ test('a broken CISA answer throws, and the list from before stays', () => {
   assert.deepEqual(next.stories, first.stories, 'a known story keeps its first day and its mark')
 })
 
-const page = (news: News) => todayPages({ news, reports: [] as ReportRecord[], commandsOf: () => [], rules: [], commit: 'c', hunts: 1, missed: 1 }).map(item => item.body).join('')
+const page = (news: News) => todayPages({ news, reports: [] as ReportRecord[], commandsOf: () => [], fresh: [], named: new Map(), sightings: [], attack: { version: '', tactics: [], techniques: {} }, url: 'https://example.org', hunts: 1, missed: 1 }).map(item => item.body).join('')
 
 test('text from a feed cannot place markup or script links on the page', () => {
   const html = page({ updated: TODAY, catalog: TODAY, exploited: [{ cve: 'CVE-2026-1', vendor: '<b>', product: '"x', name: '', text: '<img src=x>', added: TODAY, ransomware: false }],

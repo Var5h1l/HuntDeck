@@ -134,9 +134,22 @@ Three checks follow, on every build:
 
 1. **It has to find the attack.** The KQL and the Sigma rule are run against the event that the command would leave behind. A hunt that does not find it is dropped.
 2. **It should leave normal work alone.** Windows commands are compared with 2,388 commands from seven clean machines. A hunt that finds more than four of them is dropped, and the page shows the count for the rest. Seven machines are few, so expect more noise in a company.
+   Files, registry keys, Linux and macOS have no such sample. For them HuntDeck drops what every machine has: files that belong to Windows, in their own folder, and keys that ordinary programs write all day.
 3. **It may find more.** The page says how many commands from other reports the same hunt finds.
 
-All four languages are written from the same parts. On December 28, 2026, 1,410 hunts were run in Microsoft's Kusto engine and in Elasticsearch 9.6 against the reported activity. Each one found its own. The Splunk text has not been run in Splunk.
+All four languages are written from the same parts. On December 28, 2026, 1,335 hunts were run in Microsoft's Kusto engine and in Elasticsearch 9.6 against the reported activity. Each one found its own. The Splunk text has not been run in Splunk.
+
+## How names are found
+
+HuntDeck compares each article with the groups, malware and tools of MITRE ATT&CK, and with the way publishers write new ones, such as Storm-0501 or UNC6240. An article counts for a name when the headline has it, or when the text says it at least three times. Names that are also ordinary words count only next to a word such as "ransomware" or "group".
+
+A group's page puts the hunts of its reports into one query. Attackers share tools, so a hit there is a reason to look. It does not prove who it was.
+
+## New public rules and past weeks
+
+The list of new rules has what Sigma, Elastic and Splunk added in the last 30 days, by the date in the rule itself. HuntDeck links to the rules of Elastic and Splunk and does not copy them. They are not part of the check of commands, which uses Sigma.
+
+A finished week keeps its own page, from Monday to Sunday, biggest first, with what is known about each flaw today. Weeks before December 28, 2026 were filled in later from the publishers' feeds, so they can miss stories.
 
 A hunt that finds the reported command does not find every version of the attack. Read it, run it over a short period first, and change it for your systems.
 

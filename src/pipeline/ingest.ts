@@ -2,6 +2,7 @@ import { isLabPost } from '../engine/noise.ts'
 import type { Extractor } from '../engine/extract.ts'
 import { articleHtml, get, parseFeed, type FeedItem, type Source } from './feeds.ts'
 import { parseReport, type ParsedReport } from './report.ts'
+import { loadNamed, loadNames, Names, saveNamed, type Named } from './names.ts'
 import { countSigns, loadSigns, mergeSigns, saveSigns, signsIn, type Sighting } from './signs.ts'
 import { CATALOG, FORECAST, isPromotion, KEPT_DAYS, loadNews, mainCves, readCatalog, readForecast, saveNews, teaser, updateNews, type News, type Story } from './stories.ts'
 import { daysBetween } from './ledger.ts'
@@ -38,16 +39,20 @@ export function toSighting(item: Pick<FeedItem, 'published' | 'source' | 'title'
   return { id: idOf(item), url: item.url, source: item.source, sourceName, title, published: item.published, cves: mainCves(title, item.summary), techniques: parsed.techniques, signs }
 }
 
+/** The running text of an article. Commands and tables name files and not people. */
+export const prose = (parsed: ParsedReport): string => parsed.blocks.filter(block => block.form === 'prose').map(block => block.text).join('\n')
+
 /** Opens articles that were news before HuntDeck collected addresses and hashes. */
-export async function readAgain<T extends Pick<Story, 'published' | 'source' | 'sourceName' | 'title' | 'url' | 'summary'>>(stories: T[], done: (story: T) => void): Promise<Sighting[]> {
+export async function readAgain<T extends Pick<Story, 'published' | 'source' | 'sourceName' | 'title' | 'url' | 'summary'>>(stories: T[], done: (story: T, parsed: ParsedReport) => void): Promise<Sighting[]> {
   const bySource = Map.groupBy(stories, story => story.source)
   const lists = await Promise.all([...bySource.values()].map(async list => {
     const out: Sighting[] = []
     for (const story of list) {
       try {
-        const sighting = toSighting(story, story.sourceName, parseReport(articleHtml(await get(story.url))))
+        const parsed = parseReport(articleHtml(await get(story.url)))
+        const sighting = toSighting(story, story.sourceName, parsed)
         if (sighting) out.push(sighting)
-        done(story)
+        done(story, parsed)
       } catch (error) {
         console.warn(`${story.source}: ${story.url}: ${(error as Error).message}`)
         if (/HTTP (?:403|429)/.test((error as Error).message)) break
@@ -96,7 +101,8 @@ async function catalog(today: string): Promise<ReturnType<typeof readCatalog> | 
 
 /** The exploit forecast for every vulnerability on the news pages. */
 async function forecast(news: News): Promise<News> {
-  const ids = [...new Set([...news.stories.flatMap(story => story.cves), ...news.exploited.map(item => item.cve)])]
+  const recent = (day: string): boolean => daysBetween(day, news.updated) <= KEPT_DAYS
+  const ids = [...new Set([...news.stories.filter(story => recent(story.published)).flatMap(story => story.cves), ...news.exploited.filter(item => recent(item.added)).map(item => item.cve)])]
   try {
     const parts: ReturnType<typeof readForecast>[] = []
     for (let i = 0; i < ids.length; i += 80) parts.push(readForecast(await get(`${FORECAST}${ids.slice(i, i + 80).join(',')}`, 'application/json')))
@@ -116,7 +122,12 @@ const AGAIN = 60
  * One failing source never stops the others.
  */
 export async function ingest(sources: Source[], extractor: Extractor, pages = 1, today = new Date().toISOString().slice(0, 10)): Promise<IngestResult[]> {
-  const [seen, news, exploited, signs] = await Promise.all([loadSeen(), loadNews(), catalog(today), loadSigns()])
+  const [seen, news, exploited, signs, entries, named] = await Promise.all([loadSeen(), loadNews(), catalog(today), loadSigns(), loadNames(), loadNamed()])
+  const names = new Names(entries)
+  const name = (url: string, title: string, parsed: ParsedReport): void => {
+    const list: Named[] = names.in(title, prose(parsed))
+    if (list.length) named.set(url, list)
+  }
   const sighted: Sighting[] = []
   const told = new Set(news.stories.map(story => story.url))
   const found: Found[] = []
@@ -161,6 +172,7 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
           seen[item.url] = item.published
           const parsed = parseReport(item.html)
           if (isNews) found.push(toStory(item, source.name, parsed))
+          if (!isLabPost(item.title)) name(item.url, cleanTitle(item.title, source.name), parsed)
           const sighting = toSighting(item, source.name, parsed)
           if (sighting) sighted.push(sighting)
           const record = toRecord(item, source.name, extractor, parsed)
@@ -177,8 +189,8 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
     found.push({ url: report.url, source: report.source, sourceName: report.sourceName, title: report.title, published: report.published, summary: teaser(report.summary), cves: mainCves(report.title, report.summary) })
   }
   const next = updateNews(news, found, exploited, today)
-  const unread = next.stories.filter(story => !story.read).slice(0, AGAIN)
-  sighted.push(...await readAgain(unread, story => { story.read = true }))
-  await Promise.all([saveSeen(seen), saveNews(await forecast(next)), saveSigns(mergeSigns(signs, sighted, today))])
+  const unread = next.stories.filter(story => !story.read && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
+  sighted.push(...await readAgain(unread, (story, parsed) => { story.read = true; name(story.url, story.title, parsed) }))
+  await Promise.all([saveSeen(seen), saveNamed(named), saveNews(await forecast(next)), saveSigns(mergeSigns(signs, sighted, today))])
   return results
 }

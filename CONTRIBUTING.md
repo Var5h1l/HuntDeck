@@ -14,7 +14,7 @@ Add it to `config/sources.json`. A good source publishes original intrusion rese
 
 `knowledge/hunts.yml` holds the ready-made hunts. Each needs one question that logs can answer, three to five steps, and a pattern that finds real commands in the reports.
 
-`knowledge/attack.json` comes from MITRE. Refresh it with `tools/attack.py` when ATT&CK has a new version.
+`knowledge/attack.json` comes from MITRE. Refresh it with `tools/attack.py` when ATT&CK has a new version. `knowledge/names.json` has its groups and software, from `tools/names.py`.
 
 `knowledge/picks.yml` lists the gaps on the home page. Search the Sigma rules yourself before adding one.
 

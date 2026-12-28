@@ -45,6 +45,7 @@ const PATHS = {
   guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.300c-.7.3-1 .8-1 1.7M12 17v.01"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   theme: '<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',
+  people: '<circle cx="9" cy="9" r="3.5"/><path d="M3 19c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M15.5 6a3.5 3.5 0 0 1 0 6.5M17.5 14c2.2.8 3.5 2.5 3.5 5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   copy: '<path d="M9 9h10v11H9zM5 15V4h10"/>',

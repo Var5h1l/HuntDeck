@@ -15,6 +15,8 @@ import type { StoredBrief } from '../pipeline/briefs.ts'
 import type { Attack, Hunt, Knowledge, ProgramNote } from '../pipeline/knowledge.ts'
 import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
+import type { FreshRule } from '../pipeline/corpus.ts'
+import { nameSlug, type Entry, type NamesByUrl } from '../pipeline/names.ts'
 import type { Sighting } from '../pipeline/signs.ts'
 import type { News } from '../pipeline/stories.ts'
 import { markdown, type Page } from './html.ts'
@@ -22,6 +24,8 @@ import { copyNotes, dossiers, huntCard, nowPage, sightingPages, signsPage, type 
 import type { Hunts } from './hunts.ts'
 import { techniquesNow, type Now } from './now.ts'
 import { todayPages } from './today.ts'
+import { collectWho, whoPages, type Who } from './who.ts'
+import { LANGUAGES } from '../engine/hunt.ts'
 import { closestRule, commandRow, hunting, resultCard, ruleRow, ruleUrl, wants, type Saved } from './result.ts'
 import { escape, icon, LABEL, MEANING, ORDER, short, type Icon } from './text.ts'
 
@@ -37,6 +41,11 @@ export interface SiteData {
   briefs: StoredBrief[]
   news: News
   sightings: Sighting[]
+  /** Rules that Sigma, Elastic and Splunk added lately. */
+  fresh: FreshRule[]
+  /** Groups, malware and tools by article, and what ATT&CK knows about them. */
+  named: NamesByUrl
+  entries: Entry[]
   /** Hunts that HuntDeck wrote and tested, by command. */
   written: Hunts
   behaviours: Behaviour[]
@@ -240,9 +249,46 @@ const built = new WeakMap<SiteData, Map<string, Dossier>>()
 /** What is known about each report, by the address of its page. */
 export function dossiersOf(data: SiteData): Map<string, Dossier> {
   let all = built.get(data)
-  if (!all) built.set(data, all = dossiers({ hunts: data.written, news: data.news, attack: data.attack, sightings: data.sightings, commandsOf: report => ownCommands(report, data), filesOf: report => filesOf(report, data) }, data.reports))
+  if (!all) built.set(data, all = dossiers({ hunts: data.written, news: data.news, attack: data.attack, sightings: data.sightings, named: data.named, commandsOf: report => ownCommands(report, data), filesOf: report => filesOf(report, data) }, data.reports))
   return all
 }
+const people = new WeakMap<SiteData, Map<string, Who>>()
+export function whoOf(data: SiteData): Map<string, Who> {
+  let all = people.get(data)
+  if (!all) people.set(data, all = collectWho(data.named, data.entries, [...data.news.stories, ...data.sightings, ...data.reports].map(item => ({ url: item.url, title: item.title, source: item.sourceName, date: item.published })), dossiersOf(data)))
+  return all
+}
+
+/** Every tested hunt, for the page that puts them together. Newest first, and what no rule finds before the rest of its day. */
+export function shippedHunts(data: SiteData) {
+  const known = new Set(data.tracked)
+  const names = whoOf(data)
+  return data.behaviours.flatMap(b => {
+    const hunt = data.written.of.get(b.id)
+    if (!hunt) return []
+    const from = [...b.reports].sort((x, y) => y.published.localeCompare(x.published))
+    const newest = from[0]!
+    return [{
+      ...hunt, id: b.id, raw: hunt.raw.slice(0, 400), date: newest.published, source: newest.sourceName, title: plainTypography(newest.title), page: known.has(b) ? `behaviors/${b.id}/` : `reports/${newest.id}/`,
+      who: [...new Set(from.flatMap(report => (data.named.get(report.url) ?? []).slice(0, 3).map(item => nameSlug(item.name))))].filter(slug => names.has(slug)), missed: b.verdict.outcome === 'silent',
+    }]
+  }).sort((a, b) => b.date.localeCompare(a.date) || Number(b.kind === 'process') - Number(a.kind === 'process') || Number(b.missed) - Number(a.missed) || a.id.localeCompare(b.id))
+}
+
+function buildPage(data: SiteData): Page {
+  const all = shippedHunts(data)
+  const names = [...whoOf(data).values()].map(who => ({ who, n: all.filter(hunt => hunt.who.includes(who.slug)).length })).filter(({ who, n }) => n && who.kind !== 'tool').sort((a, b) => a.who.name.localeCompare(b.who.name))
+  return {
+    path: 'build/', title: 'Build a hunt', script: 'build.js', wide: true, description: `Choose from ${number(all.length)} tested hunts and copy them as one query in KQL, Sigma, Splunk or ES|QL.`,
+    body: `${heading('Build a hunt', `Choose who, where and when. HuntDeck writes one query out of ${number(all.length)} tested hunts, each for something that attackers did in a public report.`)}
+<form id="build-form" class="filters" hidden><input name="q" type="search" placeholder="Try rclone, lsass or scheduled task" aria-label="Search" autocomplete="off">${select('who', 'Any group or malware', names.map(({ who }) => [who.slug, who.name]))}${select('platform', 'Any platform', PLATFORMS)}${select('days', 'Any time', [['30', 'Last 30 days'], ['90', 'Last 90 days'], ['365', 'Last year']])}<label class="check"><input type="checkbox" name="missed" value="1">Only what public rules miss</label><label class="check"><input type="checkbox" name="quiet" value="1">Only quiet ones</label></form>
+<section id="output" class="card hunt-card" hidden><h2>Your query</h2><p id="sum" role="status"></p><div class="tabs langs" role="group" aria-label="Query language">${Object.entries(LANGUAGES).map(([key, name]) => `<button type="button" data-language="${key}">${name}</button>`).join('')}</div><div class="query tall"><pre tabindex="0"><code id="query"></code></pre><div class="actions"><button type="button" class="primary" id="copy">${icon('copy')}<span>Copy</span></button><button type="button" class="ghost" id="save">Save as a file</button></div></div></section>
+<h2>What it finds</h2><p class="meta" id="shown" role="status">Loading</p><div id="results"></div>
+<noscript><p>This page needs JavaScript. The hunts are also on the page of each <a href="{root}reports/">report</a>.</p></noscript>
+<p class="meta">"Quiet" means that the hunt finds none of ${number(data.written.normal)} commands from seven normal Windows machines. Files, registry keys, Linux and macOS are not compared. Your machines are different, so try it on a day of your own logs first.</p>`,
+  }
+}
+
 export const nowOf = (data: SiteData): Now => techniquesNow(data.sightings, data.news.updated, id => data.attack.techniques[id] !== undefined)
 
 function reportPage(report: ReportRecord, data: SiteData): Page {
@@ -592,10 +638,11 @@ export function allPages(data: SiteData, texts: Record<string, string>): Page[] 
   const { briefs, tracked, reports } = data
   const article = (source: string): string => `<div class="article">${markdown(source)}</div>`
   return [
-    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), rules: data.rules, commit: data.commit, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent, dossiers: dossiersOf(data), epss: data.news.epss ?? {} }),
+    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), fresh: data.fresh, named: data.named, sightings: data.sightings, attack: data.attack, url: data.site.url, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent, dossiers: dossiersOf(data), epss: data.news.epss ?? {} }),
     ...sightingPages(dossiersOf(data), new Set(reports.map(report => report.id))), signsPage(data.sightings, data.news.updated),
     nowPage(nowOf(data), data, id => ({ rules: data.rules.filter(rule => rule.techniques.some(other => other.startsWith(id.slice(0, 5)))).length, hunts: tracked.filter(b => techniquesOf(b).some(other => other.startsWith(id.slice(0, 5)))).length })),
-    triagePage(data), missedPage(data), ...accuracyPage(data), ...toolPages(data), ...huntPages(data), ...programPages(data), ...coveragePages(data),
+    ...whoPages({ who: whoOf(data), dossiers: dossiersOf(data), attack: data.attack, normal: data.written.normal, updated: data.news.updated, rulesFor: id => data.rules.filter(rule => rule.techniques.some(other => other === id || other.startsWith(`${id}.`) || other === id.slice(0, 5))).length }),
+    buildPage(data), triagePage(data), missedPage(data), ...accuracyPage(data), ...toolPages(data), ...huntPages(data), ...programPages(data), ...coveragePages(data),
     {
       path: 'briefs/', title: 'Blog', description: 'What attackers did, what normal looks like and which rules notice.',
       body: `${heading('Blog', `Published by <a href="${escape(data.site.author.url)}">${escape(data.site.author.name)}</a>. What attackers did in a recent report, what normal looks like, and which rules notice. Follow by <a href="{root}feed.xml">RSS</a>.`)}${briefCards(briefs)}`,

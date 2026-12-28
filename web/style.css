@@ -216,6 +216,10 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 .hunt-card { padding: clamp(1.25rem, 2.5vw, 2rem) } .hunt-card > p:first-of-type { font-size: 1.125rem; font-weight: 600 } .hunt-card .langs { margin: 1.25rem 0 1rem } .query + h3, .query + h4 { margin-top: 2rem } .query pre { max-height: 26rem; overflow-y: auto; margin-bottom: .875rem }
 .langs button { font-weight: 700 } .card .tabs button:not([aria-pressed=true]):hover { background: var(--ground) }
 .found, .known, .sign-list, .now { list-style: none; padding: 0; margin: 1rem 0 0 } .found li { padding: .75rem 0; border-top: 1px solid var(--soft) } .found p, .sign-list p { margin: .25rem 0 0 }
+.two { columns: 24rem 2; column-gap: 3rem } .two li { break-inside: avoid } .plain.two li { padding: .25rem 0 } .links.two li:first-child { border-top: 1px solid var(--rule) }
+.brief-lines { font-size: 1.125rem; margin-bottom: 1.25rem } a.tag { text-decoration: none } a.tag:hover { text-decoration: underline }
+.query.tall pre { max-height: 24rem; overflow: auto } .picks { list-style: none; padding: 0; margin: 1rem 0 0 }
+.picks li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1rem; padding: 1rem 0; border-top: 1px solid var(--rule) } .picks input { margin-top: .3125rem } .picks label { cursor: pointer; overflow-wrap: anywhere } .picks p { grid-column: 2; margin: 0 }
 .known li { padding: .875rem 0; border-top: 2px solid var(--ink); max-width: 60rem } .known small { color: var(--soft) }
 .signs .plain { max-height: 22rem; overflow-y: auto } .signs details { margin-top: .75rem }
 .sign-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: .875rem 0; border-top: 1px solid var(--soft) } .sign-list .tag { justify-self: start }

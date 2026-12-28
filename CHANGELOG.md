@@ -13,6 +13,11 @@
 - What attackers do now: the techniques in recent reports, compared with the weeks before, with a layer for ATT&CK Navigator.
 - Report pages show the CISA list, the EPSS forecast and connected reports, with the evidence for each connection. The whole page can be copied as text.
 - An RSS feed with the queries inside, `api/today.json` and `llms.txt`.
+- Pages for groups, malware and tools: their reports, one hunt for what the attackers ran, and the ATT&CK techniques without a public rule.
+- Build a hunt: choose from all tested hunts by name, platform, age and gap, and copy them as one query.
+- The last seven days in five lines, to copy for a team, and a page for each finished week.
+- New rules from Sigma, Elastic and Splunk on the week page, and a feed with hunts for each area.
+- Hunts for files that belong to Windows and for registry keys that programs write all day are gone.
 - Five more sources: Group-IB, Rapid7, Proofpoint, Socket and AhnLab.
 - The light theme is frosted glass over soft color. It now also works in browsers that force pages into dark mode.
 
