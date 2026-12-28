@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { Events, isRoundup, kindOf, type Kind } from './events.ts'
 import { daysBetween } from './ledger.ts'
 
 export const AREAS = ['Windows', 'Linux', 'macOS', 'Cloud', 'Identity', 'Network devices', 'Web servers', 'Supply chain'] as const
@@ -18,6 +19,8 @@ export interface Story {
   cves: string[]
   /** Those of them that CISA lists as exploited. */
   exploited: string[]
+  /** From a newspaper. HuntDeck shows the headline and the teaser of its feed, and never opens the article. */
+  press?: true
   /** The article itself was read for addresses, hashes and techniques. */
   read?: true
 }
@@ -63,7 +66,7 @@ export async function loadNews(): Promise<News> {
 export const saveNews = (news: News): Promise<void> => writeFile(FILE, `${JSON.stringify(news, null, 1)}\n`)
 
 /** Posts that sell, invite or celebrate. They are the only ones left out. */
-const PROMOTION = /\bwebinar|\bnamed an? .*\bleader\b|\bleader in\b|\bgartner\b|\bforrester\b|\bmarketscape\b|\bmagic quadrant\b|\bstormcast\b|\bpodcast\b|\boffice hours\b|\bcustomer (?:story|stories)\b|\bcase study\b|\bnow (?:generally )?available\b|\bgeneral availability\b|^(?:announcing|introducing|celebrating|welcome|join us|meet us)\b|\bpartner(?:ship|s with)\b|\bawards?\b|\bwe.re hiring\b|\bcfp\b|\bnewsletter\b|\bsponsor|\bwhat.s new in\b|\bproduct update|\broadmap\b|\bROI\b|\bburnout\b|\bacquisition\b|\bwrapped\b|\breplay\b|\binsights edition\b|\bnew \w+(?: \w+)? feature$/i
+const PROMOTION = /\bwebinar|\bnamed an? .*\bleader\b|\bleader in\b|\bgartner\b|\bforrester\b|\bmarketscape\b|\bmagic quadrant\b|\bstormcast\b|\bpodcast\b|\boffice hours\b|\bcustomer (?:story|stories)\b|\bcase study\b|\bnow (?:generally )?available\b|\bgeneral availability\b|^(?:announcing|introducing|celebrating|welcome|join us|meet us)\b|\bpartner(?:ship|s with)\b|\bawards?\b|\bwe.re hiring\b|\bcfp\b|\bnewsletter\b|\bsponsor|\bwhat.s new in\b|\bproduct update|\broadmap\b|\bROI\b|\bburnout\b|\bacquisition\b|\bwrapped\b|\breplay\b|\binsights edition\b|\bnew \w+(?: \w+)? feature$|\bvisionary\b|\bfrost radar\b|\bbest .*\b(?:tools|vendors|platforms|software|solutions)\b|\btop .*\b(?:tools|vendors|alternatives|companies|platforms)\b|\balternatives (?:in|for|to)\b|\bvirtual event\b|\bbuyer.s guide\b|\bhow to choose\b|\bvendors compared\b|\bproduct showcase\b|\bnew infosec products\b|\bcybersecurity jobs\b|^sponsored\b|\bwebcast\b/i
 export const isPromotion = (title: string): boolean => PROMOTION.test(title)
 
 const CVE = /\bCVE-\d{4}-\d{4,7}\b/gi
@@ -78,19 +81,19 @@ export const mainCves = (title: string, summary: string): string[] => cvesIn(`${
 const isProse = (text: string): boolean => text.length > 60 && /[.!?](?:\s|$)|\.\.\.|\u2026/.test(text) && text.split(',').length < text.split(' ').length / 3
 
 /** Feeds put bylines, headings or a list of tags where the summary belongs. */
-export function teaser(summary: string, paragraphs: string[] = []): string {
-  const clean = (text: string): string => text.replace(/\s+/g, ' ').trim()
+export function teaser(summary: string, paragraphs: string[] = [], most = 260): string {
+  const clean = (text: string): string => text.replace(/\s+/g, ' ').trim().replace(/\s*\[(?:\.\.\.|\u2026)\]$/, '')
     // A heading that lost its line break.
     .replace(/^(?:Overview|Introduction|Background|Summary|Executive [Ss]ummary|Key (?:[Tt]akeaways|[Ff]indings|[Pp]oints))(?=[A-Z])/, '')
     .replace(/^(?:(?:key (?:takeaways|notes|points|findings)|introduction|executive summary|overview|summary|background)\s*:?\s+(?=[A-Z]))+/i, '')
   const first = clean(summary)
   const useful = /^(?:written|research) by\b/i.test(first) || !isProse(first)
     ? paragraphs.map(clean).find(text => isProse(text) && text.length > 90 && !/^(?:written|research|posted|published) (?:by|on)\b/i.test(text)) ?? '' : first
-  if (useful.length <= 260) return useful
+  if (useful.length <= most) return useful
   // Stop at the end of a sentence when there is one.
-  const cut = useful.slice(0, 260)
+  const cut = useful.slice(0, most)
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '))
-  return end > 90 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))} ...`
+  return end > most / 3 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))} ...`
 }
 
 const AREA: Record<Area, RegExp> = {
@@ -109,10 +112,11 @@ export const areasOf = (text: string, platforms: Iterable<string> = []): Area[] 
 }
 
 export interface Ranked extends Story {
+  kind: Kind
   areas: Area[]
   /** Commands in the report that someone can search for. */
   commands: number
-  /** Other articles about the same vulnerability. */
+  /** Other articles about the same event. */
   also: Story[]
   score: number
   /** Something in it helps a defender act. The rest is general reading. */
@@ -127,14 +131,17 @@ const INTRUSION = /\bransomware\b|\bintrusions?\b|\bbackdoors?\b|\bstealers?\b|\
 /** A named group, or someone who broke in, and not a class of attack. */
 const ACTOR = /\b(?:storm-\d+|unc\d+|uat-\d+|apt[- ]?\d+|fin\d+|ta\d+|cl-[a-z]+-\d+|\w+ (?:castle|typhoon|blizzard|sleet|sandstorm|tempest|manticore|raven|spider|panda|kitten|bear))\b|\bthreat actors? (?:gained|used|deployed|exploited)\b/i
 /** The publisher explains its own product. */
-const OWN_PRODUCT = /\bhelps? (?:you|teams|organi[sz]ations|customers|defenders|protect)\b|\bhow we (?:built|solved|made)\b|\bwe built\b|\bnew (?:capabilit|feature)/i
+const OWN_PRODUCT = /\bhelps? (?:you|teams|organi[sz]ations|customers|defenders|protect)\b|\bhow we (?:built|solved|made)\b|\bwe built\b|\bnew (?:capabilit|feature)|^how to (?:export|manage|deploy|set up|choose|connect|integrate)\b/i
+
+/** The subject that most articles about one event have. The first one wins a tie. */
+const usual = (kinds: Kind[]): Kind => kinds.reduce((best, kind) => (kinds.filter(k => k === kind).length > kinds.filter(k => k === best).length ? kind : best))
 
 /**
  * Sorts stories by what a defender can act on. The rules are fixed and published:
  * exploited first, then public exploit code, then a real intrusion with commands
  * to search for. Every day costs points.
  */
-export function rank(stories: Story[], commandsOf: (story: Story) => { commands: number; platforms: string[] }, today: string): Ranked[] {
+export function rank(stories: Story[], commandsOf: (story: Story) => { commands: number; platforms: string[] }, today: string, events = new Events(stories)): Ranked[] {
   const ranked = stories.map((story): Ranked => {
     const { commands, platforms } = commandsOf(story)
     const text = `${story.title}. ${story.summary}`
@@ -148,17 +155,30 @@ export function rank(stories: Story[], commandsOf: (story: Story) => { commands:
     if (ACTOR.test(text)) add(10)
     if (story.cves.length) add(12)
     if (/\bhunt(?:ing|s)?\b|\bdetect(?:ion|ing)?\b|\babused?\b/i.test(story.title)) add(8)
+    const kind = kindOf(story)
+    if (kind === 'breach') add(14)
+    if (kind === 'law') add(4)
+    if (isRoundup(story.title)) add(-60)
     if (OWN_PRODUCT.test(text)) add(-15)
     if (commands) add(20 + Math.min(commands, 10))
     const useful = score > 0
     add(-4 * Math.max(0, daysBetween(story.published, today)))
-    return { ...story, areas: areasOf(text, platforms), commands, also: [], score, useful, reasons }
+    return { ...story, kind, areas: areasOf(text, platforms), commands, also: [], score, useful, reasons }
   }).sort((a, b) => b.score - a.score || b.published.localeCompare(a.published) || a.url.localeCompare(b.url))
-  // Four publishers on one vulnerability are one story. The one that ranks first leads.
+  // Four publishers on one event are one story. The research leads, because it has what to search for.
   const out: Ranked[] = []
   for (const story of ranked) {
-    const same = out.find(other => other.cves.some(cve => story.cves.includes(cve)))
-    if (same) { same.also.push(story); same.areas = AREAS.filter(area => same.areas.includes(area) || story.areas.includes(area)) } else out.push(story)
+    const at = out.findIndex(other => [other, ...other.also].some(one => events.same(one, story)))
+    if (at < 0) { out.push(story); continue }
+    const first = out[at]!
+    const swap = Boolean(first.press && !story.press)
+    const [lead, more] = swap ? [story, first] : [first, story]
+    out[at] = {
+      ...lead, also: [...first.also, ...(swap ? [{ ...more, also: [] }] : [more])], areas: AREAS.filter(area => lead.areas.includes(area) || more.areas.includes(area)),
+      kind: usual([kindOf(lead), ...[...first.also, more].map(kindOf)]), score: first.score, useful: first.useful || story.useful,
+      cves: [...new Set([...lead.cves, ...more.cves])], exploited: [...new Set([...lead.exploited, ...more.exploited])],
+      reasons: [...new Set([...first.reasons, ...story.reasons])],
+    }
   }
   return out
 }
@@ -187,7 +207,8 @@ export function updateNews(news: News, found: Omit<Story, 'added' | 'exploited'>
   for (const item of found) if (!stories.has(item.url)) stories.set(item.url, { ...item, added: today, exploited: [] })
   return {
     ...news, updated: today, catalog: catalog?.day ?? news.catalog, exploited: catalog?.recent ?? news.exploited.filter(item => daysBetween(item.added, today) <= ARCHIVE_DAYS),
-    stories: [...stories.values()].filter(story => daysBetween(story.published, today) <= ARCHIVE_DAYS && story.published <= today && !isPromotion(story.title))
+    stories: [...stories.values()].filter(story => daysBetween(story.published, today) <= ARCHIVE_DAYS && story.published <= today && !isPromotion(story.title)
+      && (!story.press || daysBetween(story.published, today) <= KEPT_DAYS || ['flaw', 'breach'].includes(kindOf(story))))
       .map(story => ({ ...story, exploited: catalog ? story.cves.filter(cve => catalog.ids.has(cve)) : story.exploited }))
       .sort((a, b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url)),
   }

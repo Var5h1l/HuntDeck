@@ -46,7 +46,7 @@ export interface Page {
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
   ['Today', [['', 'Today', 'home']]],
-  ['This week', [['week/', 'This week', 'briefs']]],
+  ['News', [['week/', 'This week', 'briefs'], ['news/', 'All news by subject', 'reports']]],
   ['Hunts', [['build/', 'Build a hunt', 'tools'], ['hunts/', 'Ready-made hunts', 'hunts'], ['missed/', 'What rules miss', 'missed'], ['my-rules/', 'Test my rules', 'own'], ['list/', 'My hunt list', 'list']]],
   ['Look up', [['who/', 'Groups and malware', 'people'], ['now/', 'What attackers do now', 'alert'], ['signs/', 'Addresses and hashes', 'connect'], ['programs/', 'Attacker tools', 'tools'], ['behaviors/', 'Attack library', 'library'], ['rules/', 'KQL and Sigma rules', 'rules'], ['coverage/', 'ATT&CK map', 'coverage']]],
   ['Read', [['reports/', 'Threat reports', 'reports'], ['briefs/', 'Blog', 'briefs'], ['guide/', 'Guide', 'guide']]],
