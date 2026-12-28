@@ -3,18 +3,29 @@
 
 /* Black ink on flat color. The color of the page is the answer, so a verdict fills the screen. */
 :root {
-  color-scheme: light dark;
-  --ground: light-dark(#fdfdff, #100e17); --sheet: light-dark(#f0eff6, #1e1b29); --ink: light-dark(#15121f, #f4f1fb); --soft: light-dark(#575267, #b0a9c2);
-  --rule: light-dark(#d9d6e3, #35313f); --edge: light-dark(#77718a, #8a839d); --accent: var(--ink); --wash: var(--idle);
-  --idle: light-dark(#b9c4ff, #2c2f78);
-  --silent: light-dark(#ff6d4f, #8a2313); --depends: light-dark(#ffb52e, #704700); --weak: light-dark(#e3e04f, #54530c); --fires: light-dark(#6cdc9b, #0d5a37); --routine: light-dark(#cbc7d6, #3b3748);
+  /* "only" stops a browser that forces pages into dark mode from repainting the light theme. */
+  color-scheme: only light;
+  --ground: #f3f2fa; --sheet: rgb(255 255 255 / .5); --ink: #1b1828; --soft: #4f4a61;
+  --rule: rgb(27 24 40 / .13); --edge: rgb(27 24 40 / .3); --accent: var(--ink); --wash: var(--idle);
+  --idle: #c5cdfb;
+  --silent: #ff9a82; --depends: #ffcb73; --weak: #e8e483; --fires: #93dfb5; --routine: #d2cfdd;
+  --h1: #e2e6fd; --h2: #c0c9fb; --h3: #97a4f3; --h3-ink: #0b0a14; --h4: #3a3f9c; --h4-ink: #fff;
+  --logo-line: #1b1828; --strip: #1b1828; --strip-ink: #f3f2fa;
+  --glass: rgb(255 255 255 / .56); --shine: rgb(255 255 255 / .9); --blur: blur(22px) saturate(1.5); --lift: 0 1.25rem 2.75rem -1.25rem rgb(58 50 110 / .38);
   --flood: var(--idle);
   --r: 1.375rem; --hand: 4.5rem;
   --pad: max(clamp(1rem, 4.5vw, 5rem), (100vw - 100rem) / 2);
   --sans: Schibsted, 'Helvetica Neue', Arial, sans-serif; --mono: Spline, ui-monospace, Menlo, monospace;
 }
-:root[data-theme=light] { color-scheme: light }
-:root[data-theme=dark] { color-scheme: dark }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --ground: #100e17; --sheet: #1e1b29; --ink: #f4f1fb; --soft: #b0a9c2;
+  --rule: #35313f; --edge: #8a839d;
+  --idle: #2c2f78;
+  --silent: #8a2313; --depends: #704700; --weak: #54530c; --fires: #0d5a37; --routine: #3b3748;
+  --h1: #1d1f42; --h2: #2c2f78; --h3: #4a50b8; --h3-ink: #fff; --h4: #b9c4ff; --h4-ink: #100e17;
+  --logo-line: #f4f1fb; --strip: #f4f1fb; --strip-ink: #100e17;
+}
 
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -32,7 +43,7 @@ html:not(.js) :is([data-add], [data-copy], [data-kql]) { display: none }
 /* The hand of cards at the lower edge. A card that you pull holds the tools of its group. */
 .deck { position: fixed; z-index: 6; inset: auto 0 0; height: var(--hand); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0 1.25rem; pointer-events: none } .deck > * { pointer-events: auto }
 .brand { justify-self: start; display: flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 1.125rem 0 .625rem; border-radius: 99px; background: var(--ink); color: var(--ground); text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: -.03em }
-.brand svg { width: 2.125rem; height: 2.125rem; overflow: visible } .brand rect { fill: var(--ink); stroke: var(--ground); stroke-width: 1.8; transition: translate .2s } .brand .front { fill: var(--idle) } .brand path { stroke: light-dark(#15121f, #f4f1fb); stroke-width: 2.6; stroke-linecap: round } .brand:hover rect:first-child { translate: -3px 0 }
+.brand svg { width: 2.125rem; height: 2.125rem; overflow: visible } .brand rect { fill: var(--ink); stroke: var(--ground); stroke-width: 1.8; transition: translate .2s } .brand .front { fill: var(--idle) } .brand path { stroke: var(--logo-line); stroke-width: 2.6; stroke-linecap: round } .brand:hover rect:first-child { translate: -3px 0 }
 .hand { align-self: end; display: flex } .hand details { position: relative; margin-left: -.5rem }
 .hand summary { list-style: none; display: grid; justify-items: center; width: 7.25rem; height: 5.5rem; margin-bottom: -1.25rem; white-space: nowrap; padding-top: .75rem; border: 2px solid var(--ink); border-bottom: 0; border-radius: 1rem 1rem 0 0; background: var(--ground); font-weight: 750; font-size: 1rem; letter-spacing: -.02em; cursor: pointer; transform-origin: 50% 160%; transition: translate .18s cubic-bezier(.2, .9, .3, 1.2); translate: 0 .75rem; text-decoration: none; color: var(--ink) }
 .hand summary::-webkit-details-marker { display: none }
@@ -131,7 +142,7 @@ a.card strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; lin
 .plain li { padding: .25rem 0 } :is(.primary, .ghost) + .commands { margin-top: 1.5rem }
 .empty { background: var(--sheet); border-radius: var(--r); padding: 4rem 1.5rem; font-size: 1.25rem; font-weight: 650 } .empty p { margin: .25rem 0 } .empty .icon { width: 2.5rem; height: 2.5rem }
 .notice { background: var(--idle); border-radius: .75rem; padding: .875rem 1.125rem }
-.strip { --ground: light-dark(#15121f, #f4f1fb); --ink: light-dark(#fdfdff, #100e17); background: var(--ground); color: var(--ink); border-radius: 0; margin: 6rem calc(-1 * var(--pad)) 0; padding: clamp(2rem, 5vw, 4.5rem) var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem } .strip h2 { font-size: clamp(2.25rem, 5vw, 5rem); letter-spacing: -.04em; line-height: .95; margin: 0 0 1.25rem } .strip p { margin: 0; font-size: 1.25rem }
+.strip { --ground: var(--strip); --ink: var(--strip-ink); background: var(--ground); color: var(--ink); border-radius: 0; margin: 6rem calc(-1 * var(--pad)) 0; padding: clamp(2rem, 5vw, 4.5rem) var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem } .strip h2 { font-size: clamp(2.25rem, 5vw, 5rem); letter-spacing: -.04em; line-height: .95; margin: 0 0 1.25rem } .strip p { margin: 0; font-size: 1.25rem }
 .button { font-size: 1.375rem; padding: .625rem 2rem }
 
 /* The roles are three cards on the table. */
@@ -150,7 +161,7 @@ a.card strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; lin
 .item { margin-top: 1rem } .s-clean { background: var(--fires) } .s-found { background: var(--silent) } :is(.s-clean, .s-found) { --soft: var(--ink) }
 
 /* ATT&CK map. One hue, so darker always means more. */
-.h0 { color: var(--soft) } .h1 { background: light-dark(#e6e9ff, #1d1f42) } .h2 { background: light-dark(#b9c4ff, #2c2f78) } .h3 { background: light-dark(#7f8ff5, #4a50b8); color: light-dark(#0b0a14, #fff) } .h4 { background: light-dark(#2b2f8f, #b9c4ff); color: light-dark(#fff, #100e17) }
+.h0 { color: var(--soft) } .h1 { background: var(--h1) } .h2 { background: var(--h2) } .h3 { background: var(--h3); color: var(--h3-ink) } .h4 { background: var(--h4); color: var(--h4-ink) }
 .legend-row { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem } .legend-row span { display: flex; align-items: center; gap: .5rem } .legend-row i { width: 1.25rem; height: 1.25rem; border-radius: .375rem; border: 1px solid var(--edge) } .legend-row .dot { width: .75rem; height: .75rem; border: 0; border-radius: 50%; background: var(--silent) }
 .matrix { display: flex; gap: .625rem; overflow-x: auto; margin: 0 calc(-1 * var(--pad)) 1rem; padding: 0 var(--pad) 1rem } .matrix section { flex: 0 0 11rem } .matrix h2 { font-size: 1.125rem; letter-spacing: -.02em; margin: 0; min-height: 2.3em; display: flex; align-items: end } .matrix .meta { margin: .125rem 0 .625rem }
 .cell { position: relative; display: block; border-radius: .625rem; padding: .5rem .75rem; margin-bottom: 4px; font-size: .9375rem; font-weight: 600; line-height: 1.2; text-decoration: none; border: 1px solid transparent } .cell.h0 { border-color: var(--rule); font-weight: 400 } a.cell:hover { outline: 3px solid var(--ink) } .cell small { display: block; font-size: .8125rem; font-weight: 400; margin-top: .125rem } .cell.seen { padding-right: 1.5rem } .cell.seen::after { content: ''; position: absolute; right: .5rem; top: .5rem; width: .6875rem; height: .6875rem; border-radius: 50%; background: var(--silent); border: 2px solid var(--ground) }
@@ -189,6 +200,31 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 .memory li > div:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere } .memory .decided { padding: .5rem .875rem; margin: 0 0 .5rem }
 .tree, .tree ul { list-style: none; margin: 0; padding: 0 } .tree ul { margin-left: 1rem; padding-left: 1.75rem; border-left: 2px solid var(--ink) } .step { display: flex; gap: 1rem; padding: .75rem 0 } .step > div { min-width: 0; overflow-wrap: anywhere } .step code { font-size: 1.1875rem; font-weight: 550 } .step p { margin: .125rem 0 0 }
 .dot { flex: none; width: 1.75rem; height: 2.375rem; border-radius: .375rem; display: grid; place-items: center; background: var(--flood); font-size: 1.125rem; line-height: 1 } .folded { color: var(--soft); padding: .25rem 0 }
+
+/* Light theme: the same cards, cut from frosted glass, over soft color. Only what floats above the page blurs what is behind it. */
+:root:not([data-theme=dark]) {
+  background: var(--ground);
+  & body { background: none }
+  & body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60rem 46rem at 4% -8%, #b4bffa, transparent 72%), radial-gradient(46rem 40rem at 104% 22%, #ffd3c3, transparent 70%), radial-gradient(54rem 40rem at 46% 112%, #c4ecd7, transparent 70%), radial-gradient(40rem 30rem at 62% -14%, #dccffb, transparent 72%) }
+  & :is(.stage, .page-head, .modes, main > .crumbs:first-child) { background: none }
+  & .hand summary { background: rgb(250 249 255 / .84); border-color: var(--shine); box-shadow: var(--lift); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
+  & .hand .here summary { background: rgb(186 196 251 / .9) } & .hand [open] summary { background: var(--ink); border-color: var(--ink) }
+  & .hand details > div { background: rgb(250 249 255 / .8); color: var(--ink); border: 1px solid var(--shine); box-shadow: var(--lift); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
+  & .hand a:is(:hover, [aria-current]) { background: rgb(180 191 250 / .7) } & .hand a:focus-visible { outline-color: var(--ink) }
+  & :is(.brand, .reach) { background: rgb(250 249 255 / .84); color: var(--ink); border: 1px solid var(--shine); box-shadow: var(--lift); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
+  & .brand rect { fill: #fff; stroke: var(--ink) } & .brand .front { fill: var(--idle) }
+  & .reach button:hover { background: var(--ink); color: var(--ground) } & .reach button:focus-visible { outline-color: var(--ink) }
+  & :is(.card, .empty, .modes a[aria-current], .article blockquote, .notice) { background: var(--glass); border: 1px solid var(--shine); box-shadow: var(--lift) }
+  & .modes a[aria-current] { border-radius: var(--r) }
+  & a.card:hover { background: rgb(197 205 251 / .8) } & .card:is(.s-clean) { background: rgb(147 223 181 / .72) } & .card:is(.s-found) { background: rgb(255 154 130 / .72) }
+  & :is(pre, .card pre, .result .command) { background: rgb(255 255 255 / .6); border: 1px solid var(--shine) }
+  & .role { border: 1px solid var(--shine); box-shadow: var(--lift); background: rgb(255 255 255 / .58); color: var(--ink) } & .role:nth-child(1) { background: rgb(255 208 191 / .72) } & .role:nth-child(2) { background: rgb(190 200 252 / .86); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
+  & .strip { background: linear-gradient(110deg, rgb(180 191 250 / .8), rgb(220 207 251 / .6)); --ground: #f3f2fa; --ink: #1b1828; border-block: 1px solid var(--shine) }
+  & .flood { background: linear-gradient(115deg, var(--flood), color-mix(in srgb, var(--flood) 58%, transparent)); border-block: 1px solid var(--shine) }
+  & :is(.checker-bar, .actions) .ghost { background: rgb(255 255 255 / .38) } & :is(.checker-bar, .actions) .ghost:hover { background: var(--ink) }
+  & .palette { background: rgb(214 219 252 / .84); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) } & .palette::backdrop { background: none }
+}
+@media (prefers-reduced-transparency: reduce) { :root:not([data-theme=dark]) { --glass: #fbfaff; --sheet: #fbfaff; & :is(.hand summary, .hand details > div, .brand, .reach, .palette) { background: #fbfaff } } }
 
 @media (max-width: 64rem) { .triage header { grid-template-columns: auto minmax(0, 1fr) } .triage header :is(ul, div) { grid-column: 1 / -1 } .deck { grid-template-columns: auto 1fr auto; gap: .5rem; padding: 0 .75rem } .hand { justify-self: center } .hand summary { width: 5.75rem } .brand { padding-right: .625rem; font-size: 0; gap: 0 } .find span, .find kbd { display: none } }
 @media (max-width: 52rem) { .columns, .evidence { grid-template-columns: minmax(0, 1fr) } .evidence aside { position: static } .roles { grid-template-columns: minmax(0, 1fr) } .role { min-height: 0; gap: 1.5rem } .role + .role { margin: -.75rem 0 0 !important } }

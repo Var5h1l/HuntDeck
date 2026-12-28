@@ -7,10 +7,9 @@ import { $, debounce, failed, load, matches, readList, root, toast, writeList, t
 const theme = $<HTMLButtonElement>('theme')
 theme.hidden = false
 theme.addEventListener('click', () => {
-  const dark = getComputedStyle(document.documentElement).colorScheme === 'dark' ||
-    (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.dataset.theme = dark ? 'light' : 'dark'
-  try { localStorage.setItem('huntdeck-theme', dark ? 'light' : 'dark') } catch { /* applies to this page only */ }
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  document.documentElement.dataset.theme = next
+  try { localStorage.setItem('huntdeck-theme', next) } catch { /* applies to this page only */ }
 })
 
 /** The hand of cards. The browser opens one at a time; a click elsewhere or Escape puts it back. */
