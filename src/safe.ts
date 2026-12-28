@@ -9,10 +9,13 @@ import { defangHost, OWNED, SHARED } from './hosts.ts'
 export const asRun = (text: string): string => text.replace(/\bhxxp/gi, 'http').replace(/\bfxp:\/\//gi, 'ftp://').replaceAll('[.]', '.')
 
 const isPrivate = (host: string): boolean => /^(?:127|10|0)\.|^192\.168\.|^169\.254\.|^172\.(?:1[6-9]|2\d|3[01])\.|^(?:192\.0\.2|198\.51\.100|203\.0\.113)\./.test(host)
-const isAddress = (host: string): boolean => /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)
 const LINK = /\b(https?|ftp)(:(?:\/\/|\\\/\\\/))([^\s/\\"'`<>|?#,;&)]+)((?:\\?\/[^\s\\"'`<>|?#&]*)?)/gi
 
 const bareHost = (authority: string): string => authority.replace(/^.*@/, '').replace(/:\d*$/, '').toLowerCase()
+
+/** For a command that a page writes itself, where no list of hostile addresses is at hand. */
+export const readOnly = (text: string): string => text.replace(LINK, (all: string, scheme: string, slashes: string, authority: string, page: string) =>
+  (bareHost(authority).includes('.') && !isPrivate(bareHost(authority)) ? `${scheme.toLowerCase() === 'ftp' ? 'fxp' : scheme.replace(/tt/i, 'xx')}${slashes}${defangHost(authority)}${page}` : all))
 
 export class Shield {
   readonly #hosts = new Set<string>()
@@ -48,5 +51,3 @@ export class Shield {
       })
   }
 }
-
-export { isAddress, isPrivate }

@@ -1,3 +1,4 @@
+import { readOnly } from '../src/safe.ts'
 import type { Saved } from '../src/site/result.ts'
 import { copyButton } from '../src/site/result.ts'
 import { escape, LABEL, short } from '../src/site/text.ts'
@@ -113,7 +114,7 @@ async function search(): Promise<void> {
     const pages = query ? entries.filter(entry => matches(`${entry.title} ${entry.hint}`.toLowerCase(), query)) : entries.filter(entry => entry.group === 'Pages')
     const groups = Map.groupBy(pages, entry => entry.group)
     const commands = known.filter(b => matches(b.text.toLowerCase(), query))
-    if (commands.length) groups.set('Attacker commands', commands.slice(0, 5).map(b => ({ group: '', title: short(b.text, 90), hint: LABEL[b.outcome], href: `behaviors/${b.id}/` })))
+    if (commands.length) groups.set('Attacker commands', commands.slice(0, 5).map(b => ({ group: '', title: short(readOnly(b.text), 90), hint: LABEL[b.outcome], href: `behaviors/${b.id}/` })))
     const rows = [...groups].map(([group, items]) => `<h2>${escape(group)}</h2>${items.slice(0, group === 'Pages' ? 12 : 5).map(item => `<a href="${root}${escape(item.href)}"><span>${escape(item.title)}</span><small>${escape(short(item.hint, 60))}</small></a>`).join('')}`)
     if (query) rows.push(`<h2>Keep looking</h2><a href="${root}rules/?q=${encodeURIComponent(query)}"><span>Find rules for "${escape(short(query, 40))}"</span></a><a href="${root}behaviors/?q=${encodeURIComponent(query)}"><span>Find attacks with "${escape(short(query, 40))}"</span></a>`)
     results.innerHTML = rows.join('')
