@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { defangHost, OWNED, SHARED } from '../hosts.ts'
 import { daysBetween } from './ledger.ts'
 
 export const SIGN_KINDS = ['ip', 'domain', 'url', 'sha256', 'sha1', 'md5'] as const
@@ -28,24 +29,12 @@ const MOST = 250
 export const refang = (text: string): string => text
   .replace(/[[({]\s*(?:\.|dot)\s*[\])}]/gi, '.').replace(/\[(:|:\/\/|\/)\]/g, '$1').replace(/^h(?:xx|tt|\*\*)p/i, 'http').replace(/^fxp/i, 'ftp')
 
-export const defang = (text: string): string => text.replace(/^http/i, 'hxxp').replace(/^([a-z]+:\/\/)?([^/]+)/i, (_, scheme: string = '', host: string) => `${scheme}${host.replaceAll('.', '[.]')}`)
+/** An address can carry a second one, such as a page that forwards. */
+export const defang = (text: string): string => (/^[a-z]+:\/\//i.test(text)
+  ? text.replace(/\b(https?|ftp|wss?|tcp|udp):\/\/([^/\s?#&]+)/gi, (_, scheme: string, host: string) => `${scheme.replace(/^http/i, 'hxxp')}://${defangHost(host)}`) : defangHost(text))
 
 /** File endings that also look like the end of a domain. */
 const FILE_ENDING = /\.(?:exe|dll|sys|ps1|psm1|vbs|vbe|js|jse|jar|bat|cmd|lnk|hta|zip|rar|gz|iso|img|msi|doc|docx|docm|xls|xlsx|xlsm|pdf|txt|log|php|asp|aspx|ashx|jsp|html?|json|xml|csv|png|jpe?g|gif|svg|css|py|pl|rs|md|so|bin|dat|tmp|cfg|conf|ini|plist|dylib|elf|yml|yaml|scr|com\.exe|local|internal|lan|corp|test|example|invalid)$/i
-
-/** Services that everyone uses. Their name alone is no sign of an attack, a page on them may be. */
-const SHARED = new Set(`github.com raw.githubusercontent.com gist.github.com gist.githubusercontent.com githubusercontent.com api.github.com codeload.github.com objects.githubusercontent.com
-gitlab.com bitbucket.org google.com www.google.com drive.google.com docs.google.com sites.google.com storage.googleapis.com googleapis.com www.googleapis.com gmail.com microsoft.com www.microsoft.com learn.microsoft.com
-login.microsoftonline.com microsoftonline.com graph.microsoft.com live.com login.live.com outlook.com office.com office365.com sharepoint.com onedrive.live.com windows.net blob.core.windows.net azurewebsites.net azureedge.net
-telegram.org api.telegram.org t.me telegra.ph discord.com discord.gg cdn.discordapp.com discordapp.com slack.com hooks.slack.com pastebin.com rentry.co rentry.org dropbox.com www.dropbox.com dl.dropboxusercontent.com
-cloudflare.com workers.dev pages.dev trycloudflare.com cloudflare-dns.com ngrok.io ngrok.com ngrok-free.app vercel.app netlify.app herokuapp.com firebaseapp.com web.app amazonaws.com s3.amazonaws.com cloudfront.net
-api.ipify.org ipify.org ipinfo.io ip-api.com icanhazip.com ifconfig.me checkip.amazonaws.com ident.me myip.opendns.com npmjs.com registry.npmjs.org npmjs.org pypi.org files.pythonhosted.org rubygems.org nuget.org
-transfer.sh file.io gofile.io mega.nz mega.co.nz mega.io anonfiles.com catbox.moe files.catbox.moe temp.sh bashupload.com wetransfer.com youtube.com www.youtube.com x.com twitter.com facebook.com linkedin.com www.linkedin.com reddit.com steamcommunity.com
-virustotal.com www.virustotal.com anydesk.com teamviewer.com screenconnect.com connectwise.com notion.so notion.site medium.com wordpress.com blogspot.com apple.com icloud.com zoom.us adobe.com mozilla.org python.org nodejs.org openai.com api.openai.com anthropic.com claude.ai huggingface.co docker.com hub.docker.com
-wa.me qurl.sh filebin.net tmpfiles.org dnslog.cn myexternalip.com api.iplocation.net iplocation.net sslip.io nip.io pythonanywhere.com pipedream.net r2.dev github.io cracked.to webhook.site requestbin.net oast.fun oast.pro oast.live interact.sh burpcollaborator.net localhost.run serveo.net bit.ly tinyurl.com tailscale.com localtonet.com example.com`.split(/\s+/))
-
-/** Companies whose every name is theirs. Customers do not get one of these. */
-const OWNED = /(?:^|\.)(?:microsoft|windows|windowsupdate|office|office365|live|google|github|apple|icloud|adobe|mozilla|cloudflare|wasabisys|gitee|telegram|virustotal|linkedin|facebook|whatsapp)\.(?:com|org|me)$/
 
 const isPublicAddress = (ip: string): boolean => {
   const parts = ip.split('.').map(Number)

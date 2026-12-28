@@ -43,6 +43,9 @@ const huntable = (items: Behaviour[]): Behaviour[] => {
   return items.filter(b => order.includes(b.verdict.outcome) && (b.verdict.outcome !== 'inconclusive' || b.artifact.raw.length > 40)).sort((a, b) => order.indexOf(a.verdict.outcome) - order.indexOf(b.verdict.outcome))
 }
 
+/** Each line is a comment, so nothing runs when the text lands in a terminal. */
+const asComment = (title: string, items: Behaviour[]): string => [`# ${plainTypography(title)}`, '# Attacker commands from a public report. Search for them, do not run them.', ...items.map(b => `# ${b.artifact.raw}`)].join('\n')
+
 const RULES: Record<string, string> = {
   silent: '<strong>No public rule finds this.</strong> Search for it yourself.',
   inconclusive: 'The report shortens this one. Search for the part that is shown.',
@@ -60,7 +63,7 @@ function leadStory(story: Ranked, report: ReportRecord, items: Behaviour[], doss
 <header><span class="mark" aria-hidden="true">!</span><h2>${text(story.title)}</h2><ul>${[...story.reasons, story.areas.join(', '), `${commands.length} ${plural(commands.length, 'command')} to search for`, silent ? `${silent} of them ${silent === 1 ? 'is' : 'are'} found by no public rule` : '', dossier?.hunts.length ? 'Tested hunt in KQL, Sigma, Splunk and ES|QL' : ''].filter(Boolean).map(line => `<li>${escape(line)}</li>`).join('')}</ul></header>
 <p class="from">${text(story.summary)} <span class="byline-in">${outside(story.url, escape(story.sourceName))}, ${longDate(story.published)}</span></p>
 <ol class="apart searches">${commands.slice(0, 3).map(b => `<li><a href="{root}behaviors/${b.id}/"><code>${escape(b.artifact.raw.length > 190 ? `${b.artifact.raw.slice(0, 186)} ...` : b.artifact.raw)}</code></a><p>${RULES[b.verdict.outcome]!}</p></li>`).join('')}</ol>
-<div class="actions"><a class="primary" href="${page}">Open this hunt</a>${copyButton(commands.map(b => b.artifact.raw).join('\n'), commands.length === 1 ? 'Copy the command' : `Copy ${commands.length} commands`)}${outside(story.url, 'Read the report', 'ghost')}</div>
+<div class="actions"><a class="primary" href="${page}">Open this hunt</a>${copyButton(asComment(story.title, commands), commands.length === 1 ? 'Copy the command' : `Copy ${commands.length} commands`)}${outside(story.url, 'Read the report', 'ghost')}</div>
 ${story.also.length ? `<p class="more-on">Also on this: ${story.also.slice(0, 5).map(other => outside(other.url, escape(other.sourceName))).join(', ')}</p>` : ''}
 </div></article>`
 }

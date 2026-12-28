@@ -1,6 +1,6 @@
 import { isLabPost } from '../engine/noise.ts'
 import type { Extractor } from '../engine/extract.ts'
-import { articleHtml, get, parseFeed, type FeedItem, type Source } from './feeds.ts'
+import { articleHtml, get, HIDDEN, isOwnArticle, parseFeed, type FeedItem, type Source } from './feeds.ts'
 import { parseReport, type ParsedReport } from './report.ts'
 import { loadNamed, loadNames, Names, saveNamed, type Named } from './names.ts'
 import { countSigns, loadSigns, mergeSigns, saveSigns, signsIn, type Sighting } from './signs.ts'
@@ -12,7 +12,7 @@ const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 /** Feeds append the site name or a date stamp to the title. */
 export const cleanTitle = (title: string, source: string): string =>
-  title.replace(new RegExp(`\\s*\\|\\s*${source}$`, 'i'), '').replace(/,?\s*\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \d+\w*\)$/, '')
+  title.replace(HIDDEN, '').replace(new RegExp(`\\s*\\|\\s*${source}$`, 'i'), '').replace(/,?\s*\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \d+\w*\)$/, '')
 
 /** Feeds that carry less than this many characters are treated as teasers. */
 const FULL_TEXT = 4000
@@ -146,7 +146,7 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
           throw error
         }
         // Some sites ignore the page number and send the first page again.
-        batch = batch.filter(item => !visited.has(item.url) && (!source.only || item.url.includes(source.only)) && (!source.since || item.published >= source.since))
+        batch = batch.filter(item => !visited.has(item.url) && isOwnArticle(item.url, source) && (!source.only || item.url.includes(source.only)) && (!source.since || item.published >= source.since))
         if (!batch.length) break
         for (const item of batch) visited.add(item.url)
         for (const item of batch) {

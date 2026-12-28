@@ -31,6 +31,8 @@ export function normalizeText(value: string): string {
     .replace(/(^|\s)\u2013(?=[A-Za-z])/g, '$1--')
     .replace(/[\u00a0\u2007\u202f]/g, ' ')
     .replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, '')
+    // These turn the reading direction around, so a file looks like another one.
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, char => `[U+${char.charCodeAt(0).toString(16).toUpperCase()}]`)
     .replace(/\bhxxp/gi, 'http')
     .replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.')
     .replace(/\[:\]/g, ':')

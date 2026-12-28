@@ -8,6 +8,18 @@ export interface Source {
   only?: string
   /** Skips anything older, for feeds that carry years of posts. */
   since?: string
+  /** Other sites that its articles live on. Anything else in the feed is dropped. */
+  sites?: string[]
+}
+
+/** The part of a host name that one owner has: `www.example.co.uk` belongs to `example.co.uk`. */
+export const siteOf = (host: string): string => { const parts = host.toLowerCase().split('.'); return parts.slice(parts.length > 2 && /^(?:ac|co|com|go|gov|ne|net|or|org)$/.test(parts.at(-2)!) ? -3 : -2).join('.') }
+
+/** Someone who takes over a feed must not be able to send readers to a site of their own. */
+export function isOwnArticle(url: string, source: Pick<Source, 'feed' | 'sites'>): boolean {
+  if (!URL.canParse(url)) return false
+  const { hostname, protocol, username, port } = new URL(url)
+  return /^https?:$/.test(protocol) && !username && !port && [siteOf(new URL(source.feed).hostname), ...source.sites ?? []].some(site => hostname === site || hostname.endsWith(`.${site}`))
 }
 
 export interface FeedItem {
@@ -36,13 +48,16 @@ const value = (node: unknown): string => {
   return String(node)
 }
 
+/** Characters that hide text or turn its direction around. */
+export const HIDDEN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g
+
 /** Some feeds escape twice and leave `&#;x26;#;39;` in the text. */
 const unescapeTwice = (text: string): string => text
   .replace(/&#;?x26;/gi, '&').replace(/&?#;?(\d{2,4});/g, (_, code: string) => String.fromCharCode(Number(code)))
 
 export function plainText(html: string): string {
   const { document } = parseHTML(`<!doctype html><html><body>${html}</body></html>`)
-  return unescapeTwice(document.body.textContent ?? '').replace(/\s+/g, ' ').trim()
+  return unescapeTwice(document.body.textContent ?? '').replace(HIDDEN, '').replace(/\s+/g, ' ').trim()
 }
 
 export const loadSources = async (): Promise<Source[]> =>
@@ -77,14 +92,40 @@ export function parseFeed(xml: string, source: string): FeedItem[] {
 
 const AGENT = process.env.HUNTDECK_USER_AGENT ?? 'Mozilla/5.0 (compatible; feed-reader/1.0)'
 
+/** No feed or article is near this size. */
+const LARGEST = 25_000_000
+
+/** Only public web addresses. A redirect must not lead into the network of the machine that reads. */
+export function isPublicUrl(url: string): boolean {
+  if (!URL.canParse(url)) return false
+  const { protocol, hostname, username } = new URL(url)
+  return /^https?:$/.test(protocol) && !username && /\.[a-z][a-z0-9-]+$/i.test(hostname) && !/\.(?:local|localhost|internal|lan|home|corp|test|invalid)$/i.test(hostname)
+}
+
 export async function get(url: string, accept = 'application/rss+xml, application/atom+xml, text/html;q=0.9, */*;q=0.5'): Promise<string> {
-  const response = await fetch(url, {
-    headers: { 'user-agent': AGENT, accept },
-    signal: AbortSignal.timeout(30_000),
-    redirect: 'follow',
-  })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.text()
+  const signal = AbortSignal.timeout(30_000)
+  let next = url
+  for (let hop = 0; hop < 6; hop++) {
+    if (!isPublicUrl(next)) throw new Error('the address leads outside the public web')
+    const response = await fetch(next, { headers: { 'user-agent': AGENT, accept }, signal, redirect: 'manual' })
+    const target = response.headers.get('location')
+    if (response.status >= 300 && response.status < 400 && target) {
+      await response.body?.cancel()
+      next = new URL(target, next).href
+      continue
+    }
+    if (!response.ok) { await response.body?.cancel(); throw new Error(`HTTP ${response.status}`) }
+    const parts: Uint8Array[] = []
+    let size = 0
+    for await (const part of response.body ?? []) {
+      size += (part as Uint8Array).length
+      if (size > LARGEST) throw new Error('the answer is too large')
+      parts.push(part as Uint8Array)
+    }
+    const type = /charset="?([\w-]+)/i.exec(response.headers.get('content-type') ?? '')?.[1] ?? 'utf-8'
+    try { return new TextDecoder(type).decode(Buffer.concat(parts)) } catch { return Buffer.concat(parts).toString('utf8') }
+  }
+  throw new Error('too many redirects')
 }
 
 /** Picks the element that holds the article body on a page with navigation around it. */

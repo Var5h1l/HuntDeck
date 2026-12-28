@@ -18,6 +18,8 @@
 - The last seven days in five lines, to copy for a team, and a page for each finished week.
 - New rules from Sigma, Elastic and Splunk on the week page, and a feed with hunts for each area.
 - Hunts for files that belong to Windows and for registry keys that programs write all day are gone.
+- Every address that an attacker used is defanged in every page, feed and file. Lists of commands are copied as comments.
+- Feeds can only bring articles from their publisher's own site, and the reader checks redirects and size.
 - Five more sources: Group-IB, Rapid7, Proofpoint, Socket and AhnLab.
 - The light theme is frosted glass over soft color. It now also works in browsers that force pages into dark mode.
 

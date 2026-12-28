@@ -1,3 +1,4 @@
+import { asRun } from '../src/safe.ts'
 import { Extractor } from '../src/engine/extract.ts'
 import { findCommands } from '../src/engine/pasted.ts'
 import type { Language } from '../src/engine/hunt.ts'
@@ -21,7 +22,7 @@ export function load<T>(file: string): Promise<T> {
     request = fetch(`${root}api/${file}${version}`).then(response => {
       if (!response.ok) throw new Error(`${file} returned HTTP ${response.status}`)
       return response.json()
-    }).catch(error => { cache.delete(file); throw error })
+    }).then(value => (file === 'behaviors.json' ? (value as { text: string }[]).map(item => ({ ...item, text: asRun(item.text) })) : value)).catch(error => { cache.delete(file); throw error })
     cache.set(file, request)
   }
   return request as Promise<T>
@@ -110,7 +111,7 @@ export function save(name: string, text: string, type = 'text/plain'): void {
 
 /** Quotes a cell, and stops a spreadsheet from running it as a formula. */
 export const csv = (rows: string[][]): string =>
-  rows.map(row => row.map(cell => `"${(/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`).join(',')).join('\r\n')
+  rows.map(row => row.map(cell => `"${(/^\s*[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`).join(',')).join('\r\n')
 
 /** A code fence longer than any run of backticks inside. */
 export function fence(text: string): string {

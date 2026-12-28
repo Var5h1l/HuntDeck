@@ -1,4 +1,6 @@
 import { ACCURACY, BASELINE } from '../cli/measure.ts'
+import { Shield } from '../safe.ts'
+import { siteOf } from '../pipeline/feeds.ts'
 import { openDesk, type DeskFiles } from '../triage/desk.ts'
 import type { Accuracy } from '../triage/score.ts'
 import type { Baseline } from '../triage/baseline.ts'
@@ -151,7 +153,13 @@ export async function buildSite(): Promise<void> {
   // The data is part of the version, so an open page never mixes two days.
   const assets = createHash('sha256').update([css, theme, ...scripts, ...Object.values(json)].join('')).digest('hex').slice(0, 10)
 
-  const write = async (file: string, body: string | Buffer): Promise<void> => {
+  // Rules and their queries have to name what they look for. Everything else is made safe to read.
+  const names = (text: string): string[] => text.match(/[\w-]+(?:\.[\w-]+)+/g) ?? []
+  const shield = new Shield(behaviours.map(b => b.artifact.raw), sightings.flatMap(item => [...item.signs.ip ?? [], ...item.signs.domain ?? []]),
+    [new URL(site.url).hostname, 'attack.mitre.org', 'nvd.nist.gov', ...[...new Set([...reports, ...news.stories, ...sightings].map(item => siteOf(new URL(item.url).hostname)))]],
+    [...[...written.of.values()].flatMap(hunt => hunt.all.flatMap(names)), ...Object.values(queries).flatMap(query => names(query.kql.toLowerCase()))])
+  const write = async (file: string, text: string | Buffer): Promise<void> => {
+    const body = typeof text === 'string' && /\.(?:html|md|xml|txt|json)$/.test(file) && !/^api\/(?:rules|kql|microsoft|parts|baseline|notes)\.json$/.test(file) ? shield.clean(text) : text
     const target = path.join(DIST, file)
     await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, body)
@@ -170,6 +178,7 @@ export async function buildSite(): Promise<void> {
     write('llms.txt', agentGuide(site)),
     ...[...dossiersOf(data)].map(([id, item]) => write(`reports/${id}/hunt.md`, item.notes)),
     ...(site.indexNow ? [write(`${site.indexNow}.txt`, site.indexNow)] : []),
+    write('security.txt', `Contact: ${site.repository}/security/advisories/new\nExpires: ${new Date(Date.now() + 180 * 86_400_000).toISOString().slice(0, 10)}T00:00:00Z\nPreferred-Languages: en\nCanonical: ${site.url}/security.txt\nPolicy: ${site.repository}/blob/main/SECURITY.md\n`),
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`),
     write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html' && !page.redirect).map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),
     ...Object.entries(json).map(([name, text]) => write(`api/${name}.json`, text)),
