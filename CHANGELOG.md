@@ -4,6 +4,7 @@
 
 - A page with every attacker command that no public Sigma rule matches, by program, with its age and the nearest rule.
 - A new design. The answer takes the command apart, with each part beside its explanation, and the color of the verdict fills the page. Navigation is a hand of cards at the lower edge.
+- The light theme is frosted glass over soft color. It now also works in browsers that force pages into dark mode.
 
 ## 2.0.1
 
