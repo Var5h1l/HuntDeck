@@ -200,7 +200,7 @@ ${desk(ALERTS[0]![1], ALERTS[0]![2]!)}</section>
 
 ${data.accuracy ? `<section><h2>Measured, not promised</h2><p>HuntDeck knows both sides: what attackers ran in ${stats.reports} reported break-ins, and what ${data.baseline.machines.length} healthy Windows machines run all day.</p><div class="stats">${([[percent(data.accuracy.normal.normal, data.accuracy.normal), 'of normal commands recognized as normal'], [percent(data.accuracy.normal.serious, data.accuracy.normal, 2), 'of normal commands called serious by mistake'], [percent(data.accuracy.attacks.serious + data.accuracy.attacks.check, data.accuracy.attacks), 'of attacker commands flagged']] as const).map(([n, text]) => `<a class="stat" href="{root}accuracy/"><b>${n}</b><span>${text}</span></a>`).join('')}</div><p><a class="more-link" href="{root}accuracy/">How this is measured, and its limits</a></p></section>` : ''}
 
-<section class="card strip"><div><h2>Use it where you work</h2><p>Select a command in Defender, Sentinel, Splunk or Elastic, right-click and choose "Check with HuntDeck". The browser extension is a few lines of code and cannot read your pages.</p></div><a class="button" href="{root}connect/">Set it up</a></section>
+<section class="strip"><div><h2>Use it where you work</h2><p>Select a command in Defender, Sentinel, Splunk or Elastic, right-click and choose "Check with HuntDeck". The browser extension is a few lines of code and cannot read your pages.</p></div><a class="button" href="{root}connect/">Set it up</a></section>
 
 <section><h2>What it knows</h2><div class="stats">${([
   [stats.behaviours, 'commands that attackers ran', 'behaviors/'], [stats.reports, 'public threat reports, read daily', 'reports/'],

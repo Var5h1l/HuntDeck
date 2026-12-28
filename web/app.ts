@@ -13,13 +13,13 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('huntdeck-theme', dark ? 'light' : 'dark') } catch { /* applies to this page only */ }
 })
 
-const menu = $<HTMLButtonElement>('menu')
-const setMenu = (open: boolean): void => {
-  document.body.classList.toggle('menu-open', open)
-  menu.setAttribute('aria-expanded', String(open))
-}
-menu.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')))
-$('main').addEventListener('click', () => setMenu(false))
+/** The hand of cards. The browser opens one at a time; a click elsewhere or Escape puts it back. */
+const hand = [...document.querySelectorAll<HTMLDetailsElement>('.hand details')]
+addEventListener('click', event => { for (const card of hand) if (!card.contains(event.target as Node)) card.open = false })
+addEventListener('keydown', event => {
+  const card = event.key === 'Escape' && hand.find(item => item.open)
+  if (card) { card.open = false; card.querySelector('summary')!.focus() }
+})
 
 function count(): void {
   const n = readList().filter(item => item.state === 'todo').length
@@ -79,9 +79,8 @@ find.addEventListener('click', openPalette)
 document.addEventListener('keydown', event => {
   const typing = (event.target as Element).closest?.('input, textarea, select')
   if (((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing)) { event.preventDefault(); openPalette() }
-  if (event.key === 'Escape') setMenu(false)
 })
-palette.addEventListener('click', event => { if (event.target === palette) palette.close() })
+palette.addEventListener('click', event => { if (event.target === palette || (event.target as Element).id === 'palette-close') palette.close() })
 
 let latest = 0
 async function search(): Promise<void> {

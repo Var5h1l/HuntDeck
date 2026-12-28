@@ -7,7 +7,7 @@ import { loadCorpus } from '../src/pipeline/corpus.ts'
 import { loadParts } from '../src/pipeline/knowledge.ts'
 import { buildBehaviours, isTracked } from '../src/pipeline/ledger.ts'
 import { loadReports } from '../src/pipeline/store.ts'
-import { markParts, triageCard } from '../src/site/triage.ts'
+import { takeApart, triageCard } from '../src/site/triage.ts'
 import { zip } from '../src/site/zip.ts'
 import { readAlert, readEvents } from '../src/triage/alert.ts'
 import { ticket, triage, type Triage } from '../src/triage/assess.ts'
@@ -145,13 +145,18 @@ test('the card and the ticket escape and defang what they are given', { skip }, 
   assert.doesNotMatch(text, /http:\/\/evil/)
 })
 
-test('a marked command keeps its exact text and numbers each part once', () => {
-  const part = (piece: string, odd = false) => ({ piece, text: '', odd })
-  const plain = (html: string): string => html.replace(/<[^>]+>/g, '')
-  assert.equal(markParts('a -x <b> -y', [part('-x <b>', true), part('<b>'), part('-y'), part('none')]), 'a <mark class="odd" data-n="1">-x &lt;b&gt;</mark> <mark data-n="3">-y</mark>')
+test('a command taken apart keeps all of its text and explains each part once', () => {
+  const part = (piece: string, odd = false) => ({ piece, text: `about ${piece}`, odd })
+  const words = (html: string): string => [...html.matchAll(/<code[^>]*>(.*?)<\/code>/gs)].map(match => match[1]!.replace(/<[^>]+>/g, '')).join(' ')
+  const used = new Set<ReturnType<typeof part>>()
+  const parts = [part('-x <b>', true), part('<b>'), part('\\pub'), part('none')]
+  const html = takeApart('a -x <b> C:\\pub\\y.exe z', parts, used)
+  assert.equal(words(html), 'a -x &lt;b&gt; C:\\pub\\y.exe z')
+  assert.match(html, /C:<mark>\\pub<\/mark>\\y\.exe/)
+  assert.deepEqual([...used], [parts[0], parts[2]])
+  assert.equal(html.match(/Unusual/g)?.length, 1)
   const long = `-enc ${'A'.repeat(200)}`
-  assert.equal(plain(markParts(`${long} end`, [part(`${long.slice(0, 86)} ...`)])), `${long} end`)
-  assert.match(markParts(`${long} end`, [part(`${long.slice(0, 86)} ...`)]), /A<\/mark> end$/)
+  assert.match(takeApart(`${long} end`, [part(`${long.slice(0, 86)} ...`)], new Set()), /A<\/mark><\/code>.*<code>end<\/code>/s)
 })
 
 test('the extension asks for the menu entry and nothing else', async () => {
