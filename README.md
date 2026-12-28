@@ -1,14 +1,18 @@
 # HuntDeck
 
-You have an alert with a command line. Is it an attack, or just Windows being Windows?
+What should I hunt for today? HuntDeck reads public threat reports several times a day and answers with commands to search for, tested queries and the flaws that attackers use right now.
 
-Paste a command line from Windows. HuntDeck shows what each part does, whether clean machines run it, which real break-ins used it and which public rules would notice. When no rule does, it shows the nearest one and the text it wanted.
+- **[Today](https://huntdeck.tech/)** has the threat stories of the last seven days, sorted by what a defender can act on. **[This week](https://huntdeck.tech/week/)** has them on one page.
+- **[Build a hunt](https://huntdeck.tech/build/)** puts tested hunts into one query, in KQL, Sigma, Splunk or ES|QL.
+- **[Groups and malware](https://huntdeck.tech/who/)** has the reports about each name and one hunt for what the attackers ran.
+- **[What public rules miss](https://huntdeck.tech/missed/)** lists attacker commands that no public Sigma rule finds.
+- **[Check a command](https://huntdeck.tech/triage/)** shows what each part of a command line does and which real break-ins used it.
 
-It runs in your browser, needs no account and sends nothing anywhere. No AI model takes part in an answer, so the same input gives the same result.
+It needs no account and costs nothing. What you paste stays in your browser. Fixed rules write and test every query, and no AI model takes part in an answer.
 
 [Site](https://huntdeck.tech/) | [Blog](https://huntdeck.tech/briefs/) | [Check an alert](https://huntdeck.tech/triage/) | [Browser extension](https://huntdeck.tech/connect/) | [Guide](https://huntdeck.tech/guide/) | [How it works](https://huntdeck.tech/method/)
 
-![HuntDeck explains a certutil download: what each part does, what to check next and which real attacks used it](docs/screenshot.png)
+![The Today page of HuntDeck: the most important story of the week, the commands to search for and what public rules find](docs/screenshot.png)
 
 ## How often is it right?
 

@@ -1,25 +1,19 @@
 # Guide
 
-HuntDeck answers the question behind most security alerts: is this command an attack, and what do I check next?
+HuntDeck answers one question: what should I hunt for today? It reads public threat reports and the CISA list of exploited flaws, sorts them by what you can act on, and shows the commands to search for.
 
 ## Start here
 
-1. Paste the command from an alert on [Check an alert](https://huntdeck.tech/triage/). The whole alert works too, as text or JSON.
-2. If you know which program started it, add that. It often decides the matter: `whoami` from a web server is a different story than `whoami` from a colleague.
-3. Read the answer. It explains the parts of the command, shows real attacks with the same or a similar command and lists what to check.
-4. Copy the note into your ticket.
-5. If the alert is normal at your company, choose "Normal here" and say why. HuntDeck shows your reason the next time the same program runs the same command.
+1. Open [Today](https://huntdeck.tech/). The story at the top has the strongest evidence and something to search for in your logs.
+2. Choose "Open this hunt". The page has a tested query in KQL, Sigma, Splunk and ES|QL, every command, and the public rules that find them.
+3. Search your own logs. A command that no public rule finds is the best place to start, because no alert would have told you.
+4. Use the buttons above the other stories to see only Windows, Linux, cloud or whatever you look after. HuntDeck remembers the choice in this browser and marks what is new since your last visit.
+5. Use "Copy for an AI chat" on any report to take the whole page with you as text, for your notes or for an assistant of your choice.
+6. If you were away, [This week](https://huntdeck.tech/week/) has seven days on one page, with links to the weeks before.
 
-To skip the copying, [add HuntDeck to your SIEM](https://huntdeck.tech/connect/).
+## How the stories are sorted
 
-| Answer | What it means |
-|---|---|
-| Treat this as serious | Strong evidence, for example a high-severity rule, or an attack that used this command together with other signs. |
-| Check this | Some evidence. Software and administrators can cause it too. |
-| Normal on most networks | An everyday command. The account, the time or the parent can still make it odd. |
-| No evidence either way | Nothing matches. That does not make it safe. |
-
-The other pages are for people who hunt or write rules. They ask a second question: would a public detection rule have noticed?
+Fixed rules decide the order, and nobody pays for a place. A flaw that CISA lists as exploited counts most, then exploitation that the report describes, then public exploit code. A real intrusion, a named group, a new flaw and commands to search for add to that. Every day costs points. Several articles about the same flaw are one story.
 
 ## Three ideas to know first
 
@@ -40,14 +34,18 @@ The other pages are for people who hunt or write rules. They ask a second questi
 | Everyday | No rule matches, and none should. Administrators run it all the time. | Nothing. |
 | Unclear | The report cut the text short. | Read the original report. |
 
-## Six things to try
+## More to use
 
-1. **Check a command.** Paste one on the [check page](https://huntdeck.tech/check/). The text of a whole report works too. Nothing you paste leaves your browser.
-2. **Check your logs.** Export a day of process events as CSV or JSON and open it on [Check my logs](https://huntdeck.tech/logs/). It shows what to look at first. There is a sample if you have no log at hand.
-3. **Check your rules.** [Check my rules](https://huntdeck.tech/my-rules/) tests your KQL queries or Sigma files against real attacks and lists what to add next. [Check my logging](https://huntdeck.tech/logging/) shows what you could not see at all.
-4. **Run a hunt.** Pick one of the [ready-made hunts](https://huntdeck.tech/hunts/), follow the steps and search your logs for the commands on the page.
-5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://huntdeck.tech/list/) keeps notes and exports a plan you can put in a ticket.
-6. **Look something up.** [KQL and Sigma rules](https://huntdeck.tech/rules/) searches every public rule. Copy one, or download a whole search as KQL. The [decoder](https://huntdeck.tech/toolbox/) unwraps encoded commands and pulls out addresses and hashes.
+1. **Run a hunt.** Pick one of the [ready-made hunts](https://huntdeck.tech/hunts/), follow the steps and search your logs for the commands on the page.
+2. **See what rules miss.** [This page](https://huntdeck.tech/missed/) lists attacker commands that no public Sigma rule matches.
+3. **Test your rules.** [Test my rules](https://huntdeck.tech/my-rules/) runs your KQL queries or Sigma files against real attacks and lists what to add next. Nothing you paste leaves your browser.
+4. **See what is growing.** [What attackers do now](https://huntdeck.tech/now/) compares the techniques in recent reports with the weeks before.
+5. **Look up a name.** [Groups and malware](https://huntdeck.tech/who/) has the reports about each one, and one hunt for what the attackers ran.
+6. **Build your own hunt.** [Choose from all tested hunts](https://huntdeck.tech/build/) by name, platform and age, and copy them as one query.
+7. **Search for addresses and hashes.** [This page](https://huntdeck.tech/signs/) turns what the reports name into one query.
+6. **Look something up.** [KQL and Sigma rules](https://huntdeck.tech/rules/) searches every public rule. [Attacker tools](https://huntdeck.tech/programs/) shows how attackers use a program and what normal use looks like.
+7. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://huntdeck.tech/list/) keeps notes and exports a plan.
+8. **Follow by RSS.** [This feed](https://huntdeck.tech/hunts.xml) carries the stories with the queries inside. Programs and AI tools can start from [llms.txt](https://huntdeck.tech/llms.txt).
 
 Press Ctrl K, or Command K on a Mac, to search from any page.
 

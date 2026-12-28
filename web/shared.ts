@@ -1,5 +1,7 @@
+import { asRun } from '../src/safe.ts'
 import { Extractor } from '../src/engine/extract.ts'
 import { findCommands } from '../src/engine/pasted.ts'
+import type { Language } from '../src/engine/hunt.ts'
 import type { Artifact, Outcome, Rule, Verdict } from '../src/engine/types.ts'
 import { Engine } from '../src/engine/verdict.ts'
 import type { Published } from '../src/engine/published.ts'
@@ -20,7 +22,7 @@ export function load<T>(file: string): Promise<T> {
     request = fetch(`${root}api/${file}${version}`).then(response => {
       if (!response.ok) throw new Error(`${file} returned HTTP ${response.status}`)
       return response.json()
-    }).catch(error => { cache.delete(file); throw error })
+    }).then(value => (file === 'behaviors.json' ? (value as { text: string }[]).map(item => ({ ...item, text: asRun(item.text) })) : value)).catch(error => { cache.delete(file); throw error })
     cache.set(file, request)
   }
   return request as Promise<T>
@@ -86,6 +88,19 @@ export function toast(text: string): void {
   timer = setTimeout(() => node.classList.remove('show'), 2600)
 }
 
+export const copyText = (text: string): void => {
+  void navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('The browser blocked copying. Select the text instead.'))
+}
+
+const LANGUAGE = 'huntdeck-language'
+export function readLanguage(): Language {
+  try { const kept = localStorage.getItem(LANGUAGE); if (kept === 'sigma' || kept === 'spl' || kept === 'esql') return kept } catch { /* KQL, then */ }
+  return 'kql'
+}
+export function writeLanguage(language: Language): void {
+  try { localStorage.setItem(LANGUAGE, language) } catch { /* works for this page */ }
+}
+
 export function save(name: string, text: string, type = 'text/plain'): void {
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob([text], { type }))
@@ -96,7 +111,7 @@ export function save(name: string, text: string, type = 'text/plain'): void {
 
 /** Quotes a cell, and stops a spreadsheet from running it as a formula. */
 export const csv = (rows: string[][]): string =>
-  rows.map(row => row.map(cell => `"${(/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`).join(',')).join('\r\n')
+  rows.map(row => row.map(cell => `"${(/^\s*[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell).replaceAll('"', '""')}"`).join(',')).join('\r\n')
 
 /** A code fence longer than any run of backticks inside. */
 export function fence(text: string): string {

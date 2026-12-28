@@ -4,6 +4,23 @@
 
 - A page with every attacker command that no public Sigma rule matches, by program, with its age and the nearest rule.
 - A new design. The answer takes the command apart, with each part beside its explanation, and the color of the verdict fills the page. Navigation is a hand of cards at the lower edge.
+- The home page is now Today: the threat stories of the last seven days, sorted by what a defender can act on, with commands to search for. This week has the same on one page.
+- All useful articles are kept. Before, an article without a command was dropped.
+- Flaws that CISA lists as exploited have their own section, and stories about them rank first.
+- The alert, log, decoder and browser extension pages left the menu. They still work at their addresses.
+- Every report and command page has a hunt that HuntDeck wrote and tested, in KQL, Sigma, Splunk and ES|QL. It says how many normal commands the hunt also finds.
+- Addresses and hashes: what recent reports name as hostile, on one page, ready to copy as one query.
+- What attackers do now: the techniques in recent reports, compared with the weeks before, with a layer for ATT&CK Navigator.
+- Report pages show the CISA list, the EPSS forecast and connected reports, with the evidence for each connection. The whole page can be copied as text.
+- An RSS feed with the queries inside, `api/today.json` and `llms.txt`.
+- Pages for groups, malware and tools: their reports, one hunt for what the attackers ran, and the ATT&CK techniques without a public rule.
+- Build a hunt: choose from all tested hunts by name, platform, age and gap, and copy them as one query.
+- The last seven days in five lines, to copy for a team, and a page for each finished week.
+- New rules from Sigma, Elastic and Splunk on the week page, and a feed with hunts for each area.
+- Hunts for files that belong to Windows and for registry keys that programs write all day are gone.
+- Every address that an attacker used is defanged in every page, feed and file. Lists of commands are copied as comments.
+- Feeds can only bring articles from their publisher's own site, and the reader checks redirects and size.
+- Five more sources: Group-IB, Rapid7, Proofpoint, Socket and AhnLab.
 - The light theme is frosted glass over soft color. It now also works in browsers that force pages into dark mode.
 
 ## 2.0.1
