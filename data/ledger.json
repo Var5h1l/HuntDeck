@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "commits": {
   "sigma": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
   "elastic": "ac02ecf0d4129ee9aacb4d547982ae06c8d5435a",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
-  "hearth": "3fd038f34004c344820ccb3ca19a4d296cd70d88",
-  "microsoft": "6e2339fb07e60ce92a1ba05db891e107fff54a76"
+  "hearth": "ac82a7cee7acb170820a468251561b4539baf58f",
+  "microsoft": "88d56fb0c0f433b949809641be2a02ca253231d0"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {
@@ -5138,6 +5138,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:powershell -file ...\\attachments\\sentitems\\*\\r-*.ps1": {
+   "firstReported": "2026-12-28",
+   "outcome": "inconclusive",
+   "since": "2026-12-28",
+   "history": []
+  },
   "command:powershell -file $*": {
    "firstReported": "2026-03-16",
    "outcome": "silent",
@@ -5334,6 +5340,12 @@
    "firstReported": "2023-08-17",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:powershell -windowstyle hidden -encodedcommand ... (system)": {
+   "firstReported": "2026-12-28",
+   "outcome": "fires",
+   "since": "2026-12-28",
    "history": []
   },
   "command:powershell -windowstyle hidden -nologo -noprofile -command get-mailbox -resultsize unlimited | foreach-object { add-mailboxpermission -identity $*.primarysmtpaddress -user * -accessrights fullaccess -automapping:$* -confirm:$* }": {
