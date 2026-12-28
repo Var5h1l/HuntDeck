@@ -125,3 +125,25 @@ No query, rule or verdict comes from a model.
 ## Corrections
 
 If a verdict is wrong, open an issue with the command and the rule. The engine, the notes and every past verdict are in the repository.
+
+## How hunts are tested
+
+HuntDeck writes a hunt for each command, registry key and file that a report quotes. It keeps the program and the pieces of text that stay the same when an attacker changes names and addresses. Fixed rules choose the pieces. No AI model writes a query.
+
+Three checks follow, on every build:
+
+1. **It has to find the attack.** The KQL and the Sigma rule are run against the event that the command would leave behind. A hunt that does not find it is dropped.
+2. **It should leave normal work alone.** Windows commands are compared with 2,388 commands from seven clean machines. A hunt that finds more than four of them is dropped, and the page shows the count for the rest. Seven machines are few, so expect more noise in a company.
+3. **It may find more.** The page says how many commands from other reports the same hunt finds.
+
+All four languages are written from the same parts. On December 28, 2026, 1,410 hunts were run in Microsoft's Kusto engine and in Elasticsearch 9.6 against the reported activity. Each one found its own. The Splunk text has not been run in Splunk.
+
+A hunt that finds the reported command does not find every version of the attack. Read it, run it over a short period first, and change it for your systems.
+
+## Where addresses and hashes come from
+
+An address is taken from a report only when its publisher marked it with brackets, as in `example[.]com`. That mark means "hostile, do not open". Services that everyone uses are left out. After 180 days an entry is removed.
+
+## How reports are connected
+
+Two reports are connected when they name the same address, hash or flaw, or show the same command. The page always says which one. A value that more than eight reports name is ignored, because it is probably a shared service.

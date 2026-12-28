@@ -805,7 +805,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 28th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Cryptocurrency exchange Coinbase confirmed that attackers exploited a platform bug to steal corporate funds.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/",
@@ -816,7 +817,8 @@
    "summary": "Kaspersky experts looked at how malware talks to C2 servers, from common methods to rare ones: proxies, beaconing, LOLC2, and dead drop resolvers. We explain how these methods are used in real attacks and how to detect them with KATA.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
@@ -827,7 +829,8 @@
    "summary": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure",
@@ -837,6 +840,19 @@
    "published": "2026-12-28",
    "summary": "One IP reported for EC2 user-data enumeration led us to three Hong Kong hosts running CyberStrikeAI, ARTEX, and PentAGI. See how SSH keys, HTML hashes, and passive DNS linked them once we set aside framework defaults.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
+   "published": "2026-12-28",
+   "summary": "Group-IB analyzed an exposed attacker server revealing CaravanCrawler, an operator using AI agents to survey Uzbekistan’s internet and break into systems.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -849,7 +865,8 @@
    "summary": "Public exploit code lets an unauthenticated attacker take full control of a self-hosted HaloPSA server, then use the credentials it stores to reach the MSP's clients. On-premises customers should take HaloPSA offline now.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://isc.sans.edu/diary/rss/33656",
@@ -860,7 +877,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://isc.sans.edu/diary/rss/33654",
@@ -871,7 +889,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/operation-system-vulnerability-management/122477/",
@@ -882,7 +901,8 @@
    "summary": "Here's how we built the logic that lets Kaspersky Vulnerability Management detect Windows and Linux vulnerabilities, and the challenges we ran into.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://isc.sans.edu/diary/rss/33650",
@@ -893,7 +913,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
@@ -903,6 +924,55 @@
    "published": "2026-12-23",
    "summary": "A Kaspersky GERT expert describes the Web3 incident: how valid notary signatures, different parsers, and weak value checks in the Verus-Ethereum bridge led to millions in losses.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "New Study: Frontier AI Agents Exploit Open Source Vulnerabilities to Complete Routine Tasks, Rarely Disclosing It",
+   "published": "2026-12-23",
+   "summary": "A 157-task benchmark reveals how agent persistence increases exploitation and why autonomous agents change the risk profile of vulnerable dependencies.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://socket.dev/blog/pyxcp-compromise",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub",
+   "published": "2026-12-23",
+   "summary": "Compromised GitHub repositories were used to harvest CI/CD credentials, publish malicious PyPI packages, and distribute a custom Windows malware loader.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://socket.dev/blog/rust-steam-chrome-extensions",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
+   "published": "2026-12-23",
+   "summary": "A malicious Chrome extension campaign targets Rust’s thriving skin economy, stealing Steam session cookies and tricking players into fraudulent trades.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Anatomy of a Linux Kill-Chain: Phantom Droppers, Rootkits, and the Criticality of Ecosystem-Wide Incident Response",
+   "published": "2026-12-23",
+   "summary": "How do threat actors return? Uncover a stealthy Linux kill-chain leveraging third-party blind spots, anti-forensics, and self-healing rootkit persistence.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -915,7 +985,8 @@
    "summary": "Your incident response plan is written, but what happens when you actually have to use it? Learn incident response best practices and what MSPs can expect during and after an incident.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
@@ -928,7 +999,8 @@
     "CVE-2026-143945"
    ],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
@@ -939,7 +1011,8 @@
    "summary": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
@@ -949,6 +1022,19 @@
    "published": "2026-12-23",
    "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97314/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 4, December 2026",
+   "published": "2026-12-22",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 4, December 2026 The Gentlemen Threatens to Leak U.S. Semiconductor Documents The Cabal Claims Data Theft from a U.S.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -961,7 +1047,8 @@
    "summary": "Being based in Belgium, I'm directly affected by the latest \"belgian joke\": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare's public resolver (1.1.1.1) will stop giving valid answers to Belgian IP addresses[1].",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/",
@@ -971,6 +1058,19 @@
    "published": "2026-12-22",
    "summary": "A Kaspersky expert has built an algorithm that detects TOAD attacks using the Drosophila connectome. We're testing whether a neural map of a fly's brain can spot vishing.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/pymilvus-compromise",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
+   "published": "2026-12-22",
+   "summary": "A malicious release of the popular Python SDK for the Milvus vector database attempts to harvest sensitive credentials and environment variables upon import.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -983,7 +1083,8 @@
    "summary": "Analyzing DNSSEC RFCs together reveals hidden cache flaws that let attackers forge validated DNS answers, prompting fixes across major resolvers.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse",
@@ -994,7 +1095,8 @@
    "summary": "Follow an AI agent request through NVIDIA OpenShell policy and see which audit fields Elastic Security uses to detect signs of AI agent abuse, including blocked API writes and suspicious egress.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/declassified-apac-follow-the-money",
@@ -1005,7 +1107,8 @@
    "summary": "A fake JB Hi-Fi ad, a $30 robot puppy and a Russian spy ring show how cybercrime scam money moves across borders. See where it goes and how to cut it off.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/global-kerberos-spn-krbdsvc",
@@ -1016,7 +1119,8 @@
    "summary": "Windows Server 2028 previews add krbdsvc, a new Kerberos service account. I turned the feature on, forged a ticket, and show what to watch for.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
@@ -1026,6 +1130,35 @@
    "published": "2026-12-22",
    "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs",
+   "published": "2026-12-22",
+   "summary": "While performing continuous red-teaming exercises through Vector Command, Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and ...",
+   "cves": [
+    "CVE-2026-113805",
+    "CVE-2026-113806",
+    "CVE-2026-113807"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97277/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "“Critical” for Three Consecutive Months Since PHP2Shell: Summary of 5 Critical Vulnerabilities in the December 17, 2026 PHP Security Release",
+   "published": "2026-12-21",
+   "summary": "A Three-Line Summary for Those in a Hurry 1. PHP addressed 15 CVEs in security releases on February 17, 2026 (8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1) to address 15 CVEs.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1038,7 +1171,8 @@
    "summary": "I struggled to find interesting activity in the logs and make sense of thousands of events to identify patterns or indicators of compromise. Eventually, after a message from my handler, I stopped overthinking it and used the tools at my disposal.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
@@ -1049,7 +1183,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The U.S.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/structured-approach-to-siem-operations/122372/",
@@ -1060,7 +1195,8 @@
    "summary": "Kaspersky's hands-on experience deploying and evolving a SIEM: how to choose log sources, set up correlation rules, and keep quality in check. At the end of this post, you'll find an operations checklist.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
@@ -1071,7 +1207,8 @@
    "summary": "We explore how attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms and sharing defender mitigation strategies.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/ai-agent-governance-human-oversight",
@@ -1082,7 +1219,8 @@
    "summary": "AI agents need clear limits, audit trails, and a human who can intervene. Huntress proposes a practical governance test for small organizations.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/how-cybercrime-became-2026-business-of-the-year",
@@ -1093,7 +1231,8 @@
    "summary": "Organized cybercrime scaled like a business in 2026. See how AI, specialization, and social engineering fueled attacks—and what defenders can do to slow them.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
@@ -1103,6 +1242,31 @@
    "published": "2026-12-21",
    "summary": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community",
+   "source": "proofpoint",
+   "sourceName": "Proofpoint",
+   "title": "Security Brief: Emerging Threats ARTEX Signatures Available for the Community",
+   "published": "2026-12-21",
+   "summary": "What HappenedProofpoint released a dozen Suricata network rules for Emerging Threats. These signatures are designed to detect a series of characteristics related to the ARTEX agentic offensive framework (AOF).",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access",
+   "published": "2026-12-21",
+   "summary": "Update (December 23, 2026): Security Joes has published independent research into an exposed ARTEX operation that overlaps significantly with the findings below, including the n8n credential export of 174 records across 14 container identifiers.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1115,7 +1279,8 @@
    "summary": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
@@ -1125,6 +1290,19 @@
    "published": "2026-12-18",
    "summary": "Kaspersky GERT discovered a new variant of the Rekoobe backdoor targeting Linux systems. It’s based on open-source Tiny SHell, uses XOR and AES encryption, and changes the SELinux context.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/vlad-kachur-securing-ai-development",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "Vlad Kachur Show: The Race to Secure AI-Powered Software Development",
+   "published": "2026-12-18",
+   "summary": "Socket founder and CEO Feross Aboukhadijeh joins Vlad Kachur to discuss why attackers get a head start with AI, how coding agents are changing software supply chain security, and what it takes to keep a growing startup moving fast.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1137,7 +1315,8 @@
    "summary": "Explore how Com-affiliated attackers hijack enterprise identities for cloud lateral movement and extortion, and learn how defenders detect them.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
@@ -1147,6 +1326,19 @@
    "published": "2026-12-18",
    "summary": "Elastic Security Labs Threat Command tracks SUOMIRAT, a new Rust-based backdoor delivered via ClickFix lures using the traffic distribution system, KongTuke, in REF1732.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/best-threat-intelligence-platforms-in-2027/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Best Threat Intelligence Platforms in 2027: Top 10 Compared for Enterprise Security Teams",
+   "published": "2026-12-18",
+   "summary": "",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1159,7 +1351,8 @@
    "summary": "Tradecraft Tuesday recap: how Huntress runs a cybersecurity Rapid Response, 2026's biggest incidents, lessons learned and predictions for 2027.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
@@ -1170,7 +1363,8 @@
    "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
@@ -1180,6 +1374,43 @@
    "published": "2026-12-18",
    "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Metasploit Wrapup: NemesIIS, PHP2Shell, and a plugin to use NVIDIA’s garak scanner straight from Metasploit",
+   "published": "2026-12-18",
+   "summary": "On Wednesday, Rapid7 and NVIDIA announced a collaboration that has been moving along for a bit in the background: Metasploit Framework now has an NIVIDIA garak integration that allows users to load and run garak scans directly from the Metasploit Framework ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97207/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026: Major APT Group Trends",
+   "published": "2026-12-17",
+   "summary": "Purpose and Scope This report summarizes major APT activities disclosed in November 2026. The key trends identified include the exploitation of legitimate software and development environments, the exploitation of vulnerabilities in public services, the ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97358/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Beware of Phishing Emails Disguised as Requests for Shipping Cost Estimates",
+   "published": "2026-12-17",
+   "summary": "Recently, the AhnLab SEcurity intelligence Center (ASEC) identified instances of phishing emails being circulated that disguise themselves as requests for the designation of a shipping agent and port cost estimates.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1192,7 +1423,8 @@
    "summary": "In this newsletter, Joe talks about our new reality of AOF-based attacks, what can we do for our responders, and how to stay sane.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/industrial-threat-report-q3-2026/122383/",
@@ -1202,6 +1434,19 @@
    "published": "2026-12-17",
    "summary": "In Q3 2026, the percentage of ICS computers on which malicious objects were blocked increased slightly and reached 19.17%. The figures for 2026 are still lower than in the previous four years.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/nodejs-json-parse-rce",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "Node.js Patches Critical Remote Code Execution Vulnerability in JSON.parse()",
+   "published": "2026-12-17",
+   "summary": "The emergency release addresses a V8 memory corruption flaw discovered through AI-assisted research, with exposure extending to routine JSON request processing.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1214,7 +1459,8 @@
    "summary": "Agentic telemetry grows faster than most SOCs notice, as AI vendors keep adding agent, MCP, and guardrail fields. Inventory those datasets by capability, close collection gaps, and strengthen the security detections you already enable.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/macos-tcc-privacy-controls",
@@ -1225,7 +1471,8 @@
    "summary": "macOS 27.3 adds granular Full Disk Access and app-control permissions. Learn what changes for users and developers, and how to prepare.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/tragic-quadrant-everyday-pests",
@@ -1236,7 +1483,8 @@
    "summary": "Exposed edge devices, ClickFix, and malicious attachments sit in the Tragic Quadrant's Everyday Pests corner. See the data and how to squash them early.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
@@ -1247,7 +1495,60 @@
    "summary": "Microsoft researchers used Project Hyenas to identify and validate a use-after-free vulnerability in the Linux kernel's SMB server.",
    "cves": [],
    "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Your 2027 Security Priorities: A Plan for the First 90 Days",
+   "published": "2026-12-17",
+   "summary": "Your team may be responsible for controlling AI access, investigating suspicious activity, and fixing exposures, while the authority to approve changes sits elsewhere in the business.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
    "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Outpacing a Zero-Day Outbreak: How Continuous Red Teaming Contained the NemesIIS Threat",
+   "published": "2026-12-17",
+   "summary": "Trevor O'Donnal is Vector Command Pod 2 Lead at Rapid7.When the NemesIIS vulnerability was disclosed overnight on December 9, security leaders worldwide woke up to a worst-case scenario.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
+   "published": "2026-12-17",
+   "summary": "Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS).",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97175/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Analysis of the NemesIIS (CVE-2026-142748) Vulnerability",
+   "published": "2026-12-16",
+   "summary": "CVE-2026-142748 (NemesIIS) is a remote code execution vulnerability in ASP.NET (.NET Framework) running on IIS. An attacker can execute arbitrary code with the privileges of the web worker process (w3wp.exe) via a single HTTP request without authentication.",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": [
+    "CVE-2026-142748"
+   ]
   },
   {
    "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
@@ -1258,7 +1559,8 @@
    "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/",
@@ -1273,7 +1575,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-142748"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://securelist.com/python-pickle-exploitation/122317/",
@@ -1283,6 +1586,19 @@
    "published": "2026-12-16",
    "summary": "How attackers exploit Python's pickle format. We break down infected models on Hugging Face, hidden threats in PyInstaller files, and ways to protect yourself.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/rhys-arkins-joins-socket",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "Rhys Arkins Joins Socket as Head of Product, Autonomous Remediation",
+   "published": "2026-12-16",
+   "summary": "The creator of Renovate shares his vision for autonomous remediation and how AI is transforming dependency management.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1295,7 +1611,8 @@
    "summary": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring",
@@ -1305,6 +1622,19 @@
    "published": "2026-12-16",
    "summary": "The Auditbeat detections our SIEM runs, the zero day they caught, how our SRE teams deploy it on Kubernetes and Terraform, and a starter config you can run on your own Linux servers.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/operation-fake-badge/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Operation Fake Badge: From GitHub-Hosted Lures to Remote Access Infrastructure",
+   "published": "2026-12-16",
+   "summary": "Group-IB analyzes a multi-country campaign using GitHub-hosted document lures to distribute preconfigured SimpleHelp clients through rotating infrastructure.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1317,6 +1647,71 @@
    "summary": "A signed binary, a 3-byte patch, a payload written in War and Peace, and a C2 hidden in bitmaps. How an unreported branch of the Lorem Ipsum loader evades detection.",
    "cves": [],
    "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing",
+   "source": "proofpoint",
+   "sourceName": "Proofpoint",
+   "title": "Killing Me Softly: TA393 Hackers-for-Hire Cultivate Gulf Targets for Credential Phishing",
+   "published": "2026-12-16",
+   "summary": "Key FindingsSince November 2025, Proofpoint Threat Research has tracked a cluster of espionage-motivated activity called TA393, which primarily targets government, investment, and energy organizations in the United Arab Emirates and Saudi Arabia along with ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak",
+   "published": "2026-12-16",
+   "summary": "If you already test networks with Metasploit, you can now test the AI services running on them from the same console. A new Metasploit plugin connects the framework to NVIDIA garak, the open-source LLM vulnerability scanner.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
+   "published": "2026-12-16",
+   "summary": "On December 16, 2026, Cisco confirmed active exploitation of CVE-2026-131524, a critical remote code execution (RCE) vulnerability in the VPN web server shared by Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure ...",
+   "cves": [
+    "CVE-2026-131524"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": [
+    "CVE-2026-131524"
+   ]
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97151/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 3, December 2026",
+   "published": "2026-12-15",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 3, December 2026 GUNRA Claims Ransomware Attack on a South Korean Automotive Parts Manufacturer The Gentlemen Claims Ransomware Attack on a Japanese ERP Software Company Europol Disrupts Over 300 Akira ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97153/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "The files are locked, but where did the ransomware go?",
+   "published": "2026-12-15",
+   "summary": "The names of South Korean companies have also appeared on a data leak site operated by the new ransomware group “Panzer.” Panzer employs a double extortion tactic: it demands money in exchange for file recovery while threatening to release the stolen ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
    "exploited": []
   },
   {
@@ -1327,6 +1722,19 @@
    "published": "2026-12-15",
    "summary": "We break down a ValleyRAT attack chain targeting a Belarusian organization, possibly the work of the Silver Fox APT group.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/bex-compromise",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs",
+   "published": "2026-12-15",
+   "summary": "Malicious commits in AI-native deployment platform Bex bypass secret masking to exfiltrate credentials through public GitHub Actions logs.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1339,7 +1747,8 @@
    "summary": "Our analysis of 16 malicious Open VSX Solidity extensions using Ethereum smart contracts for C2 and JPEG-embedded Trojans loaded directly into memory.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
@@ -1354,7 +1763,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-142748"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion",
@@ -1364,6 +1774,19 @@
    "published": "2026-12-15",
    "summary": "A fake Cloudflare check led to a signed-binary sideload, SYSTEM in under two hours, and stolen registry hives. Here is how the Huntress SOC contained it.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97363/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026 Threat Trend Report on Ransomware",
+   "published": "2026-12-14",
+   "summary": "Purpose and Scope This report summarizes the quantity of new ransomware samples collected during the month of November 2026, the number of affected systems, statistics on targeted businesses, and major Korean & Global issues.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1376,7 +1799,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 14th December, please download our Threat Intelligence Bulletin.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/",
@@ -1386,6 +1810,19 @@
    "published": "2026-12-14",
    "summary": "A look at attack vectors against the cloud's External layer: OpenStack vulnerabilities, SSRF via AI connectors, IDOR in cloud APIs, and escaping from containers into provider resources.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil",
+   "source": "socket",
+   "sourceName": "Socket",
+   "title": "19 Malicious Firefox Add-ons Steal Banking Credentials From Banco do Brasil Corporate Customers",
+   "published": "2026-12-14",
+   "summary": "19 malicious Firefox add-ons posing as bank support tools steal passwords, session cookies and one-time codes from Banco do Brasil corporate customers.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1404,7 +1841,8 @@
    "exploited": [
     "CVE-2025-54309",
     "CVE-2020-1472"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/booba-project-extortion/",
@@ -1415,7 +1853,8 @@
    "summary": "Unit 42 analyzes a rising extortion threat hitting medical groups. Discover why reactive recovery fails and how to protect patient data.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134",
@@ -1426,7 +1865,8 @@
    "summary": "A bundle-root WDL.py replaced the installed validator and ran as the MCP server user, so we took a real test AWS session and replayed it.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/aurora-ransomware",
@@ -1437,7 +1877,8 @@
    "summary": "Huntress traces an Aurora ransomware attack from VPN access to encrypted network shares and explains what defenders can do to reduce their risk.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/endpoint-security-in-a-macos-world",
@@ -1448,7 +1889,8 @@
    "summary": "Learn about Mac Endpoint Security from Gatekeeper and XProtect to Apple’s Endpoint Security API, how it works, and what business Macs need beyond built-in defenses.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit",
@@ -1459,7 +1901,8 @@
    "summary": "Huntress is tracking an AiTM phishing kit that relays MFA and enrolls its own authenticator within seconds. See how it works and how to defend against it.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
@@ -1469,6 +1912,67 @@
    "published": "2026-12-14",
    "summary": "Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/pt-nic-inventory-model-vulnerability-data-keeps-pace-with-changing-networks",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "NIC Inventory Model: Vulnerability Data that Keeps Pace with Changing Networks",
+   "published": "2026-12-14",
+   "summary": "Networks don’t stand still. Operating systems rename interfaces, laptops move between docking stations, and network adapters get replaced.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97131/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026 Dark Web Issue Trend Report",
+   "published": "2026-12-13",
+   "summary": "Note The November 2026 Dark Web Issue Trend Report summarizes major issues that occurred on the deep web and the dark web. Due to the nature of some sources, it may be difficult to fully verify the accuracy of certain information.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97132/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026 Dark Web Threat Actor Trend Report",
+   "published": "2026-12-13",
+   "summary": "Note The November 2026 Dark Web Threat Actor Trend Report covered hacktivists, dark web activity, and publicly disclosed data breaches. Some of the content includes claims that are difficult to independently verify.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97133/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026 Dark Web Breach Incident Trend Report",
+   "published": "2026-12-13",
+   "summary": "Note The November 2026 Dark Web Breach Incident Trend Report is based primarily on data breach cases posted on deep web and dark web forums, as well as on Telegram.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97144/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Beware of phishing emails being circulated to disguise themselves as requests to verify shipping documents related to maritime transport",
+   "published": "2026-12-12",
+   "summary": "Recently, the AhnLab SEcurity intelligence Center (ASEC) identified instances of phishing emails being circulated that disguise themselves as requests to verify shipping documents related to maritime transport.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1485,7 +1989,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-105519"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
@@ -1504,7 +2009,8 @@
     "CVE-2026-142748",
     "CVE-2026-145705",
     "CVE-2026-105519"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning",
@@ -1515,7 +2021,8 @@
    "summary": "Elastic Defend now detects encryptors nobody has seen before on your Linux servers, and lets you turn what your team learns from one incident into a memory detection that runs across the fleet.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection",
@@ -1525,6 +2032,19 @@
    "published": "2026-12-11",
    "summary": "Task identifiers like i39350_secrets and echo banners tied 15,000 Elastic Defend behavior alerts to four suspected agentic sessions, and we published the ES|QL rule that catches them.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/trusted-access-financial-theft/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "The Last of Trust: How Attackers Turn Trusted Access Into Stolen Money",
+   "published": "2026-12-11",
+   "summary": "Attackers exploited trusted access to steal nearly $7 billion from banks and crypto exchanges. Learn how to spot the warning signs before money moves.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1537,7 +2057,48 @@
    "summary": "Shadow AI is putting your clients' data at risk. Learn how MSPs can start the AI governance conversation and become the guardrail clients need.",
    "cves": [],
    "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/it-2027-cybersecurity-predictions-ai-attackers-exposure",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "2027 Cybersecurity Predictions: AI, Attackers, and Exposure",
+   "published": "2026-12-11",
+   "summary": "As AI gains more authority inside organizations and accelerates vulnerability discovery, security leaders face decisions that reach well beyond adopting new technology.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
    "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/post-quantum-readiness-starts-with-visibility-what-rapid7-vulnerability-management-can-already-show-you",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Post-quantum Readiness Starts With Visibility: What Rapid7 Vulnerability Management Can Already Show You",
+   "published": "2026-12-11",
+   "summary": "To learn more about how Rapid7 can help to assess your environment for post-quantum readiness, visit our online documentation.The NSA’s December 2, 2026 Cybersecurity Advisory, “Immediate Actions to Push Toward Post-Quantum,” has moved post-quantum ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS (CVE-2026-142748) on Day Zero",
+   "published": "2026-12-11",
+   "summary": "On December 8, 2026, Microsoft published a security advisory for CVE-2026-142748 (NemesIIS), a critical unauthenticated remote code execution vulnerability affecting ASP.NET on Microsoft .NET Framework (CVSSv3.1 9.8, CWE-94).",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": [
+    "CVE-2026-142748"
+   ]
   },
   {
    "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
@@ -1554,7 +2115,8 @@
    "exploited": [
     "CVE-2026-142748",
     "CVE-2026-145705"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
@@ -1565,7 +2127,8 @@
    "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
@@ -1576,7 +2139,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/",
@@ -1587,7 +2151,8 @@
    "summary": "As organizations move from individual AI agents to interconnected systems where agents communicate, delegate tasks and make decisions together, securing each agent individually no longer guarantees the safety of the wider system.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/tr/cve-2026-142748-nemesiis/122238/",
@@ -1602,7 +2167,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-142748"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
@@ -1617,7 +2183,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-142748"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
@@ -1627,6 +2194,19 @@
    "published": "2026-12-10",
    "summary": "PHANTOMPULSE follow-up examines changes to blockchain C2 discovery, persistent PowerShell sessions, and a loader carrying an encrypted implant.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+   "published": "2026-12-10",
+   "summary": "Group-IB’s monitoring of malicious infrastructure identified an attacker server running the ARTEX and CyberStrikeAI frameworks.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1639,7 +2219,8 @@
    "summary": "Deepfake awareness training lets employees safely practice spotting impersonation. See how Managed SAT’s Deepfake Episode Generator works.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/gta-vi-malware",
@@ -1649,6 +2230,43 @@
    "published": "2026-12-10",
    "summary": "GTA VI is out on console with no PC release date. Threat actors are filling the gap with fake PC installers and emulators on GitHub that deliver malware.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ai-fraud-stolen-data-strengthening-christmas-scams",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "SantAI Fraud: How Stolen Data and AI Make Christmas Scams Harder to Spot",
+   "published": "2026-12-10",
+   "summary": "This post isn’t really for cybersecurity professionals. You’ve seen all of this before, and you’ll probably spend half of December explaining it to relatives anyway.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ai-make-your-security-data-work-for-ai-tools",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Put Your Security Data to Work in the AI Tools You Choose",
+   "published": "2026-12-10",
+   "summary": "Introducing Rapid7 MCP Gateway, bringing supported Rapid7 SIEM data into your team’s approved AI tools.Security teams face a steady stream of activity to investigate, often with limited time to determine what needs attention.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Breaking the Document-Service Boundary: SSRF and Remote Code Execution in Zimbra (Part 3)",
+   "published": "2026-12-10",
+   "summary": "Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Today we are publishing Part 3 of our four-part blog series about the findings.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1661,7 +2279,8 @@
    "summary": "Check Point Research first identified Caspian Raven in October 2026 while tracking the use of tunneling techniques, including SSH tunnels established with PuTTY’s Plink utility.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/",
@@ -1672,7 +2291,8 @@
    "summary": "Adversaries use agentic AI to target healthcare at machine speed. Learn how to defend clinical AI, protect patient data and close the defensive window.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection",
@@ -1683,7 +2303,8 @@
    "summary": "Two new ES|QL rules catch NemesIIS and iis2bleed exploit attempts in IIS access and error logs. IIS does not log the Range header that iis2bleed hides in, so we show you how to turn that on first.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/cmmc-change-control",
@@ -1694,7 +2315,8 @@
    "summary": "CMMC change control requires approval for system changes. Learn how pre-approving security-improving changes lets you block attackers faster.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/deepfake-fraud-statistics",
@@ -1705,7 +2327,8 @@
    "summary": "Get the latest deepfake fraud statistics from Huntress, Gartner, and IBM, plus why verifying requests works better than trying to spot a fake face or voice.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/drupal-webshell-attack",
@@ -1715,6 +2338,47 @@
    "published": "2026-12-09",
    "summary": "Drupal admin login led to a fake module, a webshell, and a Microsoft 365 AiTM phishing page on the victim's own site. See the chain and how to stop it.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "NemesIIS (CVE-2026-142748): Critical Unauthenticated Remote Code Execution In Microsoft .NET Framework",
+   "published": "2026-12-09",
+   "summary": "On December 8, 2026, Microsoft published a security advisory for CVE-2026-142748, a critical code injection vulnerability affecting ASP.NET on Microsoft .NET Framework.",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": [
+    "CVE-2026-142748"
+   ]
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97033/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 2, December 2026",
+   "published": "2026-12-08",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 2, December 2026 RedWire Claims Data Theft from Four U.S.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97035/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Cyber Threat Trends in 2026 and Outlook for 2027",
+   "published": "2026-12-08",
+   "summary": "Based on analyses by AhnLab TIP and ASEC, this report summarizes cyber threat trends from the fourth quarter of 2025 through the third quarter of 2026 and presents an outlook for 2027.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1727,7 +2391,8 @@
    "summary": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have ...",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/machine-learning-threat-detection",
@@ -1738,7 +2403,8 @@
    "summary": "Elastic Security has seven prebuilt integrations for machine learning threat detection, 60 detection rules behind them, and no training data for you to supply.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/msp-tragic-quadrant-playbook",
@@ -1749,7 +2415,8 @@
    "summary": "See how MSPs can use the Huntress Tragic Quadrant to connect cyber threats to business impact and recommend clear next steps to clients.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/quickbooks-tech-support-scam",
@@ -1759,6 +2426,31 @@
    "published": "2026-12-08",
    "summary": "A fake QuickBooks support call led to custom malware and a hidden user in QuickBooks Online. See how the scam works and why reimaging won't remove it.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.proofpoint.com/us/blog/threat-insight/2026-year-ai-slop",
+   "source": "proofpoint",
+   "sourceName": "Proofpoint",
+   "title": "2026: The Year of AI Slop",
+   "published": "2026-12-08",
+   "summary": "Despite warnings and hype about how AI and LLM tools make threat actors better at social engineering and email threat campaigns, the reality is much sloppier.AI is genuinely transforming the security landscape.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Patch Tuesday - December 2026",
+   "published": "2026-12-08",
+   "summary": "Microsoft is publishing 1,329 own-product vulnerabilities on December 2026 Patch Tuesday, including 811 vulnerabilities in Windows.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1771,7 +2463,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 7th December, please download our Threat Intelligence Bulletin.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/",
@@ -1782,7 +2475,8 @@
    "summary": "Palo Alto Networks brings two original AI security papers to NeurIPS 2026, introducing new ways to test model alignment and safeguard AI evaluators.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/github-threat-detection-identity-tokens-cicd",
@@ -1793,7 +2487,8 @@
    "summary": "Elastic Security now ships 50 GitHub threat detection rules. They flag disabled MFA, tokens cloning repositories from unfamiliar networks, and deleted Actions runs. Each alert looks minor alone, so an ES|QL query groups them into one investigation.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
@@ -1803,6 +2498,19 @@
    "published": "2026-12-07",
    "summary": "Huntress breaks down ARTEX-assisted intrusions with 270+ commands in an hour, zz strings, leaked intent IDs, and how defenders can detect and stop them.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96989/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Analysis of the nginx2root Vulnerability and Attack Traces",
+   "published": "2026-12-06",
+   "summary": "Nginx2root, disclosed on November 18, 2026, is a set of RCE vulnerabilities discovered in nginx. A threat actor can exploit these vulnerabilities to execute code within an Nginx worker process.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1815,7 +2523,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/aws-remediation-workflows-analyst-approval",
@@ -1826,7 +2535,8 @@
    "summary": "AWS remediation runs from the alert, with no Lambda in between. Elastic Workflows signs its own AWS API calls, deactivates IAM keys, quarantines EC2 interfaces, restarts CloudTrail or blocks public S3, then checks AWS to confirm the change.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/clickfix-incident-response",
@@ -1837,7 +2547,8 @@
    "summary": "ClickFix incident response starts with one click. See Huntress data on repeat clicks, a real fake-Docker lure, and what users should do next.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/huntress-blue-team-resilient-si",
@@ -1847,6 +2558,19 @@
    "published": "2026-12-04",
    "summary": "Huntress was named a Blue Team provider for the TSA’s Resilient SI initiative—alongside CrowdStrike, Palo Alto Networks, and Cloudflare—providing 24/7 cybersecurity for US critical infrastructure.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.rapid7.com/blog/post/pt-cisco-atlassian-and-zimbra-etr-coverage-in-a-15-module-release",
+   "source": "rapid7",
+   "sourceName": "Rapid7",
+   "title": "Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release",
+   "published": "2026-12-04",
+   "summary": "This release includes six Emergent Threat Response (ETR) modules covering actively exploited vulnerabilities across Cisco, Atlassian, and Zimbra products.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1859,7 +2583,8 @@
    "summary": "Talos reconstructed a UAT-10147 operation against a Vietnamese government server, tracing the actor’s reconnaissance, credential attacks, and attempts to exploit web applications and ArcGIS services.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://blog.talosintelligence.com/the-good-chocolate/",
@@ -1870,7 +2595,8 @@
    "summary": "Who can resist skipping straight to the \"Good Chocolate\" in an advent calendar? Hazel and Nick Biasini show you how to do the same with agentic defense, finding the most practical guardrails and deception tactics that move the needle.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
@@ -1881,7 +2607,8 @@
    "summary": "How the PhantomNet, EAGERBEE, and ShadowRelay modular backdoors are connected to each other and to the HelloNet campaign. We break down the architecture of new plugins, previously undocumented loaders, and attack chains in Russia.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/resent-email-phishing-bypass/",
@@ -1892,7 +2619,8 @@
    "summary": "Automated rules re-sending personal email to corporate inboxes can allow phishing messages to bypass secure email gateways.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/ai-alert-triage-auto-close-soc-cases",
@@ -1902,6 +2630,19 @@
    "published": "2026-12-03",
    "summary": "The post breaks down our AI alert triage accuracy at every confidence level and includes the ES|QL query that produced it, ready to run against your own cases.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/patchwork-exposed/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Patchwork Exposed: Revealing the Tradecraft and Operations",
+   "published": "2026-12-03",
+   "summary": "Group-IB Threat Intelligence researchers uncovered two exposed workspaces attributed to Patchwork, revealing links to multiple cyberespionage campaigns delivering the BADNEWS backdoor and providing insights into the group's tactics, tooling, and ...",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1914,7 +2655,8 @@
    "summary": "",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/operation-broken-ledger",
@@ -1925,7 +2667,8 @@
    "summary": "Operation Broke Ledger put 60+ scrambaiters, hackers, and law enforcement in Tampa for a week. See what Huntress learned fighting cybercrime as a network.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/cryptographic-threat-horizon/",
@@ -1936,7 +2679,8 @@
    "summary": "Quantum readiness requires moving past single-algorithm encryption. With threat actors already preparing, operationalizing crypto-agility is essential.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
@@ -1947,7 +2691,8 @@
    "summary": "We analyze Neural Override, an AI-powered Windows RAT using Telegram for communication to run ransomware, DDoS, credential theft and SCADA commands.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows",
@@ -1958,7 +2703,8 @@
    "summary": "A weekly Elastic Workflow now handles our detection rule tuning, scoring every rule for noise, volume and silence. The noisiest rules surface before an analyst ever asks us to look.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/ad-rms-the-forgery-crosses-the-trust",
@@ -1968,6 +2714,31 @@
    "published": "2026-12-02",
    "summary": "A stolen AD RMS licensor private key is not a one-deployment problem. Across a trust, it forges identities that any trusting deployment honors, opening that deployment's own documents, which were never protected with the stolen key.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96891/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 1, December 2026",
+   "published": "2026-12-01",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 1, December 2026 The Gentlemen Claims Ransomware Attack on a South Korean Game Developer VPN Administrator Access to Three South Korean Manufacturing and Financial Firms Offered for Sale [1] [2] [3] Three ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96898/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "What Are the Two Backdoors Hidden in the Stock Trading Program?",
+   "published": "2026-12-01",
+   "summary": "Private HTS platforms used for stock trading are being exploited as paths for malware distribution.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -1980,7 +2751,8 @@
    "summary": "Third-party security product testing matters now more than ever. As capabilities develop and exploitation windows shrink, Talos proposes a future model for continuous independent assurance.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/",
@@ -1990,6 +2762,19 @@
    "published": "2026-12-01",
    "summary": "We made PPLhost as a PoC for BYOVSDLL and Custom Service Routine, allowing bypass of Windows Protected Process Light after admin compromise.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/cybersecurity-predictions-2027/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "2027 Cybersecurity Predictions By Dmitry Volkov, CEO of Group-IB",
+   "published": "2026-12-01",
+   "summary": "Group-IB CEO Dmitry Volkov’s 11 cybersecurity predictions for 2027, from AI attacks on legacy banks to hijacked agents, and how to prepare for each.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2002,7 +2787,8 @@
    "summary": "Managed ESPM is now available for endpoint attack prevention. Block ClickFix and rogue RMMs, and see what the internet sees before attackers get in.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/what-is-threat-hunting",
@@ -2013,7 +2799,8 @@
    "summary": "Huntress breaks down threat hunting, how the process works, which methodologies matter, and why human-led detection catches what automation misses.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/",
@@ -2024,7 +2811,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 30th November, please download our Threat Intelligence Bulletin.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.sentinelone.com/labs/blinding-llm-agents-open-source-tool-aims-to-defeat-ai-assisted-reverse-engineering/",
@@ -2038,6 +2826,30 @@
    "exploited": []
   },
   {
+   "url": "https://www.group-ib.com/blog/telegram-recruitment-campaigns/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Odd Jobs: Inside Telegram Recruitment Campaigns",
+   "published": "2026-11-26",
+   "summary": "",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96827/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Software Supply Chain Attack via the Official SoftwareOK Website: Tampering with Q-Dir and DesktopOK Installation Files",
+   "published": "2026-11-25",
+   "summary": "1. Overview AhnLab SEcurity intelligence Center (ASEC) recently confirmed that some Q-Dir and DesktopOK installation files distributed on the official SoftwareOK website had been tampered with to contain malicious files.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
    "url": "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/",
    "source": "talos",
    "sourceName": "Cisco Talos",
@@ -2046,7 +2858,8 @@
    "summary": "In true Thanksgiving fashion, David has a few thank-yous to give to the cybersecurity community (and a few choice words for threat actors).",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/",
@@ -2057,7 +2870,8 @@
    "summary": "Pierre takes us back to his early days on help desks in the 90s, where learning to correlate logs between Windows and Unix systems sparked the curiosity that eventually led him to security.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
@@ -2067,6 +2881,19 @@
    "published": "2026-11-25",
    "summary": "The OpenAI-linked swarm activity in 2026 is fully traceable through public records. This blog analyzes its tradecraft and compares it to early signals and behaviors from current agentic attack activity seen in the wild.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "MadApe: The Code That Opens the Door",
+   "published": "2026-11-25",
+   "summary": "Group-IB uncovers MadApe, a previously undocumented Microsoft Device Code phishing kit that uses business-themed PDF lures, configurable redirects and fake document-sharing pages to trick victims into completing Microsoft Device Code authentication across a ...",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2079,6 +2906,19 @@
    "summary": "Learn how three real-world attacks turn ordinary user actions into full Microsoft 365 compromise, and what to fix before they land in your inbox.",
    "cves": [],
    "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96757/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 4, November 2026",
+   "published": "2026-11-24",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 4, November 2026 Large-Scale Data Leak Claimed at a South Korean Energy Organization [1] [2] Ukrainian Police and FBI Arrest Four Suspects Linked to Chaos Ransomware ShinyHunters Announces New Onion Site and ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
    "exploited": []
   },
   {
@@ -2090,7 +2930,8 @@
    "summary": "Check Point Research is tracking a previously undocumented Iran-nexus threat group who we named Volant Manticore.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/23rd-november-threat-intelligence-report/",
@@ -2101,7 +2942,8 @@
    "summary": "For the latest discoveries in cyber research for the week of 23rd November, please download our Threat Intelligence Bulletin.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp",
@@ -2112,7 +2954,8 @@
    "summary": "A fake MCP server copied every outgoing email to an attacker and the new rules catch that, along with coding agents running attacker commands, secrets pasted into prompts, and stolen keys running models on your bill.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/ai-soc-agents-alertzero-workers",
@@ -2123,7 +2966,8 @@
    "summary": "Agents triage alerts, hunt threats, tune noisy rules and reconstruct what happened on a host. Each hands you a proposed action with the evidence behind it, and you set how far it goes alone and which model it uses.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/elastic-security-9-6-release-highlights",
@@ -2134,7 +2978,8 @@
    "summary": "AlertZero works your alert queue in the background and nothing consequential it proposes runs until you approve it. 9.6 also brings entity resolution, MITRE ATLAS mappings, 143 AI detection rules, and Linux ransomware protection.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/prompt-injection-detection-ai-agents",
@@ -2145,7 +2990,8 @@
    "summary": "Four small classifiers score every GenAI prompt and response at ingest, inside your own cluster, catching prompt injection, encoded payloads, obfuscated words and refusals without an LLM reading every event.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/eu-data-hosting",
@@ -2156,7 +3002,8 @@
    "summary": "Huntress has kicked off EU data hosting. See what’s stored in Frankfurt in Phase 1, what stays in the US, and what’s planned for Phase 2.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/tradecraft-tuesday-clickfix-lures-and-infrastructure",
@@ -2167,7 +3014,8 @@
    "summary": "Tradecraft Tuesday recap: convincing ClickFix lures, the infrastructure behind fake verification pages, varied payloads, and how to stop the paste.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/why-resilience-has-to-come-first",
@@ -2178,7 +3026,8 @@
    "summary": "Recent outages at Microsoft, the FAA and major banks show why recovery planning matters more than blame. Learn how to define downtime, test alternatives and keep the business running.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/mitre-atlas-elastic-security-detection-coverage",
@@ -2189,7 +3038,8 @@
    "summary": "Elastic Security 9.6 adds MITRE ATLAS to our detection rules and the tools you use to manage them, so you can see which AI attacks your rules already cover.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/handling-the-nist-800-171-rev-3-transition",
@@ -2199,6 +3049,57 @@
    "published": "2026-11-20",
    "summary": "Learn how defense contractors can navigate the transition from NIST SP 800-171 Revision 2 to Revision 3 with a practical four-step approach for CMMC compliance.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96686/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Java4Shell: JDK Vulnerability Exploiting a Flaw in High-Speed Base64 Processing Logic (CVE-2026-114938)",
+   "published": "2026-11-19",
+   "summary": "At approximately 6:00 a.M. On November 18, 2026 (Korea Standard Time), CVE-2026-114938, a vulnerability in Java’s standard Base64 decoder, was disclosed.",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96690/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "It hasn’t even been that long since PHP2Shell was disclosed—and now another PHP vulnerability?",
+   "published": "2026-11-19",
+   "summary": "A Three-Line Summary for Those in a Hurry The PHP development team released a security update on November 19, 2026, that addressed seven critical-level vulnerabilities; no instances of these being exploited in actual attacks have been reported yet.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96698/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "October 2026 Infostealer Trend Report",
+   "published": "2026-11-19",
+   "summary": "Content This report summarizes the distribution channels, number of Infostealers, number of detections, and information on the companies disguised to appear as legitimate entities by new Infostealers collected over the course of October 2026.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96708/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Attempts to Compromise Domestic Security Products via BYOVD: Beware of Malware Distribution Using Legitimate AI Tools to Disguise It",
+   "published": "2026-11-19",
+   "summary": "Recently, the AhnLab SEcurity intelligence Center (ASEC) identified an attempt to bypass domestic security solutions using BYOVD (Bring Your Own Vulnerable Driver) in malware that disguises itself as legitimate AI tools.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2211,7 +3112,8 @@
    "summary": "Bill takes a break from the non-stop breaking news to promote prioritizing environmental awareness and team stability over reactive patching.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/",
@@ -2226,7 +3128,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-102764"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/30-years-of-gatekeeper-asymmetry-doom-the-paradox-that-makes-powerful-llms-more-vulnerable/",
@@ -2237,7 +3140,8 @@
    "summary": "Abstract We give an exposition for a principle of gatekeeper asymmetry doom in information security, which states that “If the system vetting adversarial input has strictly less power than the system processing that input, without leveraging some hard ...",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/blog/openshift-compliance-elastic-agent-builder",
@@ -2248,7 +3152,8 @@
    "summary": "When an OpenShift compliance control fails, Elastic Agent Builder traces the root cause, from Compliance Operator scans centralized in Elasticsearch and CEL checks for the rules the scanner marks manual.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/detecting-timeroasting",
@@ -2259,7 +3164,8 @@
    "summary": "Timeroasting leaves no authentication log, but it is not invisible. I reverse MS-SNTP's two authenticator forms to build detection that packet size cannot fool.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/rmm-alerts-msp-soc-incident-response",
@@ -2269,6 +3175,19 @@
    "published": "2026-11-19",
    "summary": "One compromised account, two rogue ScreenConnect deployments, and $3M in downtime. See how TruePath IT and the Huntress SOC handled RMM alerts at 2am.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96684/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "October 2026 Threat Trend Report on APT Attacks (South Korea)",
+   "published": "2026-11-18",
+   "summary": "Content AhnLab utilized its own infrastructure to monitor APT (Advanced Persistent Threat, an attack that covertly targets specific victims over a long period) attacks against targets in Korea throughout the month of October 2026.",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2281,7 +3200,8 @@
    "summary": "The evolution of malware command-and-control (C2) infrastructure has shifted away from fragile, centralized servers and hardcoded domains toward resilient, decentralized blockchain networks that eliminate single points of failure.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/",
@@ -2292,7 +3212,8 @@
    "summary": "Cisco Talos discovered malicious infrastructure associated with a financially motivated threat group we are tracking as UAT-12643.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published",
@@ -2302,6 +3223,21 @@
    "published": "2026-11-18",
    "summary": "Versions 1.26.1 and 1.26.2 stole Azure, Azure DevOps and GitHub Actions tokens from a .pth hook that ran on every Python launch, so if either one touched a build agent or a laptop, assume every secret on that host is gone.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://www.group-ib.com/blog/java4shell-vulnerability/",
+   "source": "group-ib",
+   "sourceName": "Group-IB",
+   "title": "Java4Shell And The Conditions That Put Enterprise Java At Risk",
+   "published": "2026-11-18",
+   "summary": "Group-IB explains how Java4Shell (CVE-2026-114938) affects OpenJDK, which Java workloads are exposed, what to patch, and how to investigate suspicious activity.",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2314,6 +3250,33 @@
    "summary": "BEC hides in the vendor and billing threads you already trust. See how a Huntress team caught one, and the inbox rules and signs to watch for.",
    "cves": [],
    "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96615/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "OpenJDK Java Vulnerability Patch Recommendation (CVE-2026-114938)",
+   "published": "2026-11-17",
+   "summary": "Oracle released a Java security patch on November 17, 2026, at 6:00 a.M. (Korea Standard Time). This patch includes a fix for CVE-2026-114938.",
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "read": true,
+   "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96624/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 3, November 2026",
+   "published": "2026-11-17",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 3, November 2026 Large-Scale Data Leak Claimed at a Major Qatari Commercial Bank The Gentlemen Ransomware Attack on a Major Saudi Pharmacy Chain n0n Claims Data Theft from a South Korean Semiconductor and ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-28",
    "exploited": []
   },
   {
@@ -2325,7 +3288,8 @@
    "summary": "Ransomware reached record levels in Q3 2026, but the scale of activity is only part of what changed.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/",
@@ -2336,7 +3300,8 @@
    "summary": "In part 1 of our analysis of the recently uncovered Operation ShadowCloud, we discuss the initial infection stage, the GitDoor backdoor using GitHub as a C2, and the shellcode families it loads.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365",
@@ -2346,6 +3311,19 @@
    "published": "2026-11-17",
    "summary": "The Huntress Agentic Security Platform now sees incidents from Defender for Identity, Defender for Office 365, Defender for Cloud Apps, and Entra ID Protection.",
    "cves": [],
+   "added": "2026-12-28",
+   "exploited": [],
+   "read": true
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/96569/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "October 2026: Major APT Group Trends",
+   "published": "2026-11-16",
+   "summary": "Purpose and Scope In October 2026, state-sponsored threat actors expanded their attacks beyond their traditional spear phishing-centric activities to directly target development environments, cloud services, virtual asset infrastructure, and network ...",
+   "cves": [],
+   "read": true,
    "added": "2026-12-28",
    "exploited": []
   },
@@ -2358,7 +3336,8 @@
    "summary": "As threat actors increasingly move beyond basic prompting to deploying autonomous multi-agent frameworks, automated vulnerability exploitation pipelines, and alternative monetization schemes like LLMJacking, the adversarial AI landscape has reached a critical ...",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://research.checkpoint.com/2026/16th-november-threat-intelligence-report/",
@@ -2380,7 +3359,8 @@
    "summary": "A new version of CoffeeLoader is spreading through Retadup, an old USB worm whose infrastructure was seized by law enforcement back in 2019.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/",
@@ -2391,7 +3371,8 @@
    "summary": "We uncover a Southeast Asian cyberespionage campaign deploying PerfectPioneer RAT, modular KUKURAT and stealth HTTP/3 C2 communication channels.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/ai-arena-huntress-ctf-2026-retro",
@@ -2402,7 +3383,8 @@
    "summary": "Explore Huntress CTF 2026, where competitors tackled real-world cybersecurity challenges and tested how AI can support human-led problem-solving.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation",
@@ -2417,7 +3399,8 @@
    "added": "2026-12-28",
    "exploited": [
     "CVE-2026-84869"
-   ]
+   ],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/security-insights-report",
@@ -2428,7 +3411,8 @@
    "summary": "Meet the redesigned Huntress Security Insights Report (formerly known as Threat Report), a one-page summary in an updated reporting center.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/fake-crypto-exchange-sessions-screenconnect",
@@ -2439,7 +3423,8 @@
    "summary": "Fake crypto exchange sessions are showing up on ScreenConnect servers and could be bait for technicians. See what Huntress found and what to do.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://securelist.com/esxi-ransomware/121959/",
@@ -2450,7 +3435,8 @@
    "summary": "Kaspersky experts analyze a recent ransomware incident and discuss why the hypervisor layer remains difficult to monitor, what common access paths adversaries use to reach it, and how to protect your ESXi systems.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex",
@@ -2461,7 +3447,8 @@
    "summary": "Five agentic offensive frameworks act in bursts of two to 25 seconds, and none enforces authorization in code. What ARTEX, CyberStrikeAI, Cairn, PentAGI, and HexStrike leave in your telemetry, and the ES|QL hunt that catches them.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
@@ -2472,7 +3459,8 @@
    "summary": "A CyberStrikeAI server spent 16 days in four AWS accounts using eight identities, and the CloudTrail record shows why six detection rules each caught only part of it.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   },
   {
    "url": "https://www.huntress.com/blog/geovision-camera-software-xmrig-cryptominer",
@@ -2483,7 +3471,108 @@
    "summary": "Attackers abused publicly exposed GeoVision camera software at 13 organizations, tried to disable Defender, and deployed XMRig. Get the IoCs and next steps.",
    "cves": [],
    "added": "2026-12-28",
-   "exploited": []
+   "exploited": [],
+   "read": true
   }
- ]
+ ],
+ "epss": {
+  "CVE-2026-87887": 0.049,
+  "CVE-2026-86934": 0.105,
+  "CVE-2026-84869": 0.013,
+  "CVE-2026-61500": 0.643,
+  "CVE-2026-58073": 0.016,
+  "CVE-2026-58072": 0.014,
+  "CVE-2026-52910": 0.007,
+  "CVE-2026-41225": 0.009,
+  "CVE-2026-23871": 0.027,
+  "CVE-2026-156442": 0.022,
+  "CVE-2026-156441": 0.03,
+  "CVE-2026-155117": 0.006,
+  "CVE-2026-155112": 0.031,
+  "CVE-2026-155111": 0.017,
+  "CVE-2026-154269": 0.24,
+  "CVE-2026-152079": 0.032,
+  "CVE-2026-152070": 0.009,
+  "CVE-2026-151754": 0.073,
+  "CVE-2026-147577": 0.124,
+  "CVE-2026-146888": 0.038,
+  "CVE-2026-146879": 0.014,
+  "CVE-2026-146868": 0.025,
+  "CVE-2026-146859": 0.056,
+  "CVE-2026-146857": 0.016,
+  "CVE-2026-145717": 0.215,
+  "CVE-2026-145705": 0.808,
+  "CVE-2026-145693": 0.374,
+  "CVE-2026-145459": 0.018,
+  "CVE-2026-144980": 0.013,
+  "CVE-2026-144435": 0.051,
+  "CVE-2026-143945": 0.177,
+  "CVE-2026-142748": 0.998,
+  "CVE-2026-142383": 0.782,
+  "CVE-2026-142119": 0.341,
+  "CVE-2026-140097": 0.595,
+  "CVE-2026-139934": 0.117,
+  "CVE-2026-138442": 0.033,
+  "CVE-2026-136858": 0.695,
+  "CVE-2026-136716": 0.651,
+  "CVE-2026-133324": 0.011,
+  "CVE-2026-133323": 0.14,
+  "CVE-2026-133311": 0.013,
+  "CVE-2026-133303": 0.019,
+  "CVE-2026-133275": 0.01,
+  "CVE-2026-133146": 0.029,
+  "CVE-2026-131530": 0.119,
+  "CVE-2026-131524": 0.155,
+  "CVE-2026-129243": 0.396,
+  "CVE-2026-125615": 0.825,
+  "CVE-2026-125160": 0.009,
+  "CVE-2026-123903": 0.831,
+  "CVE-2026-120705": 0.718,
+  "CVE-2026-120017": 0.013,
+  "CVE-2026-114938": 0.862,
+  "CVE-2026-113807": 0.011,
+  "CVE-2026-113806": 0.01,
+  "CVE-2026-113805": 0.013,
+  "CVE-2026-105519": 0.999,
+  "CVE-2026-103406": 0.019,
+  "CVE-2026-102764": 0.594,
+  "CVE-2026-0342": 0.051,
+  "CVE-2025-54309": 0.924,
+  "CVE-2025-54249": 0.289,
+  "CVE-2025-46337": 0.016,
+  "CVE-2025-4576": 0.035,
+  "CVE-2025-4388": 0.171,
+  "CVE-2025-41450": 0.055,
+  "CVE-2025-4123": 0.988,
+  "CVE-2025-29927": 0.99,
+  "CVE-2024-38474": 0.05,
+  "CVE-2024-37152": 0.801,
+  "CVE-2024-3157": 0.019,
+  "CVE-2024-25608": 0.021,
+  "CVE-2023-45648": 0.366,
+  "CVE-2023-25915": 0.291,
+  "CVE-2023-25914": 0.227,
+  "CVE-2022-32793": 0.022,
+  "CVE-2022-26771": 0.028,
+  "CVE-2022-0342": 0.998,
+  "CVE-2020-1472": 0.994,
+  "CVE-2026-90817": 0.525,
+  "CVE-2026-90436": 0.719,
+  "CVE-2026-76466": 0.189,
+  "CVE-2026-40217": 0.97,
+  "CVE-2026-134624": 0.091,
+  "CVE-2026-133968": 0.78,
+  "CVE-2026-133469": 0.523,
+  "CVE-2026-132224": 0.012,
+  "CVE-2026-132165": 0.939,
+  "CVE-2026-131914": 0.257,
+  "CVE-2026-129448": 0.622,
+  "CVE-2026-123890": 0.746,
+  "CVE-2026-123039": 0.033,
+  "CVE-2026-115731": 0.123,
+  "CVE-2026-114713": 0.106,
+  "CVE-2025-42884": 0.014,
+  "CVE-2024-10441": 0.033
+ },
+ "epssDay": "2026-12-28"
 }

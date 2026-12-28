@@ -27,6 +27,7 @@ test('adverts are left out and research stays', () => {
 test('a summary is prose, and stops at the end of a sentence', () => {
   const first = 'Check Point Research first identified the group in October while it tracked attacks on energy companies in the region.'
   assert.equal(teaser(`Key Notes Introduction ${first}`), first)
+  assert.equal(teaser(`Overview${first}`), first)
   assert.equal(teaser('.NET, CVE-2026-1, Microsoft, Windows, Zero-day vulnerabilities, Vulnerabilities and exploits', [first]), first)
   assert.equal(teaser('Written by: Jane Doe, John Doe', ['Written by: Jane Doe, John Doe', first]), first)
   assert.equal(teaser(`${first} ${first} ${first}`), `${first} ${first}`)

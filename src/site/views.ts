@@ -15,8 +15,12 @@ import type { StoredBrief } from '../pipeline/briefs.ts'
 import type { Attack, Hunt, Knowledge, ProgramNote } from '../pipeline/knowledge.ts'
 import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
+import type { Sighting } from '../pipeline/signs.ts'
 import type { News } from '../pipeline/stories.ts'
 import { markdown, type Page } from './html.ts'
+import { copyNotes, dossiers, huntCard, nowPage, sightingPages, signsPage, type Dossier } from './dossier.ts'
+import type { Hunts } from './hunts.ts'
+import { techniquesNow, type Now } from './now.ts'
 import { todayPages } from './today.ts'
 import { closestRule, commandRow, hunting, resultCard, ruleRow, ruleUrl, wants, type Saved } from './result.ts'
 import { escape, icon, LABEL, MEANING, ORDER, short, type Icon } from './text.ts'
@@ -32,6 +36,9 @@ export interface SiteData {
   microsoft: Published[]
   briefs: StoredBrief[]
   news: News
+  sightings: Sighting[]
+  /** Hunts that HuntDeck wrote and tested, by command. */
+  written: Hunts
   behaviours: Behaviour[]
   tracked: Behaviour[]
   reports: ReportRecord[]
@@ -186,6 +193,9 @@ function ownCommands(report: ReportRecord, { tracked }: SiteData): Behaviour[] {
   return index.get(report) ?? []
 }
 
+/** Commands of a report that a rule could find. */
+export const commandsIn = ownCommands
+
 const finder = (placeholder: string): string =>
   `<label class="visually-hidden" for="filter">Filter</label><input id="filter" class="filter" type="search" placeholder="${placeholder}" autocomplete="off" hidden>`
 
@@ -197,6 +207,7 @@ function behaviourPage(b: Behaviour, data: SiteData): Page {
   const others = b.related.filter(item => !microsoft.some(query => query.url === item.url))
   const techniques = techniquesOf(b)
   const since = data.since(b)
+  const hunt = data.written.of.get(b.id)
   const names = { elastic: 'Elastic', splunk: 'Splunk', hearth: 'HEARTH', microsoft: 'Microsoft KQL' }
   const label = programs.at(-1)?.replace(/\.exe$/, '') ?? { registry: 'Registry key', pipe: 'Named pipe', script: 'PowerShell', file: 'File', command: 'Command' }[artifact.kind]
   const title = `${LABEL[verdict.outcome]}: ${short(artifact.raw, 64)}`
@@ -215,6 +226,7 @@ function behaviourPage(b: Behaviour, data: SiteData): Page {
 <h1 class="visually-hidden">${escape(title)}</h1>
 <div class="columns"><div>
 ${resultCard(artifact, verdict, { commit, note: knowledge.program(artifact), telemetry: knowledge.telemetry(artifact), full: true, kql: true, id: b.id, microsoft })}
+${hunt ? huntCard([hunt], { title: short(plainTypography(b.reports[0]!.title), 100), url: b.reports[0]!.url, source: b.reports[0]!.sourceName, date: b.firstReported, ...(techniques.length && { techniques }) }, data.written.normal) : ''}
 ${verdict.near.length > 1 && !verdict.hits.length ? `<details class="more"><summary>Other rules that come close</summary><ul class="rules">${verdict.near.slice(1).map(rule => ruleRow(rule, commit)).join('')}</ul></details>` : ''}
 ${others.length ? `<h2>Other published detections and hunts</h2><p class="meta">Found by searching for the same program and argument. HuntDeck does not test these.</p><ul class="links">${others.map(item => `<li><span class="tag">${names[item.source]}</span>${link(item.url, plainTypography(item.title))}</li>`).join('')}</ul>` : ''}
 </div><aside><dl class="facts">${facts.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
@@ -222,15 +234,30 @@ ${others.length ? `<h2>Other published detections and hunts</h2><p class="meta">
   }
 }
 
+const filesOf = (report: ReportRecord, { behaviours }: SiteData): Behaviour[] => behaviours.filter(b => !isTracked(b.artifact) && b.reports.includes(report))
+
+const built = new WeakMap<SiteData, Map<string, Dossier>>()
+/** What is known about each report, by the address of its page. */
+export function dossiersOf(data: SiteData): Map<string, Dossier> {
+  let all = built.get(data)
+  if (!all) built.set(data, all = dossiers({ hunts: data.written, news: data.news, attack: data.attack, sightings: data.sightings, commandsOf: report => ownCommands(report, data), filesOf: report => filesOf(report, data) }, data.reports))
+  return all
+}
+export const nowOf = (data: SiteData): Now => techniquesNow(data.sightings, data.news.updated, id => data.attack.techniques[id] !== undefined)
+
 function reportPage(report: ReportRecord, data: SiteData): Page {
   const tracked = ownCommands(report, data)
-  const files = data.behaviours.filter(b => !isTracked(b.artifact) && b.reports.includes(report))
+  const files = filesOf(report, data)
+  const { top, bottom, sighting } = dossiersOf(data).get(report.id)!
   const title = plainTypography(report.title)
   return {
-    path: `reports/${report.id}/`, title, description: `${tracked.length} commands taken from this ${report.sourceName} report and tested against public detection rules.`,
+    path: `reports/${report.id}/`, title, ...(sighting && { script: 'signs.js' }), description: `${tracked.length} commands taken from this ${report.sourceName} report and tested against public detection rules.`,
     body: `<p class="crumbs"><a href="{root}reports/">Threat reports</a> / ${escape(report.sourceName)}</p>
 <div class="page-head"><div><h1>${escape(title)}</h1><p class="lede">${escape(report.sourceName)}, ${longDate(report.published)}. ${link(report.url, 'Read the original report')}.</p></div></div>
+<div class="actions">${copyNotes(report.id)}<span class="meta">The whole page as text, with every query.</span></div>
+${top}
 ${tracked.length ? `<h2>${tally(tracked)}</h2>${split(tracked)}<div class="actions">${addAll(tracked.filter(b => b.verdict.outcome === 'silent' || b.verdict.outcome === 'depends').slice(0, 20), 'Add the missed ones to my hunt list')}</div>${commandList(tracked)}` : ''}
+${bottom}
 ${report.queries.length ? `<h2>Queries in the report</h2><p>Written by the publisher and available in the original.</p><ul>${report.queries.map(query => `<li>${query.language}: ${escape(plainTypography(query.title))}</li>`).join('')}</ul>` : ''}
 ${files.length ? `<h2>Files mentioned</h2><ul class="plain">${files.slice(0, 40).map(b => `<li><code>${escape(b.artifact.raw)}</code></li>`).join('')}</ul>` : ''}
 ${report.cves.length ? `<h2>Vulnerabilities mentioned</h2><p>${report.cves.slice(0, 40).map(cve => link(`https://nvd.nist.gov/vuln/detail/${cve}`, cve)).join(', ')}</p>` : ''}`,
@@ -565,7 +592,9 @@ export function allPages(data: SiteData, texts: Record<string, string>): Page[] 
   const { briefs, tracked, reports } = data
   const article = (source: string): string => `<div class="article">${markdown(source)}</div>`
   return [
-    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), rules: data.rules, commit: data.commit, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent }),
+    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), rules: data.rules, commit: data.commit, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent, dossiers: dossiersOf(data), epss: data.news.epss ?? {} }),
+    ...sightingPages(dossiersOf(data), new Set(reports.map(report => report.id))), signsPage(data.sightings, data.news.updated),
+    nowPage(nowOf(data), data, id => ({ rules: data.rules.filter(rule => rule.techniques.some(other => other.startsWith(id.slice(0, 5)))).length, hunts: tracked.filter(b => techniquesOf(b).some(other => other.startsWith(id.slice(0, 5)))).length })),
     triagePage(data), missedPage(data), ...accuracyPage(data), ...toolPages(data), ...huntPages(data), ...programPages(data), ...coveragePages(data),
     {
       path: 'briefs/', title: 'Blog', description: 'What attackers did, what normal looks like and which rules notice.',

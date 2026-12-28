@@ -1,5 +1,6 @@
 import { Extractor } from '../src/engine/extract.ts'
 import { findCommands } from '../src/engine/pasted.ts'
+import type { Language } from '../src/engine/hunt.ts'
 import type { Artifact, Outcome, Rule, Verdict } from '../src/engine/types.ts'
 import { Engine } from '../src/engine/verdict.ts'
 import type { Published } from '../src/engine/published.ts'
@@ -84,6 +85,19 @@ export function toast(text: string): void {
   node.classList.add('show')
   clearTimeout(timer)
   timer = setTimeout(() => node.classList.remove('show'), 2600)
+}
+
+export const copyText = (text: string): void => {
+  void navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('The browser blocked copying. Select the text instead.'))
+}
+
+const LANGUAGE = 'huntdeck-language'
+export function readLanguage(): Language {
+  try { const kept = localStorage.getItem(LANGUAGE); if (kept === 'sigma' || kept === 'spl' || kept === 'esql') return kept } catch { /* KQL, then */ }
+  return 'kql'
+}
+export function writeLanguage(language: Language): void {
+  try { localStorage.setItem(LANGUAGE, language) } catch { /* works for this page */ }
 }
 
 export function save(name: string, text: string, type = 'text/plain'): void {

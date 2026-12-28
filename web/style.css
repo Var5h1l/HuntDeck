@@ -211,6 +211,17 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 .areas { margin: 0 0 1.5rem } .areas [aria-pressed=true] { background: var(--ink); color: var(--ground) }
 .exploited .card { margin: 0; display: flex; flex-direction: column; gap: .75rem } .exploited h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em } .exploited p { margin: 0 } .exploited .tag { background: var(--routine) } .exploited .tag.rare { background: var(--silent) } .exploited .meta { margin-top: auto }
 
+/* Hunts, addresses and techniques */
+.actions + :is(.card, .now, .commands, section) { margin-top: 1.5rem } .hunt-card > .more { margin-bottom: 1rem } .card.signs { margin-top: 2rem }
+.hunt-card { padding: clamp(1.25rem, 2.5vw, 2rem) } .hunt-card > p:first-of-type { font-size: 1.125rem; font-weight: 600 } .hunt-card .langs { margin: 1.25rem 0 1rem } .query + h3, .query + h4 { margin-top: 2rem } .query pre { max-height: 26rem; overflow-y: auto; margin-bottom: .875rem }
+.langs button { font-weight: 700 } .card .tabs button:not([aria-pressed=true]):hover { background: var(--ground) }
+.found, .known, .sign-list, .now { list-style: none; padding: 0; margin: 1rem 0 0 } .found li { padding: .75rem 0; border-top: 1px solid var(--soft) } .found p, .sign-list p { margin: .25rem 0 0 }
+.known li { padding: .875rem 0; border-top: 2px solid var(--ink); max-width: 60rem } .known small { color: var(--soft) }
+.signs .plain { max-height: 22rem; overflow-y: auto } .signs details { margin-top: .75rem }
+.sign-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: .875rem 0; border-top: 1px solid var(--soft) } .sign-list .tag { justify-self: start }
+.now { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)) } .now .card { margin: 0; display: flex; flex-direction: column; gap: 1rem } .now h2 { font-size: 1.5rem; margin: 0 0 .75rem } .now h2 small { font-size: 1rem; color: var(--soft); letter-spacing: 0; white-space: nowrap } .now p, .now ul { margin: 0 } .now .actions { margin-top: auto }
+@media (max-width: 40rem) { .sign-list li { grid-template-columns: minmax(0, 1fr); gap: .375rem } }
+
 /* Light theme: the same cards, cut from frosted glass, over soft color. Only what floats above the page blurs what is behind it. */
 :root:not([data-theme=dark]) {
   background: var(--ground);

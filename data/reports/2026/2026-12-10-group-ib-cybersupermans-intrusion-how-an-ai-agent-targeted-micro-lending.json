@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-10-group-ib-cybersupermans-intrusion-how-an-ai-agent-targeted-micro-lending",
+ "source": "group-ib",
+ "sourceName": "Group-IB",
+ "title": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+ "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+ "published": "2026-12-10",
+ "summary": "Group-IB’s monitoring of malicious infrastructure identified an attacker server running the ARTEX and CyberStrikeAI frameworks. Its exposed directories held the agent's own working notes for an intrusion of more than 54 hours into a South American non-bank lender, a WordPress supply-chain kit aimed at a Central Asian micro-lender, and targeting data for fintechs around the globe. Newer infrastructure shows the operator building a payout-fraud console aimed at South Asian payment systems.",
+ "techniques": [
+  "T1190",
+  "T1195.002",
+  "T1059",
+  "T1505.003",
+  "T1068",
+  "T1557",
+  "T1558.004",
+  "T1649",
+  "T1557.001",
+  "T1552",
+  "T1003",
+  "T1110",
+  "T1528",
+  "T1078",
+  "T1027",
+  "T1078.004",
+  "T1550.001",
+  "T1046",
+  "T1018",
+  "T1087.002",
+  "T1580",
+  "T1526",
+  "T1518.001",
+  "T1210",
+  "T1021",
+  "T1550",
+  "T1005",
+  "T1213",
+  "T1530",
+  "T1119",
+  "T1572",
+  "T1071.001",
+  "T1571",
+  "T1041"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Temp\\gp.exe",
+   "section": "Tunneling and persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "pwsh -EncodedCommand in templates; /bin/sh via Process.Start; Python toolchain in the pod",
+   "program": "pwsh.exe",
+   "section": "MITRE ATT&CK"
+  }
+ ]
+}

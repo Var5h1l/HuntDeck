@@ -12,5 +12,10 @@
   { "id": "sentinellabs", "name": "SentinelLABS", "feed": "https://www.sentinelone.com/labs/feed/", "paged": true },
   { "id": "checkpoint", "name": "Check Point Research", "feed": "https://research.checkpoint.com/feed/", "paged": true },
   { "id": "google-ti", "name": "Google Threat Intelligence", "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/" },
-  { "id": "cisa", "name": "CISA", "feed": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "only": "/cybersecurity-advisories/aa" }
+  { "id": "cisa", "name": "CISA", "feed": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "only": "/cybersecurity-advisories/aa" },
+  { "id": "group-ib", "name": "Group-IB", "feed": "https://www.group-ib.com/feed/blogfeed/", "since": "2026-09-01" },
+  { "id": "rapid7", "name": "Rapid7", "feed": "https://www.rapid7.com/blog/rss/", "since": "2026-09-01" },
+  { "id": "proofpoint", "name": "Proofpoint", "feed": "https://www.proofpoint.com/us/threat-insight-blog.xml", "since": "2026-09-01" },
+  { "id": "socket", "name": "Socket", "feed": "https://socket.dev/api/blog/feed.atom", "since": "2026-09-01" },
+  { "id": "asec", "name": "AhnLab ASEC", "feed": "https://asec.ahnlab.com/en/feed/", "since": "2026-09-01" }
 ]

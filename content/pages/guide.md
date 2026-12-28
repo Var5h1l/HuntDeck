@@ -5,10 +5,11 @@ HuntDeck answers one question: what should I hunt for today? It reads public thr
 ## Start here
 
 1. Open [Today](https://huntdeck.tech/). The story at the top has the strongest evidence and something to search for in your logs.
-2. Choose "Open this hunt" for all its commands, the public rules that find them, and the queries.
+2. Choose "Open this hunt". The page has a tested query in KQL, Sigma, Splunk and ES|QL, every command, and the public rules that find them.
 3. Search your own logs. A command that no public rule finds is the best place to start, because no alert would have told you.
 4. Use the buttons above the other stories to see only Windows, Linux, cloud or whatever you look after. HuntDeck remembers the choice in this browser and marks what is new since your last visit.
-5. If you were away, [This week](https://huntdeck.tech/week/) has seven days on one page.
+5. Use "Copy for an AI chat" on any report to take the whole page with you as text, for your notes or for an assistant of your choice.
+6. If you were away, [This week](https://huntdeck.tech/week/) has seven days on one page.
 
 ## How the stories are sorted
 
@@ -38,8 +39,11 @@ Fixed rules decide the order, and nobody pays for a place. A flaw that CISA list
 1. **Run a hunt.** Pick one of the [ready-made hunts](https://huntdeck.tech/hunts/), follow the steps and search your logs for the commands on the page.
 2. **See what rules miss.** [This page](https://huntdeck.tech/missed/) lists attacker commands that no public Sigma rule matches.
 3. **Test your rules.** [Test my rules](https://huntdeck.tech/my-rules/) runs your KQL queries or Sigma files against real attacks and lists what to add next. Nothing you paste leaves your browser.
-4. **Look something up.** [KQL and Sigma rules](https://huntdeck.tech/rules/) searches every public rule. [Attacker tools](https://huntdeck.tech/programs/) shows how attackers use a program and what normal use looks like.
-5. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://huntdeck.tech/list/) keeps notes and exports a plan.
+4. **See what is growing.** [What attackers do now](https://huntdeck.tech/now/) compares the techniques in recent reports with the weeks before.
+5. **Search for addresses and hashes.** [This page](https://huntdeck.tech/signs/) turns what the reports name into one query.
+6. **Look something up.** [KQL and Sigma rules](https://huntdeck.tech/rules/) searches every public rule. [Attacker tools](https://huntdeck.tech/programs/) shows how attackers use a program and what normal use looks like.
+7. **Collect what matters.** Use "Add to hunt list" on any command. Your [hunt list](https://huntdeck.tech/list/) keeps notes and exports a plan.
+8. **Follow by RSS.** [This feed](https://huntdeck.tech/hunts.xml) carries the stories with the queries inside. Programs and AI tools can start from [llms.txt](https://huntdeck.tech/llms.txt).
 
 Press Ctrl K, or Command K on a Mac, to search from any page.
 

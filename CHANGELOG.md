@@ -8,6 +8,12 @@
 - All useful articles are kept. Before, an article without a command was dropped.
 - Flaws that CISA lists as exploited have their own section, and stories about them rank first.
 - The alert, log, decoder and browser extension pages left the menu. They still work at their addresses.
+- Every report and command page has a hunt that HuntDeck wrote and tested, in KQL, Sigma, Splunk and ES|QL. It says how many normal commands the hunt also finds.
+- Addresses and hashes: what recent reports name as hostile, on one page, ready to copy as one query.
+- What attackers do now: the techniques in recent reports, compared with the weeks before, with a layer for ATT&CK Navigator.
+- Report pages show the CISA list, the EPSS forecast and connected reports, with the evidence for each connection. The whole page can be copied as text.
+- An RSS feed with the queries inside, `api/today.json` and `llms.txt`.
+- Five more sources: Group-IB, Rapid7, Proofpoint, Socket and AhnLab.
 - The light theme is frosted glass over soft color. It now also works in browsers that force pages into dark mode.
 
 ## 2.0.1

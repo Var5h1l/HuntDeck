@@ -48,7 +48,7 @@ export const NAV: [group: string, items: [href: string, text: string, icon: Icon
   ['Today', [['', 'Today', 'home']]],
   ['This week', [['week/', 'This week', 'briefs']]],
   ['Hunts', [['hunts/', 'Ready-made hunts', 'hunts'], ['missed/', 'What rules miss', 'missed'], ['my-rules/', 'Test my rules', 'own'], ['list/', 'My hunt list', 'list']]],
-  ['Look up', [['programs/', 'Attacker tools', 'tools'], ['behaviors/', 'Attack library', 'library'], ['rules/', 'KQL and Sigma rules', 'rules'], ['coverage/', 'ATT&CK map', 'coverage']]],
+  ['Look up', [['now/', 'What attackers do now', 'alert'], ['signs/', 'Addresses and hashes', 'connect'], ['programs/', 'Attacker tools', 'tools'], ['behaviors/', 'Attack library', 'library'], ['rules/', 'KQL and Sigma rules', 'rules'], ['coverage/', 'ATT&CK map', 'coverage']]],
   ['Read', [['reports/', 'Threat reports', 'reports'], ['briefs/', 'Blog', 'briefs'], ['guide/', 'Guide', 'guide']]],
 ]
 
@@ -88,6 +88,7 @@ export function layout(page: Page, site: Site, assets: string): string {
 <script src="${root}theme.js?${assets}"></script>
 <link rel="stylesheet" href="${root}style.css?${assets}">
 <link rel="alternate" type="application/rss+xml" title="${escape(site.name)} briefs" href="${root}feed.xml">
+<link rel="alternate" type="application/rss+xml" title="${escape(site.name)} hunts" href="${root}hunts.xml">
 ${page.redirect ? `<meta http-equiv="refresh" content="0; url=${root}${page.redirect}"><meta name="robots" content="noindex">` : ''}
 ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 </head>
@@ -103,7 +104,7 @@ ${NAV.map(([group, items]) => items.length === 1 ? `<a class="pull${current(item
 <main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
 <footer class="site">
-<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports and the CISA list. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}feed.xml">RSS</a>, <a href="${root}api/behaviors.json">JSON</a></p>
+<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports and the CISA list. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}hunts.xml">RSS with hunts</a>, <a href="${root}feed.xml">blog RSS</a>, <a href="${root}llms.txt">for AI tools</a></p>
 <p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
 </footer>
 </main>

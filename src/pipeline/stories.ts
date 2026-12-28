@@ -18,6 +18,8 @@ export interface Story {
   cves: string[]
   /** Those of them that CISA lists as exploited. */
   exploited: string[]
+  /** The article itself was read for addresses, hashes and techniques. */
+  read?: true
 }
 
 /** One entry of CISA's Known Exploited Vulnerabilities catalog, which is in the public domain. */
@@ -28,12 +30,25 @@ export interface News {
   /** The day of the CISA list in use. Empty when it was never read. */
   catalog: string
   exploited: Exploited[]
+  /** FIRST's forecast for each vulnerability in use here: the chance of exploitation within 30 days, from 0 to 1. */
+  epss?: Record<string, number>
+  epssDay?: string
   stories: Story[]
 }
 
 const FILE = 'data/news.json'
 export const KEPT_DAYS = 45
 export const CATALOG = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+
+export const FORECAST = 'https://api.first.org/data/v1/epss?cve='
+
+/** Reads FIRST's answer. Anything unexpected throws, and the last forecast stays. */
+export function readForecast(text: string): { day: string; scores: Record<string, number> } {
+  const { data } = JSON.parse(text) as { data?: { cve: string; epss: string; date: string }[] }
+  if (!Array.isArray(data)) throw new Error('not an EPSS answer')
+  const valid = data.filter(item => /^CVE-\d{4}-\d{4,7}$/.test(item.cve) && Number(item.epss) >= 0 && Number(item.epss) <= 1)
+  return { day: valid[0]?.date ?? '', scores: Object.fromEntries(valid.map(item => [item.cve, Math.round(Number(item.epss) * 1000) / 1000])) }
+}
 
 export async function loadNews(): Promise<News> {
   try { return JSON.parse(await readFile(FILE, 'utf8')) as News } catch (error) {
@@ -61,6 +76,8 @@ const isProse = (text: string): boolean => text.length > 60 && /[.!?](?:\s|$)|\.
 /** Feeds put bylines, headings or a list of tags where the summary belongs. */
 export function teaser(summary: string, paragraphs: string[] = []): string {
   const clean = (text: string): string => text.replace(/\s+/g, ' ').trim()
+    // A heading that lost its line break.
+    .replace(/^(?:Overview|Introduction|Background|Summary|Executive [Ss]ummary|Key (?:[Tt]akeaways|[Ff]indings|[Pp]oints))(?=[A-Z])/, '')
     .replace(/^(?:(?:key (?:takeaways|notes|points|findings)|introduction|executive summary|overview|summary|background)\s*:?\s+(?=[A-Z]))+/i, '')
   const first = clean(summary)
   const useful = /^(?:written|research) by\b/i.test(first) || !isProse(first)
@@ -165,7 +182,7 @@ export function updateNews(news: News, found: Omit<Story, 'added' | 'exploited'>
   const stories = new Map(news.stories.map(story => [story.url, story]))
   for (const item of found) if (!stories.has(item.url)) stories.set(item.url, { ...item, added: today, exploited: [] })
   return {
-    updated: today, catalog: catalog?.day ?? news.catalog, exploited: catalog?.recent ?? news.exploited.filter(item => daysBetween(item.added, today) <= KEPT_DAYS),
+    ...news, updated: today, catalog: catalog?.day ?? news.catalog, exploited: catalog?.recent ?? news.exploited.filter(item => daysBetween(item.added, today) <= KEPT_DAYS),
     stories: [...stories.values()].filter(story => daysBetween(story.published, today) <= KEPT_DAYS && story.published <= today && !isPromotion(story.title))
       .map(story => ({ ...story, exploited: catalog ? story.cves.filter(cve => catalog.ids.has(cve)) : story.exploited }))
       .sort((a, b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url)),

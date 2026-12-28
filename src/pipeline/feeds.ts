@@ -6,6 +6,8 @@ export interface Source {
   id: string; name: string; feed: string; paged?: boolean
   /** Reads only the articles whose address contains this text. */
   only?: string
+  /** Skips anything older, for feeds that carry years of posts. */
+  since?: string
 }
 
 export interface FeedItem {
@@ -75,9 +77,9 @@ export function parseFeed(xml: string, source: string): FeedItem[] {
 
 const AGENT = process.env.HUNTDECK_USER_AGENT ?? 'Mozilla/5.0 (compatible; feed-reader/1.0)'
 
-export async function get(url: string): Promise<string> {
+export async function get(url: string, accept = 'application/rss+xml, application/atom+xml, text/html;q=0.9, */*;q=0.5'): Promise<string> {
   const response = await fetch(url, {
-    headers: { 'user-agent': AGENT, accept: 'application/rss+xml, application/atom+xml, text/html;q=0.9, */*;q=0.5' },
+    headers: { 'user-agent': AGENT, accept },
     signal: AbortSignal.timeout(30_000),
     redirect: 'follow',
   })

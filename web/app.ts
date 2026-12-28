@@ -1,7 +1,8 @@
 import type { Saved } from '../src/site/result.ts'
 import { copyButton } from '../src/site/result.ts'
 import { escape, LABEL, short } from '../src/site/text.ts'
-import { $, debounce, failed, load, matches, readList, root, toast, writeList, type Known } from './shared.ts'
+import type { Language } from '../src/engine/hunt.ts'
+import { $, copyText, debounce, failed, load, matches, readLanguage, readList, root, toast, writeLanguage, writeList, type Known } from './shared.ts'
 
 /** The frame around every page: theme, menu, search, hunt list and copy buttons. */
 const theme = $<HTMLButtonElement>('theme')
@@ -28,11 +29,30 @@ document.addEventListener('huntdeck:list', count)
 addEventListener('storage', () => document.dispatchEvent(new Event('huntdeck:list')))
 count()
 
+/** The query language someone picked once is the one they use, so every page opens with it. */
+function showLanguage(language: Language, keep = false): void {
+  if (keep) writeLanguage(language)
+  for (const tab of document.querySelectorAll<HTMLElement>('[data-lang-tab]')) tab.setAttribute('aria-pressed', String(tab.dataset.langTab === language))
+  for (const pane of document.querySelectorAll<HTMLElement>('[data-lang]')) pane.hidden = pane.dataset.lang !== language
+}
+for (const tabs of document.querySelectorAll<HTMLElement>('.langs')) tabs.hidden = false
+if (document.querySelector('.langs')) showLanguage(readLanguage())
+
 document.addEventListener('click', event => {
-  const target = (event.target as Element).closest<HTMLElement>('[data-add], [data-copy]')
+  const target = (event.target as Element).closest<HTMLElement>('[data-add], [data-copy], [data-copy-query], [data-copy-file], [data-lang-tab]')
   if (!target) return
+  if (target.dataset.langTab) { showLanguage(target.dataset.langTab as Language, true); return }
+  if (target.dataset.copyQuery !== undefined) { copyText(target.closest('.query')!.querySelector('pre')!.textContent!); return }
+  if (target.dataset.copyFile) {
+    // The text is handed over as a promise, because Safari forgets the click while the file loads.
+    const text = fetch(target.dataset.copyFile).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text() })
+    const done = typeof ClipboardItem === 'function'
+      ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(value => new Blob([value], { type: 'text/plain' })) })]) : text.then(value => navigator.clipboard.writeText(value))
+    void done.then(() => toast('Copied. Paste it into any AI chat, or into your notes.'), error => toast(failed(error)))
+    return
+  }
   if (target.dataset.copy !== undefined) {
-    void navigator.clipboard.writeText(target.dataset.copy).then(() => toast('Copied'), () => toast('The browser blocked copying. Select the text instead.'))
+    copyText(target.dataset.copy)
     return
   }
   const added = [JSON.parse(target.dataset.add!) as Saved | Saved[]].flat()
