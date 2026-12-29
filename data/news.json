@@ -3752,6 +3752,18 @@
    "read": true
   },
   {
+   "url": "https://www.eset.com/blog/en/business-topics/prevention-and-awareness/ai-security/",
+   "source": "welivesecurity",
+   "sourceName": "ESET WeLiveSecurity",
+   "title": "AI needs security. Security needs AI.",
+   "published": "2026-12-28",
+   "summary": "Having AI in the security solution does not automatically secure all the AI tools operating inside the business.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-29",
+   "exploited": []
+  },
+  {
    "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
    "source": "group-ib",
    "sourceName": "Group-IB",
@@ -6839,12 +6851,12 @@
   "CVE-2026-23871": 0.027,
   "CVE-2026-156442": 0.022,
   "CVE-2026-156441": 0.03,
-  "CVE-2026-155261": 0.006,
+  "CVE-2026-155261": 0.014,
   "CVE-2026-155117": 0.006,
   "CVE-2026-155112": 0.031,
   "CVE-2026-155111": 0.017,
   "CVE-2026-154269": 0.24,
-  "CVE-2026-152654": 0.02,
+  "CVE-2026-152654": 0.027,
   "CVE-2026-152079": 0.032,
   "CVE-2026-152070": 0.009,
   "CVE-2026-151754": 0.073,
@@ -6865,7 +6877,7 @@
   "CVE-2026-142383": 0.782,
   "CVE-2026-142119": 0.341,
   "CVE-2026-140097": 0.595,
-  "CVE-2026-139968": 0.022,
+  "CVE-2026-139968": 0.088,
   "CVE-2026-139934": 0.117,
   "CVE-2026-138442": 0.033,
   "CVE-2026-136858": 0.695,
@@ -6885,7 +6897,7 @@
   "CVE-2026-113807": 0.011,
   "CVE-2026-113806": 0.01,
   "CVE-2026-113805": 0.013,
-  "CVE-2026-105519": 0.999,
+  "CVE-2026-105519": 0.986,
   "CVE-2026-103406": 0.019,
   "CVE-2026-102764": 0.594,
   "CVE-2026-0342": 0.051,
@@ -6909,7 +6921,7 @@
   "CVE-2022-0342": 0.998,
   "CVE-2020-1472": 0.994,
   "CVE-2026-90817": 0.525,
-  "CVE-2026-90436": 0.719,
+  "CVE-2026-90436": 0.995,
   "CVE-2026-76466": 0.189,
   "CVE-2026-40217": 0.97,
   "CVE-2026-134624": 0.091,
@@ -6927,5 +6939,6 @@
   "CVE-2025-42884": 0.014,
   "CVE-2024-10441": 0.033
  },
- "epssDay": "2026-12-28"
+ "epssDay": "2026-12-29",
+ "checked": "2026-12-29T15:19Z"
 }
