@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "catalog": "2026-12-28",
  "exploited": [
   {
@@ -3740,6 +3740,18 @@
    "read": true
   },
   {
+   "url": "https://asec.ahnlab.com/en/97374/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "AI Is Changing Attack Methods; Damage Is Spreading to the Cloud",
+   "published": "2026-12-27",
+   "summary": "As AI-powered cyberattacks become more prevalent, there has been an increase in cases of cyberattack damage exacerbated by credential theft. In the identified cases, threat actors stole the system’s cloud credentials through externally exposed services.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-29",
+   "exploited": []
+  },
+  {
    "url": "https://isc.sans.edu/diary/rss/33656",
    "source": "sans-isc",
    "sourceName": "SANS Internet Storm Center",
@@ -6839,9 +6851,7 @@
   "CVE-2026-131914": 0.257,
   "CVE-2026-129448": 0.622,
   "CVE-2026-123890": 0.746,
-  "CVE-2026-123039": 0.033,
   "CVE-2026-115731": 0.123,
-  "CVE-2026-114713": 0.106,
   "CVE-2025-42884": 0.014,
   "CVE-2024-10441": 0.033
  },

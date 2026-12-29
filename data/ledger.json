@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "commits": {
   "sigma": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
   "elastic": "ac02ecf0d4129ee9aacb4d547982ae06c8d5435a",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
   "hearth": "22996407d70047be90b1b46afb09e9c6084d8b3a",
-  "microsoft": "88d56fb0c0f433b949809641be2a02ca253231d0"
+  "microsoft": "c35ae2b9e38a06b6d7b17062032754b0607da530"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {
