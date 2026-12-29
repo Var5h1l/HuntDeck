@@ -44,3 +44,12 @@ if (/^\d{4}-\d\d-\d\d$/.test(since)) {
     line.hidden = false
   }
 }
+
+// The page is the same for everyone, so the visitor's own clock is put in here.
+const checked = document.querySelector<HTMLTimeElement>('#checked')
+const moment = new Date(checked?.dateTime ?? '')
+if (checked && !Number.isNaN(moment.getTime())) {
+  const hours = Math.floor((Date.now() - moment.getTime()) / 3_600_000)
+  const clock = moment.toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+  checked.textContent = `${clock} your time${hours >= 1 && hours < 48 ? `, ${hours} ${hours === 1 ? 'hour' : 'hours'} ago` : ''}`
+}

@@ -191,6 +191,6 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
   const next = updateNews(news, found, exploited, today)
   const unread = next.stories.filter(story => !story.read && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
   sighted.push(...await readAgain(unread, (story, parsed) => { story.read = true; name(story.url, story.title, parsed) }))
-  await Promise.all([saveSeen(seen), saveNamed(named), saveNews(await forecast(next)), saveSigns(mergeSigns(signs, sighted, today))])
+  await Promise.all([saveSeen(seen), saveNamed(named), saveNews({ ...await forecast(next), checked: new Date().toISOString().slice(0, 16) + 'Z' }), saveSigns(mergeSigns(signs, sighted, today))])
   return results
 }

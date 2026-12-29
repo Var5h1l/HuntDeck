@@ -83,3 +83,12 @@ test('a day without news says so, and an unread list is not an empty one', () =>
   assert.doesNotMatch(html, /Nothing was added/)
   assert.match(page({ updated: TODAY, catalog: TODAY, exploited: [], stories: [] }), /Nothing was added in the last 14 days/)
 })
+
+test('today lists what was published last, also when nothing in it can be hunted', () => {
+  const stories = [story({ url: 'https://example.org/quiet', title: 'A buyer checklist', summary: 'How to choose a vendor.', cves: [], published: TODAY })]
+  assert.match(page({ updated: TODAY, catalog: TODAY, exploited: [], stories }), /Published today<\/h2>[^]*?A buyer checklist/)
+  const html = page({ updated: TODAY, checked: `${TODAY}T10:37Z`, catalog: TODAY, exploited: [], stories: [] })
+  assert.ok(!html.includes('id="newest"'))
+  assert.match(html, /Feeds last read <time id="checked" datetime="[\dT:-]+Z">[^<]+, 10:37 UTC</)
+  assert.ok(!page({ updated: TODAY, checked: '"><b>', catalog: TODAY, exploited: [], stories: [] }).includes('Feeds last read'))
+})
