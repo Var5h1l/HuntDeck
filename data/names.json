@@ -1,4 +1,5 @@
 {
+"https://asec.ahnlab.com/en/96734/": [{"name":"Qilin","kind":"malware","id":"S1242"}],
 "https://asec.ahnlab.com/en/97144/": [{"name":"Remcos","kind":"tool","id":"S0332"}],
 "https://asec.ahnlab.com/en/97153/": [{"name":"Panzer","kind":"malware"}],
 "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/": [{"name":"UAT-10147","kind":"group"}],
@@ -157,6 +158,7 @@
 "https://www.elastic.co/security-labs/threat-command/under-the-sadbridge-with-gosar": [{"name":"GOSAR","kind":"malware"},{"name":"QUASAR","kind":"malware"}],
 "https://www.elastic.co/security-labs/threat-command/unmasking-financial-services-intrusion-ref0657": [{"name":"REF0657","kind":"group"},{"name":"Cobalt Strike","kind":"malware","id":"S0154"}],
 "https://www.elastic.co/security-labs/threat-command/update-to-the-REF2924-intrusion-set-and-related-campaigns": [{"name":"DOORME","kind":"malware"},{"name":"REF2924","kind":"group"}],
+"https://www.eset.com/blog/en/home-topics/cybersecurity-protection/gta-vi-isnt-out-yet-scams-full-swing/": [{"name":"Vidar","kind":"malware","id":"S9050"}],
 "https://www.group-ib.com/blog/cybersecurity-predictions-2027/": [{"name":"ARTEX","kind":"tool","id":"S9069"}],
 "https://www.group-ib.com/blog/cybersuperman-ai-agent/": [{"name":"ARTEX","kind":"tool","id":"S9069"}],
 "https://www.group-ib.com/blog/heavygram-handala-hack-telegram-c2/": [{"name":"VOID MANTICORE","kind":"group","id":"G1055"}],
