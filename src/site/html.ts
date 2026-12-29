@@ -104,7 +104,7 @@ ${NAV.map(([group, items]) => items.length === 1 ? `<a class="pull${current(item
 <main id="main"${page.wide ? ' class="wide"' : ''}>
 ${page.body.replaceAll('{root}', root)}
 <footer class="site">
-<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated daily from public threat reports and the CISA list. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}hunts.xml">RSS with hunts</a>, <a href="${root}feed.xml">blog RSS</a>, <a href="${root}llms.txt">for AI tools</a></p>
+<p>Free and <a href="${escape(site.repository)}">open source</a>, maintained by <a href="${escape(site.author.url)}">${escape(site.author.name)}</a>. Updated several times a day from public threat reports and the CISA list. <a href="${root}about/">About</a>, <a href="${root}method/">How it works</a>, <a href="${root}hunts.xml">RSS with hunts</a>, <a href="${root}feed.xml">blog RSS</a>, <a href="${root}llms.txt">for AI tools</a></p>
 <p>Detection rules belong to their authors under the <a href="https://github.com/SigmaHQ/Detection-Rule-License">Detection Rule License</a>. A result describes public rules against a piece of text. It says nothing about commercial products or your own rules.</p>
 </footer>
 </main>

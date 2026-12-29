@@ -1,7 +1,7 @@
 import { plainTypography } from '../editorial/style.ts'
 import { count, Count, longDate, plural } from '../editorial/words.ts'
 import { daysBetween, type Behaviour } from '../pipeline/ledger.ts'
-import { AREAS, rank, type Exploited, type News, type Ranked } from '../pipeline/stories.ts'
+import { AREAS, rank, type Exploited, type News, type Ranked, type Story } from '../pipeline/stories.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
 import { countSigns } from '../pipeline/signs.ts'
 import type { FreshRule } from '../pipeline/corpus.ts'
@@ -171,6 +171,11 @@ export function todayPages(data: TodayData): Page[] {
   const other = all.filter(story => !story.useful)
   const since = (days: number) => news.exploited.filter(item => daysBetween(item.added, today) < days)
   const fresh = data.fresh.filter(rule => daysBetween(rule.date, today) < 30)
+  // The order above is by use, so a quiet day would leave no trace of itself.
+  const inWeek = news.stories.filter(story => daysBetween(story.published, today) < WEEK)
+  const day = inWeek.map(story => story.published).sort().at(-1)
+  const newest = inWeek.filter(story => story.published === day)
+  const line = (story: Story): string => `<li>${outside(story.url, text(story.title))}<span class="meta">${escape(story.sourceName)}, ${longDate(story.published)}</span></li>`
   const pageOf = (story: Ranked): string | undefined => { const id = pages.get(story.url)?.[0] ?? reports.get(story.url)?.id; return id ? `reports/${id}/` : story.url }
   const short = inShort({ from: before(today, WEEK - 1), to: today, stories: all, exploited: news.exploited.filter(item => daysBetween(item.added, today) < WEEK) }, data, pageOf)
   const weeks = finishedWeeks(news)
@@ -179,7 +184,8 @@ export function todayPages(data: TodayData): Page[] {
     exploited: news.exploited.filter(item => item.added >= from && item.added <= to),
   })
   const listNote = news.catalog ? `The list is from ${longDate(news.catalog)}.` : 'The list could not be read yet.'
-  const intro = `${heading('What to hunt today', `${dayName(today)}. The threat news of the last seven days, sorted by what you can act on.`, `<p class="since" id="since" role="status" hidden></p>`)}`
+  const checked = /^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(news.checked ?? '') ? `<p class="meta">Feeds last read <time id="checked" datetime="${news.checked}">${longDate(news.checked!.slice(0, 10)).replace(/, \d{4}$/, '')}, ${news.checked!.slice(11, 16)} UTC</time>. New reports are looked for every two hours.</p>` : ''
+  const intro = `${heading('What to hunt today', `${dayName(today)}. The threat news of the last seven days, sorted by what you can act on.`, `${checked}<p class="since" id="since" role="status" hidden></p>`)}`
   const roles: [string, string, [string, string][]][] = [
     ['I hunt', 'Pick a question and answer it from your logs.', [['build/', 'Build a hunt query'], ['hunts/', `${data.hunts} ready-made hunts`], ['missed/', `${data.missed} attacks that public rules miss`], ['programs/', 'How attackers use a tool'], ['list/', 'My hunt list']]],
     ['I follow threats', 'Catch up, then dig into the source.', [['week/', 'This week on one page'], ['who/', 'Groups and malware'], ['now/', 'What attackers do now'], ['signs/', 'Addresses and hashes'], ['reports/', `${data.reports.length} reports with commands`]]],
@@ -189,6 +195,7 @@ export function todayPages(data: TodayData): Page[] {
     path: '', title: 'HuntDeck', script: 'today.js', description: 'What to hunt today: new threat reports, exploited vulnerabilities and the commands to search for. Free, no account.',
     body: `${intro}
 ${lead ? leadStory(lead, reports.get(lead.url)!, data.commandsOf(reports.get(lead.url)!), pages.get(lead.url)?.[1]) : '<div class="empty"><p>No report of the last seven days has a command to search for.</p><p>The stories are below, and the <a href="{root}hunts/">ready-made hunts</a> always work.</p></div>'}
+${newest.length ? `<section id="newest"><h2>Published ${day === today ? 'today' : longDate(day!).replace(/, \d{4}$/, '')}</h2><p>Everything from that day in UTC, with or without something to hunt.</p><ul class="links">${newest.slice(0, 12).map(line).join('')}</ul>${newest.length > 12 ? `<details class="more"><summary>${newest.length - 12} more</summary><ul class="links">${newest.slice(12).map(line).join('')}</ul></details>` : ''}</section>` : ''}
 <section><h2>The last seven days in short</h2>${short.html}<div class="actions">${copyButton(short.text, 'Copy for your team')}<span class="meta">Plain text for a chat or a stand-up.</span></div></section>
 <section><h2>Also worth your time</h2>${areaChips(rest.slice(0, 9))}<ul class="rows stories" id="stories">${rest.slice(0, 9).map(row).join('')}</ul><p class="meta" id="none" hidden>Nothing about this in the stories above. The page for the week has more.</p></section>
 <section><h2>Attackers use these flaws right now</h2><p>CISA, the US cyber agency, adds a flaw to this list when it has proof that someone exploits it. ${listNote}</p>${since(14).length ? exploitedCards(since(14).slice(0, 9)) : news.catalog ? '<p>Nothing was added in the last 14 days.</p>' : ''}</section>
@@ -199,7 +206,7 @@ ${lead ? leadStory(lead, reports.get(lead.url)!, data.commandsOf(reports.get(lea
     body: `${heading('This week', `${longDate(before(today, WEEK - 1)).replace(/, \d{4}$/, '')} to ${longDate(today)}. Everything on one page, for people who missed a few days.`)}
 <div class="stats">${([[all.length, `${plural(all.length, 'story', 'stories')} from ${new Set(all.flatMap(story => [story, ...story.also]).map(story => story.source)).size} publishers`, '#stories'], [all.filter(story => story.commands).length, 'with commands you can search for', '#stories'], [since(WEEK).length, 'flaws newly listed as exploited', '#exploited'], [fresh.length, `new public ${plural(fresh.length, 'rule')} in 30 days`, '#rules']] as const).filter(([n, , href]) => n || href !== '#rules').map(([n, label, href]) => `<a class="stat" href="${href}"><b>${n}</b><span>${label}</span></a>`).join('')}</div>
 <section><h2>Biggest first</h2>${areaChips(useful)}<ul class="rows stories" id="stories">${useful.map(row).join('')}</ul><p class="meta" id="none" hidden>Nothing about this in the last seven days.</p>
-${other.length ? `<details class="more"><summary>${other.length} more ${plural(other.length, 'post')} from the same publishers</summary><ul class="links">${other.map(story => `<li>${outside(story.url, text(story.title))}<span class="meta">${escape(story.sourceName)}, ${longDate(story.published)}</span></li>`).join('')}</ul></details>` : ''}
+${other.length ? `<details class="more"><summary>${other.length} more ${plural(other.length, 'post')} from the same publishers</summary><ul class="links">${other.map(line).join('')}</ul></details>` : ''}
 <details class="more"><summary>How the order is made</summary><p>Fixed rules, no opinion. A flaw that CISA lists as exploited counts most, then exploitation that the report describes, then public exploit code. A real intrusion, a named group, a new flaw and commands to search for add to that. A post about the publisher's own product loses points. Every day costs points. Articles about the same flaw are one story. Posts with none of these are in the folded list. Only adverts, webinars and podcasts are left out.</p></details></section>
 <section id="exploited"><h2>Newly exploited</h2><p>${listNote} Each flaw is on it because someone uses it.</p>${since(WEEK).length ? exploitedCards(since(WEEK)) : news.catalog ? '<p>Nothing was added in the last seven days.</p>' : ''}</section>
 <section id="rules"><h2>New public rules</h2>${fresh.length ? `<p>What ${join([...new Set(fresh.map(rule => rule.source))])} added in the last 30 days, for every kind of log. Open one to read it at its publisher.</p>${freshList(fresh)}` : '<p>Sigma, Elastic and Splunk added none in the last 30 days. <a href="{root}rules/">Search the ones that exist</a>.</p>'}</section>

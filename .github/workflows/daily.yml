@@ -1,13 +1,9 @@
 name: Daily
 on:
   schedule:
-    - cron: '23 5 * * *'
-    # GitHub can delay or drop a scheduled run. The second one writes a brief only
-    # if the first did not.
-    - cron: '47 11 * * *'
-    # Fresh stories for the afternoon in Europe and the Americas, and for the morning in Asia.
-    - cron: '19 17 * * *'
-    - cron: '41 23 * * *'
+    # Every two hours. GitHub starts scheduled runs hours late and drops some, so
+    # a few fixed times a day left the site old. The first run of a day writes the brief.
+    - cron: '37 */2 * * *'
   push:
     branches: [main]
     paths: ['src/**', 'web/**', 'config/**', 'knowledge/**', 'extension/**', 'content/**', 'data/*.json', 'data/*.gz', 'package-lock.json']

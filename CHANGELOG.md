@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Feeds are read every two hours, and Today says when that last happened, in your own time. A new list shows everything published that day.
 - A page with every attacker command that no public Sigma rule matches, by program, with its age and the nearest rule.
 - A new design. The answer takes the command apart, with each part beside its explanation, and the color of the verdict fills the page. Navigation is a hand of cards at the lower edge.
 - The home page is now Today: the threat stories of the last seven days, sorted by what a defender can act on, with commands to search for. This week has the same on one page.

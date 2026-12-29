@@ -27,6 +27,8 @@ export interface Exploited { cve: string; vendor: string; product: string; name:
 
 export interface News {
   updated: string
+  /** The moment the feeds were last read, in UTC. */
+  checked?: string
   /** The day of the CISA list in use. Empty when it was never read. */
   catalog: string
   exploited: Exploited[]
