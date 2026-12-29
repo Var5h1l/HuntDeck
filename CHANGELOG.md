@@ -2,10 +2,6 @@
 
 ## Unreleased
 
-- All news by subject: two weeks of exploited flaws, breaches, campaigns, arrests and research on one page, with a search.
-- 33 more publishers, 10 of them newspapers. Of a newspaper, HuntDeck shows only the headline, the start of the teaser and a link.
-- Articles about one event are one story, also when they name no flaw.
-- Today says who was hit.
 - A page with every attacker command that no public Sigma rule matches, by program, with its age and the nearest rule.
 - A new design. The answer takes the command apart, with each part beside its explanation, and the color of the verdict fills the page. Navigation is a hand of cards at the lower edge.
 - The home page is now Today: the threat stories of the last seven days, sorted by what a defender can act on, with commands to search for. This week has the same on one page.

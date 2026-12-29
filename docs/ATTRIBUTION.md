@@ -16,8 +16,6 @@
 | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Public domain | The list of flaws that attackers use |
 | [MITRE ATT&CK](https://github.com/mitre-attack/attack-stix-data) | ATT&CK terms of use | Technique and tactic names, in `knowledge/attack.json`. Names, first sentences and techniques of groups and software, in `knowledge/names.json`. (c) The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation |
 
-Newspapers are treated with more care: HuntDeck shows their headline, at most 200 characters of the teaser in their feed and a link, and never opens their articles.
-
 Threat reports belong to their publishers. HuntDeck keeps the title, link, date, the publisher's own feed description, short quotations of commands, and the addresses and hashes that the report marks as hostile. It does not store or republish articles.
 
 If you own a source and want it removed, open an issue.

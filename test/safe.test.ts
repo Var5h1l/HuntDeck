@@ -18,11 +18,6 @@ test('no address of an attacker works after the sweep, and nothing else changes'
   assert.equal(shield.clean('"http:\\/\\/evil.example.net\\/a"'), '"hxxp:\\/\\/evil[.]example[.]net\\/a"')
 })
 
-test('a plain address in a command is defanged, a version and a name server are not', () => {
-  const text = 'ssh root@108.175.14.121; nslookup x 8.8.8.8; setup 4.18.2; run C:\\app\\1.2.3.4\\a.exe; ping 10.1.1.1'
-  assert.equal(new Shield([text], [], []).clean(text), text.replace('108.175.14.121', '108[.]175[.]14[.]121'))
-})
-
 test('a list that the browser draws shows no working address', () => {
   assert.equal(readOnly('curl https://a.net/x http://localhost:1/ http://10.0.0.1/'), 'curl hxxps://a[.]net/x http://localhost:1/ http://10.0.0.1/')
 })

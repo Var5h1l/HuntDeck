@@ -8,8 +8,6 @@ export interface Source {
   only?: string
   /** Skips anything older, for feeds that carry years of posts. */
   since?: string
-  /** A newspaper. Only its headline, teaser and link are used, and its articles are never opened. */
-  press?: true
   /** Other sites that its articles live on. Anything else in the feed is dropped. */
   sites?: string[]
 }

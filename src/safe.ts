@@ -9,10 +9,6 @@ import { defangHost, OWNED, SHARED } from './hosts.ts'
 export const asRun = (text: string): string => text.replace(/\bhxxp/gi, 'http').replace(/\bfxp:\/\//gi, 'ftp://').replaceAll('[.]', '.')
 
 const isPrivate = (host: string): boolean => /^(?:127|10|0)\.|^192\.168\.|^169\.254\.|^172\.(?:1[6-9]|2\d|3[01])\.|^(?:192\.0\.2|198\.51\.100|203\.0\.113)\./.test(host)
-/** An address in a command, and not a version number after a name or a folder. */
-const ADDRESS = /(?<![\w.\\/-])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.-])/g
-/** Public name servers, which everyone uses. */
-const RESOLVER = /^(?:8\.8\.8\.8|8\.8\.4\.4|1\.1\.1\.1|1\.0\.0\.1|9\.9\.9\.9)$/
 const LINK = /\b(https?|ftp)(:(?:\/\/|\\\/\\\/))([^\s/\\"'`<>|?#,;&)]+)((?:\\?\/[^\s\\"'`<>|?#&]*)?)/gi
 
 const bareHost = (authority: string): string => authority.replace(/^.*@/, '').replace(/:\d*$/, '').toLowerCase()
@@ -37,10 +33,7 @@ export class Shield {
       if (SHARED.has(host) || OWNED.test(host)) { if (page.length > 3) this.#pages.add(`${host}${page}`) } else this.#hosts.add(host)
     }
     for (const address of addresses) add(asRun(address).toLowerCase())
-    for (const command of commands) {
-      for (const [, , , authority, page] of command.matchAll(LINK)) add(bareHost(authority!), page)
-      for (const [address] of command.matchAll(ADDRESS)) if (!RESOLVER.test(address)) add(address)
-    }
+    for (const command of commands) for (const [, , , authority, page] of command.matchAll(LINK)) add(bareHost(authority!), page)
   }
 
   get size(): number { return this.#hosts.size + this.#pages.size }
@@ -52,7 +45,7 @@ export class Shield {
         const hostile = this.#hosts.has(host) || (this.#pages.has(`${host}${page.replaceAll('\\/', '/')}`) && !/(?:href|src)="$/.test(text.slice(Math.max(0, at - 6), at)))
         return hostile ? `${scheme.toLowerCase() === 'ftp' ? 'fxp' : scheme.replace(/tt/i, 'xx')}${slashes}${defangHost(authority)}${page}` : all
       })
-      .replace(/(?<![\w.%\]-])[\w-]+(?:\.[\w-]+)+(?![\w\]])/g, name => {
+      .replace(/(?<![\w.%\]@-])[\w-]+(?:\.[\w-]+)+(?![\w\]])/g, name => {
         const host = name.toLowerCase()
         return this.#hosts.has(host) && !this.#needed.has(host) ? defangHost(name) : name
       })
