@@ -1,7 +1,43 @@
 {
  "updated": "2026-12-29",
- "catalog": "2026-12-28",
+ "catalog": "2026-12-29",
  "exploited": [
+  {
+   "cve": "CVE-2020-15175",
+   "vendor": "GLPI Project / Teclib",
+   "product": "GLPI",
+   "name": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+   "text": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials.",
+   "added": "2026-12-29",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-149358",
+   "vendor": "CAREL",
+   "product": "boss Supervisors",
+   "name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+   "text": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision.",
+   "added": "2026-12-29",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-161211",
+   "vendor": "Validator",
+   "product": "Nu.Validator",
+   "name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+   "text": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
+   "added": "2026-12-29",
+   "ransomware": false
+  },
+  {
+   "cve": "CVE-2026-52728",
+   "vendor": "pluginsGLPI",
+   "product": "GenericObject",
+   "name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+   "text": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
+   "added": "2026-12-29",
+   "ransomware": false
+  },
   {
    "cve": "CVE-2026-139968",
    "vendor": "Six Apart",
@@ -6847,8 +6883,10 @@
   "CVE-2026-58073": 0.016,
   "CVE-2026-58072": 0.014,
   "CVE-2026-52910": 0.007,
+  "CVE-2026-52728": 0.007,
   "CVE-2026-41225": 0.009,
   "CVE-2026-23871": 0.027,
+  "CVE-2026-161211": 0.03,
   "CVE-2026-156442": 0.022,
   "CVE-2026-156441": 0.03,
   "CVE-2026-155261": 0.014,
@@ -6882,8 +6920,6 @@
   "CVE-2026-138442": 0.033,
   "CVE-2026-136858": 0.695,
   "CVE-2026-136716": 0.651,
-  "CVE-2026-133303": 0.019,
-  "CVE-2026-133275": 0.01,
   "CVE-2026-133146": 0.029,
   "CVE-2026-131530": 0.119,
   "CVE-2026-131524": 0.155,
@@ -6898,7 +6934,6 @@
   "CVE-2026-113806": 0.01,
   "CVE-2026-113805": 0.013,
   "CVE-2026-105519": 0.986,
-  "CVE-2026-103406": 0.019,
   "CVE-2026-102764": 0.594,
   "CVE-2026-0342": 0.051,
   "CVE-2025-54309": 0.924,
@@ -6906,7 +6941,6 @@
   "CVE-2025-46337": 0.016,
   "CVE-2025-4576": 0.035,
   "CVE-2025-4388": 0.171,
-  "CVE-2025-41450": 0.055,
   "CVE-2025-4123": 0.988,
   "CVE-2025-29927": 0.99,
   "CVE-2024-38474": 0.05,
@@ -6919,6 +6953,7 @@
   "CVE-2022-32793": 0.022,
   "CVE-2022-26771": 0.028,
   "CVE-2022-0342": 0.998,
+  "CVE-2020-15175": 0.699,
   "CVE-2020-1472": 0.994,
   "CVE-2026-90817": 0.525,
   "CVE-2026-90436": 0.995,
@@ -6930,15 +6965,19 @@
   "CVE-2026-133324": 0.011,
   "CVE-2026-133323": 0.14,
   "CVE-2026-133311": 0.013,
+  "CVE-2026-133303": 0.019,
+  "CVE-2026-133275": 0.01,
   "CVE-2026-132224": 0.012,
   "CVE-2026-132165": 0.939,
   "CVE-2026-131914": 0.257,
   "CVE-2026-129448": 0.622,
   "CVE-2026-123890": 0.746,
   "CVE-2026-115731": 0.123,
+  "CVE-2026-103406": 0.019,
   "CVE-2025-42884": 0.014,
+  "CVE-2025-41450": 0.055,
   "CVE-2024-10441": 0.033
  },
  "epssDay": "2026-12-29",
- "checked": "2026-12-29T15:19Z"
+ "checked": "2026-12-29T22:23Z"
 }
