@@ -188,7 +188,7 @@ export function todayPages(data: TodayData): Page[] {
     exploited: news.exploited.filter(item => item.added >= from && item.added <= to),
   })
   const listNote = news.catalog ? `The list is from ${longDate(news.catalog)}.` : 'The list could not be read yet.'
-  const checked = /^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(news.checked ?? '') ? `<p class="meta">Feeds last read <time id="checked" datetime="${news.checked}">${longDate(news.checked!.slice(0, 10)).replace(/, \d{4}$/, '')}, ${news.checked!.slice(11, 16)} UTC</time>. New reports are looked for every two hours.</p>` : ''
+  const checked = /^\d{4}-\d\d-\d\dT\d\d:\d\dZ$/.test(news.checked ?? '') ? `<p class="meta">Feeds last read <time id="checked" datetime="${news.checked}">${longDate(news.checked!.slice(0, 10)).replace(/, \d{4}$/, '')}, ${news.checked!.slice(11, 16)} UTC</time>. New reports are looked for several times a day.</p>` : ''
   const intro = `${heading('What to hunt today', `${dayName(today)}. The threat news of the last seven days, sorted by what you can act on.`, `${checked}<p class="since" id="since" role="status" hidden></p>`)}`
   const roles: [string, string, [string, string][]][] = [
     ['I hunt', 'Pick a question and answer it from your logs.', [['build/', 'Build a hunt query'], ['hunts/', `${data.hunts} ready-made hunts`], ['missed/', `${data.missed} attacks that public rules miss`], ['programs/', 'How attackers use a tool'], ['list/', 'My hunt list']]],

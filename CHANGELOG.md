@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Feeds are read every two hours, and Today says when that last happened, in your own time. A new list shows everything published that day.
+- Feeds are read more often, and Today says when that last happened, in your own time. A new list shows everything published that day.
 - All news by subject: two weeks of exploited flaws, breaches, campaigns, arrests and research on one page, with a search.
 - 33 more publishers, 10 of them newspapers. Of a newspaper, HuntDeck shows only the headline, the start of the teaser and a link.
 - Articles about one event are one story, also when they name no flaw.
