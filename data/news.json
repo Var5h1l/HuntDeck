@@ -3704,6 +3704,18 @@
  ],
  "stories": [
   {
+   "url": "https://asec.ahnlab.com/en/97441/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Why Even the Highly Secure iPhone Isn’t Completely Safe",
+   "published": "2026-12-29",
+   "summary": "The iPhone is known for its high level of security. However, as sophisticated hacking tools—once used to target specific individuals—have spread to cybercrime organizations, ordinary users have also become Attack Targets.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-30",
+   "exploited": []
+  },
+  {
    "url": "https://isc.sans.edu/diary/rss/33658",
    "source": "sans-isc",
    "sourceName": "SANS Internet Storm Center",
@@ -3713,6 +3725,18 @@
    "cves": [],
    "read": true,
    "added": "2026-12-29",
+   "exploited": []
+  },
+  {
+   "url": "https://www.eset.com/blog/en/business-topics/identity-and-data-protection/data-breach/",
+   "source": "welivesecurity",
+   "sourceName": "ESET WeLiveSecurity",
+   "title": "What is a data breach? Costs, causes and how to respond",
+   "published": "2026-12-29",
+   "summary": "A data breach can expose sensitive information, disrupt business operations, and undermine years of customer trust. Understanding how breaches happen, what they cost, and how to prevent and respond to them is essential to protecting your organization.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-30",
    "exploited": []
   },
   {
@@ -6979,5 +7003,5 @@
   "CVE-2024-10441": 0.033
  },
  "epssDay": "2026-12-29",
- "checked": "2026-12-30T02:59Z"
+ "checked": "2026-12-30T12:13Z"
 }
