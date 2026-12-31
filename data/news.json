@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "catalog": "2026-12-30",
  "exploited": [
   {
@@ -3788,6 +3788,18 @@
    "exploited": []
   },
   {
+   "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+   "source": "unit42",
+   "sourceName": "Palo Alto Networks Unit 42",
+   "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+   "published": "2026-12-30",
+   "summary": "Our fictional fintech test proves ARTEX ignores prompt-based guardrails. For AOFs, defenders must enforce hard, external limits.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": []
+  },
+  {
    "url": "https://www.huntress.com/blog/sdr-career-growth-launchpad",
    "source": "huntress",
    "sourceName": "Huntress",
@@ -3797,6 +3809,18 @@
    "cves": [],
    "read": true,
    "added": "2026-12-30",
+   "exploited": []
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "source": "microsoft",
+   "sourceName": "Microsoft Security",
+   "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+   "published": "2026-12-30",
+   "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
    "exploited": []
   },
   {
@@ -7107,5 +7131,5 @@
   "CVE-2023-25914": 0.227
  },
  "epssDay": "2026-12-30",
- "checked": "2026-12-30T19:53Z"
+ "checked": "2026-12-31T01:19Z"
 }
