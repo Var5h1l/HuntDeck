@@ -5,7 +5,7 @@
   "elastic": "ac02ecf0d4129ee9aacb4d547982ae06c8d5435a",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
   "hearth": "b19e5d38325d41fb1da38bc0c1d17242c1c7a533",
-  "microsoft": "a86bab0198479f4ea457a38154fa1c4b8fcc49d0"
+  "microsoft": "47644cacf1b8da04a803224c2ecf162290ee795a"
  },
  "entries": {
   "command:* -package http:\\binclloudapp.com\\temp\\..\\validationid\\..\\* /q": {

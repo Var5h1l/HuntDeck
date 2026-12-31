@@ -3836,6 +3836,18 @@
    "exploited": []
   },
   {
+   "url": "https://asec.ahnlab.com/en/97468/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Ransom & Dark Web Issues Week 5, December 2026",
+   "published": "2026-12-29",
+   "summary": "ASEC Blog publishes Ransom & Dark Web Issues Week 5, December 2026 INC Ransom Claims Data Theft from a South Korean Pharmaceutical Company OBSOFT Claims Data Theft from a South Korean Educational Institution Emerging Data Extortion Group Wasp Lists 16 ...",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": []
+  },
+  {
    "url": "https://isc.sans.edu/diary/rss/33658",
    "source": "sans-isc",
    "sourceName": "SANS Internet Storm Center",
@@ -5043,6 +5055,18 @@
    "cves": [],
    "read": true,
    "added": "2026-12-28",
+   "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97495/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "November 2026: Security Issues in the Korean & Global Financial Sector",
+   "published": "2026-12-14",
+   "summary": "Statistics on Malware Distributed to the Financial Sector This report summarizes trends in malware distribution targeting the financial sector in November 2026, as well as issues related to the dark web and ransomware.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
    "exploited": []
   },
   {
@@ -7131,5 +7155,5 @@
   "CVE-2023-25914": 0.227
  },
  "epssDay": "2026-12-30",
- "checked": "2026-12-31T01:19Z"
+ "checked": "2026-12-31T09:51Z"
 }
