@@ -122,6 +122,7 @@
 "https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/": [{"name":"KUKURAT","kind":"malware"},{"name":"PerfectPioneer RAT","kind":"malware"},{"name":"PsExec","kind":"tool","id":"S0029"}],
 "https://unit42.paloaltonetworks.com/cve-2025-55182-react-and-cve-2025-66478-next/": [{"name":"Cobalt Strike","kind":"malware","id":"S0154"},{"name":"VShell RAT","kind":"malware"},{"name":"BPFDoor","kind":"malware","id":"S1161"},{"name":"CL-STA-1015","kind":"group"},{"name":"EtherRAT","kind":"malware"},{"name":"Noodle RAT","kind":"malware"},{"name":"UNC5174","kind":"group"}],
 "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/": [{"name":"ARTEX","kind":"tool","id":"S9069"}],
+"https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/": [{"name":"Aeternum Loader","kind":"malware"}],
 "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/": [{"name":"ShinyHunters","kind":"group","id":"G1057"},{"name":"CL-CRI-1116","kind":"group"}],
 "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/": [{"name":"Override RAT","kind":"malware"}],
 "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/": [{"name":"GlassWorm","kind":"malware","id":"S9010"}],

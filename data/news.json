@@ -1,7 +1,16 @@
 {
  "updated": "2026-12-31",
- "catalog": "2026-12-30",
+ "catalog": "2026-12-31",
  "exploited": [
+  {
+   "cve": "CVE-2026-160777",
+   "vendor": "Halo Service Solutions",
+   "product": "HaloPSA",
+   "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "text": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+   "added": "2026-12-31",
+   "ransomware": false
+  },
   {
    "cve": "CVE-2026-107101",
    "vendor": "Trellix",
@@ -3776,6 +3785,42 @@
  ],
  "stories": [
   {
+   "url": "https://isc.sans.edu/diary/rss/33664",
+   "source": "sans-isc",
+   "sourceName": "SANS Internet Storm Center",
+   "title": "SANS Wouldn't Fire Me, So I Fired Myself",
+   "published": "2026-12-31",
+   "summary": "As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": []
+  },
+  {
+   "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+   "source": "unit42",
+   "sourceName": "Palo Alto Networks Unit 42",
+   "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+   "published": "2026-12-31",
+   "summary": "Learn how to track, decompile, and map EtherHiding blockchain C2 smart contracts across networks to trace operator wallets and live payloads at scale.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": []
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+   "source": "microsoft",
+   "sourceName": "Microsoft Security",
+   "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+   "published": "2026-12-31",
+   "summary": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs.",
+   "cves": [],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": []
+  },
+  {
    "url": "https://isc.sans.edu/diary/rss/33662",
    "source": "sans-isc",
    "sourceName": "SANS Internet Storm Center",
@@ -4980,6 +5025,22 @@
    "read": true,
    "added": "2026-12-28",
    "exploited": []
+  },
+  {
+   "url": "https://asec.ahnlab.com/en/97498/",
+   "source": "asec",
+   "sourceName": "AhnLab ASEC",
+   "title": "Attack Traces Left by NemesIIS on IIS Servers: 7,366 web shells, Up to a 31-fold Increase in Suspicious w3wp.exe Executions",
+   "published": "2026-12-15",
+   "summary": "On December 8, 2026, Microsoft released a security update addressing NemesIIS (CVE-2026-142748), a RCE vulnerability affecting Internet Information Services (IIS) and ASP.NET environments.",
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "read": true,
+   "added": "2026-12-31",
+   "exploited": [
+    "CVE-2026-142748"
+   ]
   },
   {
    "url": "https://securelist.com/tr/valleyrat-targets-belarus/122281/",
@@ -7044,7 +7105,7 @@
   }
  ],
  "epss": {
-  "CVE-2026-94182": 0.008,
+  "CVE-2026-94182": 0.017,
   "CVE-2026-86934": 0.105,
   "CVE-2026-84869": 0.013,
   "CVE-2026-58073": 0.016,
@@ -7054,9 +7115,10 @@
   "CVE-2026-41225": 0.009,
   "CVE-2026-23871": 0.027,
   "CVE-2026-161211": 0.063,
-  "CVE-2026-160619": 0.015,
-  "CVE-2026-160618": 0.006,
-  "CVE-2026-160616": 0.005,
+  "CVE-2026-160777": 0.014,
+  "CVE-2026-160619": 0.039,
+  "CVE-2026-160618": 0.01,
+  "CVE-2026-160616": 0.01,
   "CVE-2026-156442": 0.022,
   "CVE-2026-156441": 0.03,
   "CVE-2026-155261": 0.016,
@@ -7064,11 +7126,11 @@
   "CVE-2026-155112": 0.031,
   "CVE-2026-155111": 0.017,
   "CVE-2026-154269": 0.24,
-  "CVE-2026-152654": 0.027,
+  "CVE-2026-152654": 0.074,
   "CVE-2026-152079": 0.032,
   "CVE-2026-152070": 0.009,
   "CVE-2026-151754": 0.073,
-  "CVE-2026-149566": 0.013,
+  "CVE-2026-149566": 0.022,
   "CVE-2026-147577": 0.124,
   "CVE-2026-146888": 0.038,
   "CVE-2026-146879": 0.014,
@@ -7087,10 +7149,9 @@
   "CVE-2026-142119": 0.341,
   "CVE-2026-140097": 0.595,
   "CVE-2026-139968": 0.094,
-  "CVE-2026-139934": 0.117,
   "CVE-2026-138442": 0.033,
   "CVE-2026-136858": 0.695,
-  "CVE-2026-13403": 0.007,
+  "CVE-2026-13403": 0.017,
   "CVE-2026-133146": 0.029,
   "CVE-2026-131530": 0.119,
   "CVE-2026-131524": 0.155,
@@ -7101,8 +7162,8 @@
   "CVE-2026-113807": 0.011,
   "CVE-2026-113806": 0.01,
   "CVE-2026-113805": 0.013,
-  "CVE-2026-107105": 0.008,
-  "CVE-2026-107101": 0.008,
+  "CVE-2026-107105": 0.014,
+  "CVE-2026-107101": 0.013,
   "CVE-2026-105519": 0.986,
   "CVE-2026-102764": 0.594,
   "CVE-2026-0342": 0.051,
@@ -7129,6 +7190,7 @@
   "CVE-2026-76466": 0.189,
   "CVE-2026-61500": 0.643,
   "CVE-2026-40217": 0.97,
+  "CVE-2026-139934": 0.117,
   "CVE-2026-136716": 0.651,
   "CVE-2026-134624": 0.091,
   "CVE-2026-133968": 0.78,
@@ -7154,6 +7216,6 @@
   "CVE-2023-25915": 0.291,
   "CVE-2023-25914": 0.227
  },
- "epssDay": "2026-12-30",
- "checked": "2026-12-31T09:51Z"
+ "epssDay": "2026-12-31",
+ "checked": "2026-12-31T21:03Z"
 }
