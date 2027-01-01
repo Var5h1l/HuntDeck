@@ -1,7 +1,7 @@
 {
  "updated": "2027-01-01",
  "commits": {
-  "sigma": "a75d8c60219e454740c88a104b2526ad94bb03ba",
+  "sigma": "86223ef5ee00a64404d07253280f726a5ec75d73",
   "elastic": "ac02ecf0d4129ee9aacb4d547982ae06c8d5435a",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
   "hearth": "bb286bd1ceb79ad838ac09f2b1aa69f6a007bcc9",

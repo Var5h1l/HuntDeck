@@ -3785,6 +3785,18 @@
  ],
  "stories": [
   {
+   "url": "https://isc.sans.edu/diary/rss/33666",
+   "source": "sans-isc",
+   "sourceName": "SANS Internet Storm Center",
+   "title": "Another site impersonating a legitimate software company to distribute malware",
+   "published": "2027-01-01",
+   "summary": "This diary reviews malicious activity on Thursday, 2026-12-31 from a campaign distributing malware through various sites impersonating legitimate software companies. The original writeup is available here.",
+   "cves": [],
+   "read": true,
+   "added": "2027-01-01",
+   "exploited": []
+  },
+  {
    "url": "https://isc.sans.edu/diary/rss/33664",
    "source": "sans-isc",
    "sourceName": "SANS Internet Storm Center",
@@ -7114,7 +7126,7 @@
   "CVE-2026-41225": 0.009,
   "CVE-2026-23871": 0.027,
   "CVE-2026-161211": 0.063,
-  "CVE-2026-160777": 0.014,
+  "CVE-2026-160777": 0.085,
   "CVE-2026-160619": 0.039,
   "CVE-2026-160618": 0.01,
   "CVE-2026-160616": 0.01,
@@ -7129,7 +7141,7 @@
   "CVE-2026-152079": 0.032,
   "CVE-2026-152070": 0.009,
   "CVE-2026-151754": 0.073,
-  "CVE-2026-149566": 0.022,
+  "CVE-2026-149566": 0.045,
   "CVE-2026-147577": 0.124,
   "CVE-2026-146888": 0.038,
   "CVE-2026-146879": 0.014,
@@ -7147,11 +7159,11 @@
   "CVE-2026-142383": 0.782,
   "CVE-2026-142119": 0.341,
   "CVE-2026-140097": 0.595,
-  "CVE-2026-139968": 0.094,
+  "CVE-2026-139968": 0.109,
   "CVE-2026-139934": 0.117,
   "CVE-2026-138442": 0.033,
   "CVE-2026-136858": 0.695,
-  "CVE-2026-13403": 0.017,
+  "CVE-2026-13403": 0.032,
   "CVE-2026-133146": 0.029,
   "CVE-2026-131530": 0.119,
   "CVE-2026-131524": 0.155,
@@ -7188,7 +7200,7 @@
   "CVE-2026-90436": 0.997,
   "CVE-2026-87887": 0.049,
   "CVE-2026-76466": 0.189,
-  "CVE-2026-61500": 0.643,
+  "CVE-2026-61500": 0.663,
   "CVE-2026-40217": 0.97,
   "CVE-2026-136716": 0.651,
   "CVE-2026-134624": 0.091,
@@ -7215,6 +7227,6 @@
   "CVE-2023-25915": 0.291,
   "CVE-2023-25914": 0.227
  },
- "epssDay": "2026-12-31",
- "checked": "2027-01-01T13:10Z"
+ "epssDay": "2027-01-01",
+ "checked": "2027-01-01T21:30Z"
 }
