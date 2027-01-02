@@ -178,7 +178,7 @@ export function todayPages(data: TodayData): Page[] {
   // The order above is by use, so a quiet day would leave no trace of itself.
   const inWeek = news.stories.filter(story => daysBetween(story.published, today) < WEEK)
   const day = inWeek.map(story => story.published).sort().at(-1)
-  const newest = inWeek.filter(story => story.published === day)
+  const newest = all.flatMap(story => [story, ...story.also].find(item => item.published === day) ?? [])
   const line = (story: Story): string => `<li>${outside(story.url, text(story.title))}<span class="meta">${escape(story.sourceName)}, ${longDate(story.published)}</span></li>`
   const pageOf = (story: Ranked): string | undefined => { const id = pages.get(story.url)?.[0] ?? reports.get(story.url)?.id; return id ? `reports/${id}/` : story.url }
   const short = inShort({ from: before(today, WEEK - 1), to: today, stories: all, exploited: news.exploited.filter(item => daysBetween(item.added, today) < WEEK) }, data, pageOf)
@@ -199,7 +199,7 @@ export function todayPages(data: TodayData): Page[] {
     path: '', title: 'HuntDeck', script: 'today.js', description: 'What to hunt today: new threat reports, exploited vulnerabilities and the commands to search for. Free, no account.',
     body: `${intro}
 ${lead ? leadStory(lead, reports.get(lead.url)!, data.commandsOf(reports.get(lead.url)!), pages.get(lead.url)?.[1]) : '<div class="empty"><p>No report of the last seven days has a command to search for.</p><p>The stories are below, and the <a href="{root}hunts/">ready-made hunts</a> always work.</p></div>'}
-${newest.length ? `<section id="newest"><h2>Published ${day === today ? 'today' : longDate(day!).replace(/, \d{4}$/, '')}</h2><p>Everything from that day in UTC, with or without something to hunt.</p><ul class="links">${newest.slice(0, 12).map(line).join('')}</ul>${newest.length > 12 ? `<details class="more"><summary>${newest.length - 12} more</summary><ul class="links">${newest.slice(12).map(line).join('')}</ul></details>` : ''}</section>` : ''}
+${newest.length ? `<section id="newest"><h2>Published ${day === today ? 'today' : longDate(day!).replace(/, \d{4}$/, '')}</h2><p>Everything from that day in UTC, with or without something to hunt. Articles about one event are one line.</p><ul class="links">${newest.slice(0, 12).map(line).join('')}</ul>${newest.length > 12 ? `<details class="more"><summary>${newest.length - 12} more</summary><ul class="links">${newest.slice(12).map(line).join('')}</ul></details>` : ''}</section>` : ''}
 <section><h2>The last seven days in short</h2>${short.html}<div class="actions">${copyButton(short.text, 'Copy for your team')}<span class="meta">Plain text for a chat or a stand-up.</span></div></section>
 <section><h2>Also worth your time</h2>${areaChips(rest.slice(0, 9))}<ul class="rows stories" id="stories">${rest.slice(0, 9).map(row).join('')}</ul><p class="meta" id="none" hidden>Nothing about this in the stories above. The page for the week has more.</p></section>
 ${breaches.length ? `<section><h2>Who was hit</h2><p>Breaches and outages that a victim or a publisher reported. The full list is with <a href="{root}news/#breach">all news by subject</a>.</p><ul class="rows stories brief">${breaches.slice(0, 6).map(row).join('')}</ul></section>
