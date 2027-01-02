@@ -147,7 +147,7 @@ ${kind === 'registry' ? '| extend RegistryKey = strcat(RegistryKey, @"\\", Regis
 | project ${shown}`
 }
 
-const splText = (text: string): string => text.replace(/[\\"]/g, '\\$&')
+export const splText = (text: string): string => text.replace(/[\\"]/g, '\\$&')
 const SPL = { process: ['Processes', 'process_name', 'process', 'dest user parent_process_name process'], registry: ['Registry', '', 'registry_path', 'dest user registry_path registry_value_data'], file: ['Filesystem', '', 'file_path', 'dest user file_path file_hash'] } as const
 function spl(clauses: Clause[]): string {
   const [model, name, column, shown] = SPL[clauses[0]!.kind]
@@ -158,7 +158,7 @@ function spl(clauses: Clause[]): string {
 | convert ctime(first) ctime(last)`
 }
 
-const esqlText = (text: string): string => `"""*${text.replace(/[\\*?]/g, '\\$&')}*"""`
+export const esqlText = (text: string): string => `"""*${text.replace(/[\\*?]/g, '\\$&')}*"""`
 const ESQL = { process: 'process.command_line', registry: 'registry.path', file: 'file.path' } as const
 function esql(clauses: Clause[]): string {
   const column = ESQL[clauses[0]!.kind]
@@ -171,10 +171,10 @@ function esql(clauses: Clause[]): string {
 | LIMIT 1000`
 }
 
-const yamlText = (text: string): string => `'${text.replaceAll("'", "''")}'`
+export const yamlText = (text: string): string => `'${text.replaceAll("'", "''")}'`
 const sigmaText = (text: string): string => yamlText(text.replace(/\\{2,}/g, run => run + run).replace(/[*?]/g, '\\$&'))
 /** The same rule keeps the same ID from one build to the next. */
-function ruleId(text: string): string {
+export function ruleId(text: string): string {
   let hex = ''
   for (let part = 0; part < 4; part++) { let hash = 0x811c9dc5 ^ part; for (const char of text) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193); hex += (hash >>> 0).toString(16).padStart(8, '0') }
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`
@@ -207,7 +207,7 @@ falsepositives:
 level: medium`
 }
 
-const comment = (language: Language, lines: string[]): string =>
+export const comment = (language: Language, lines: string[]): string =>
   lines.map(line => (language === 'spl' ? `\`\`\`${line.replaceAll('`', "'")}\`\`\`` : `${language === 'sigma' ? '#' : '//'} ${line}`)).join('\n')
 
 /** One text with every query for these hunts. */
@@ -225,7 +225,7 @@ export function write(language: Language, clauses: readonly Clause[], about: Abo
 export interface Signs { ip?: string[]; domain?: string[]; sha256?: string[]; sha1?: string[]; md5?: string[] }
 
 const quoted = (list: string[]): string => list.map(value => `"${value.replace(/["\\]/g, '')}"`).join(', ')
-const chunk = (list: string[]): string => (list.length ? `\n  ${quoted(list).match(/.{1,110}(?:, |$)/g)!.map(line => line.trimEnd()).join('\n  ')}\n` : '')
+export const chunk = (list: string[]): string => (list.length ? `\n  ${quoted(list).match(/.{1,110}(?:, |$)/g)!.map(line => line.trimEnd()).join('\n  ')}\n` : '')
 
 /** One text that looks for addresses and hashes. */
 export function writeSigns(language: Language, { ip = [], domain = [], sha256 = [], sha1 = [], md5 = [] }: Signs, about: About): string {

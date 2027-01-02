@@ -11,13 +11,6 @@
  "queries": [],
  "artifacts": [
   {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "docker images --digests umaprotocol/protocol",
-   "program": "docker",
-   "section": "Are you affected?"
-  },
-  {
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/probe_env.txt",

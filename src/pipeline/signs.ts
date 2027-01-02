@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { defangHost, OWNED, SHARED } from '../hosts.ts'
+import type { Clues } from './clues.ts'
 import { daysBetween } from './ledger.ts'
 
 export const SIGN_KINDS = ['ip', 'domain', 'url', 'sha256', 'sha1', 'md5'] as const
@@ -17,6 +18,10 @@ export interface Sighting {
   cves: string[]
   techniques: string[]
   signs: Partial<Record<SignKind, string[]>>
+  /** Files, packages, web paths and user agents that it sets in code type. */
+  clues?: Clues
+  /** Commands it gives readers to see whether they were hit. */
+  checks?: string[]
 }
 
 const FILE = 'data/signs.json'

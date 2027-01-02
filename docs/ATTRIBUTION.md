@@ -6,7 +6,7 @@
 | [Elastic detection-rules](https://github.com/elastic/detection-rules) | Elastic License 2.0 | Searched during the build. Only titles and links are published |
 | [Splunk Security Content](https://github.com/splunk/security_content) | Apache-2.0 | Searched during the build. Only titles and links are published |
 | [HEARTH](https://github.com/THORCollective/HEARTH) | MIT | Searched during the build. Only titles and links are published |
-| [Microsoft Sentinel content](https://github.com/Azure/Azure-Sentinel) | MIT, (c) Microsoft Corporation | Searched and evaluated. Titles and links are shown, and the compiled filters are published in `api/microsoft.json` |
+| [Microsoft Sentinel content](https://github.com/Azure/Azure-Sentinel) | MIT, (c) Microsoft Corporation | Searched and evaluated. Titles and links are shown, and the compiled filters are published in `api/microsoft.json`. Queries that fit a story are published in full in `kql/`, with the license and a link |
 | [pySigma](https://github.com/SigmaHQ/pySigma) and its [Kusto backend](https://github.com/AttackIQ/pySigma-backend-kusto) | LGPL | Run during the build to translate Sigma rules to KQL. The translations stay under the Detection Rule License and carry the rule's title and author |
 | [Kusto emulator](https://learn.microsoft.com/azure/data-explorer/kusto-emulator-overview) | Microsoft software license terms | Run in CI to test the queries. Not redistributed |
 | [evtx-baseline](https://github.com/NextronSystems/evtx-baseline) | Apache-2.0, Nextron Systems and the people who donated logs | `data/baseline.json` counts which programs, options and folders were seen. `data/normal-sample.jsonl.gz` holds 2,388 command lines from it for measuring accuracy, with user names replaced |

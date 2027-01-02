@@ -78,7 +78,7 @@ test('text from a feed cannot place markup or script links on the page', () => {
 
 test('a day without news says so, and an unread list is not an empty one', () => {
   const html = page({ updated: TODAY, catalog: '', exploited: [], stories: [] })
-  assert.match(html, /No report of the last seven days has a command/)
+  assert.match(html, /No story of the last seven days has something/)
   assert.match(html, /The list could not be read yet/)
   assert.doesNotMatch(html, /Nothing was added/)
   assert.match(page({ updated: TODAY, catalog: TODAY, exploited: [], stories: [] }), /Nothing was added in the last 14 days/)

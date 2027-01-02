@@ -1,0 +1,230 @@
+# Where to start hunting when an article says what happened and not how.
+#
+# match:  words in the headline or the teaser, without regard to case. The first two that fit are shown.
+# not:    words that rule it out.
+# why:    what attackers usually do next in this kind of case.
+# logs:   the logs that show it.
+# look:   what to search for, most telling first.
+# rules:  titles of public rules, from Sigma, Microsoft, Elastic or Splunk. The build adds the queries
+#         and leaves out a title that no longer exists.
+# guides: entries of hunts.yml.
+
+pipeline:
+  title: Build systems and repositories
+  match: 'github actions?|circleci|\bci\b|ci/cd|workflow|pull requests?|release account|build pipeline|jenkins|gitlab|maintainer account|repository|repositories'
+  why: Code that runs in a build can read every secret of that build. Attackers print or send the secrets, then use them to publish a changed package or to open a cloud account.
+  logs: [GitHub or GitLab audit log, Logs of the build runs, Cloud audit log for the accounts that builds use, Process and network logs of self-hosted runners]
+  look:
+    - A workflow file that changed in a pull request from outside the team.
+    - A build that talks to an address it never used before.
+    - An access token or deploy key that somebody created outside working hours.
+    - Use of a build account from an address that is not one of the build service.
+    - A release or a package version without a matching commit.
+  rules: [Github New Secret Created, Github Secret Scanning Feature Disabled, GitHub Update Permissions, GitHub Activites from a New Country, PUA - TruffleHog Execution - Linux, PUA - TruffleHog Execution]
+  guides: [credential-theft, data-staging]
+
+packages:
+  title: Poisoned packages and images
+  match: 'npm|pypi|\bpip\b|malicious (?:\w+ )?(?:packages?|extensions?|skills?)|supply chain|docker image|backdoored?|typosquat|mcp (?:server|packages?)|skill store|galaxy|rubygems|nuget|crates|compromised .*(?:packages?|versions?|collections?)'
+  why: A poisoned package runs during installation or at the first start, under the account of a developer or a build. It looks for keys in files and environment variables and sends them out.
+  logs: [Process logs of developer computers and build machines, File logs, DNS and proxy logs, Lock files in your repositories]
+  look:
+    - The package and version in lock files, build logs and software lists.
+    - node, python or pip starting a shell, curl or wget.
+    - A script reading .npmrc, .pypirc, .env, .aws or .ssh in the home folder.
+    - A new .pth file in a Python folder, which runs at each start of Python.
+    - A first connection to a file drop or a paste site from a build machine.
+  rules: [Python Path Configuration File Creation - Linux, Shai-Hulud 2.0 Malicious NPM Package Installation - Linux, Suspicious Download and Execute Pattern via Curl/Wget, Potentially Suspicious Inline JavaScript Execution via NodeJS Binary, Python One-Liners with Base64 Decoding - Linux, PUA - TruffleHog Execution - Linux]
+  guides: [credential-theft, built-in-downloaders]
+
+edge:
+  title: VPN gateways, firewalls and routers
+  match: 'netscaler|citrix (?:adc|gateway)|sonicwall|sma 1000|ivanti|forti\w+|palo alto|pan-os|cisco (?:asa|ios|ftd|catalyst|sd-wan)|\bf5\b|big-ip|\bvpn\b|firewalls?|routers?|unifi|ubiquiti|juniper|check point gateway|zyxel|draytek|edge devices?'
+  not: 'vpn breach|bypass firewalls'
+  why: These devices seldom run security software, so the first visible step is often what comes after. Attackers take sessions and passwords from the device and sign in to the network like a normal user.
+  logs: [System and audit logs of the device, VPN sign-in logs, Firewall logs from the device to your own network, Windows sign-in logs of the servers behind it]
+  look:
+    - An administrator sign-in to the device from an address outside your list.
+    - One session used from two addresses, or a session without a sign-in before it.
+    - A new local account or a changed configuration outside a planned change.
+    - The device opening connections to domain controllers or file servers.
+    - Gaps in the logs of the device, or a restart that nobody planned.
+  rules: [First Seen SonicWall Remote Access Login by User and Source, Multiple SonicWall Login Failures Followed by Successful Login, RDP Login from Localhost]
+  guides: [lateral-movement, domain-discovery]
+
+virtual:
+  title: Virtual machine hosts
+  match: 'vcenter|esxi|vmware|vsphere|proxmox|qemu|hyper-v|hypervisor|vm escape|virtual machines?'
+  why: Whoever controls the host controls each machine on it. Ransomware groups stop the machines and encrypt their disks from here, where no agent is watching.
+  logs: [vCenter events, ESXi shell and hostd logs, Sign-in logs of the management network, Process logs on Linux hosts]
+  look:
+    - A sign-in to the management page from an address outside the administrator network.
+    - SSH or the shell switched on for a host.
+    - A new administrator account on the host or in vCenter.
+    - Several machines stopped within a few minutes.
+    - Snapshots or copies of the disk of a domain controller.
+  rules: [ESXi VM Kill Via ESXCLI, ESXi Admin Permission Assigned To Account Via ESXCLI, ESXi Account Creation Via ESXCLI, ESXi Syslog Configuration Change Via ESXCLI, VMware vCenter - Root login]
+  guides: [lateral-movement, recovery-tampering]
+
+mobile:
+  title: Phones and tablets
+  match: '\bios \d+|\bios\b.*exploit|iphones?|ipados|android|\bapk\b|spyware|whatsapp'
+  why: Security software on a computer does not see phones. What you can see is the version of each device, its network traffic, and what its stolen sessions do later.
+  logs: [Device management, DNS and proxy logs of the mobile network, Sign-in logs of mail and cloud services]
+  look:
+    - Devices below the fixed version, in your device management.
+    - A lookup of the addresses in this report from a phone.
+    - A mail or cloud session of a phone that suddenly comes from another country or system.
+    - New linked devices or forwarding rules in chat and mail accounts.
+  rules: [Possible AiTM Phishing Attempt Against Microsoft Entra ID, Anomalous sign-in location by user account and authenticating application, Malicious Inbox Rule]
+
+remote-tools:
+  title: Abused remote access tools
+  match: '\brmms?\b|remote (?:access|monitoring|management) (?:tools?|software)|screenconnect|anydesk|teamviewer|atera|it support|help ?desk|quick assist'
+  why: A caller or a mail brings the user to install a signed remote access tool. It looks like normal support, and it gives the attacker a desktop.
+  logs: [Process and installation logs, DNS and proxy logs, Chat and call logs, Service installation events]
+  look:
+    - Remote access software that your support team does not use.
+    - A tool that runs from Downloads, Temp or ProgramData.
+    - Installation minutes after a chat or a call from outside the organization.
+    - A remote access tool that starts a shell or a script.
+  rules: [Remote Access Tool - Anydesk Execution From Suspicious Folder, Remote Access Tool - ScreenConnect Command Execution, AnyDesk Execution from Abnormal Folder - Potential Malicious Use of RMM Tool, MeshAgent Suspicious Child Process - Potential Malicious RMM Tool Usage, Suspicious Binary Writes Via AnyDesk]
+  guides: [remote-access, domain-discovery]
+
+ransomware:
+  title: Ransomware and extortion
+  match: 'ransomware|ransom\b|extort|encryptor|double extortion|wiper'
+  why: The encryption comes last. Before it, attackers map the domain, copy data out, switch off security tools and delete backups, and each of these steps leaves traces.
+  logs: [Process logs on servers, Sign-in logs, Logs of the backup system, Proxy and firewall logs for uploads]
+  look:
+    - Shadow copies or backups being deleted.
+    - rclone, WinSCP or a cloud storage client on a server.
+    - One account that opens remote sessions to many servers in an hour.
+    - Security software stopped, or a new exclusion.
+    - A new group policy or a scheduled task that reaches all computers.
+  rules: [Shadow Copies Deletion Using Operating Systems Utilities, Rclone Config File Creation, Deletion of Volume Shadow Copies via WMI with PowerShell, Cloudflared Tunnel Execution, Potential Ransomware or Unauthorized MBR Tampering Via Bcdedit.EXE]
+  guides: [recovery-tampering, defense-tampering, data-staging]
+
+mac:
+  title: Stealers on a Mac
+  match: 'macos (?:\w+ )?(?:stealer|malware|backdoor|trojan|users?)|\bmac (?:users?|malware)\b|\bosx\b'
+  why: The user starts the malware, as a fake update or by pasting a command into the Terminal. It asks for the password in a window of its own and copies the keychain and the browser data.
+  logs: [Process logs on the Mac, File logs, DNS and proxy logs]
+  look:
+    - osascript that shows a window asking for a password.
+    - A shell or curl started by a browser or by the Terminal with one long line.
+    - Access to the keychain file or to browser profiles by a program that is no browser.
+    - A new file in LaunchAgents or LaunchDaemons.
+    - An archive made in a temporary folder and sent out at once.
+  rules: [Suspicious Browser Child Process - MacOS, JXA In-memory Execution Via OSAScript, Atomic MacOS Stealer - FileGrabber Activity, Atomic MacOS Stealer - Persistence Indicators, Clipboard Access Via OSAScript]
+  guides: [macos-stealers, credential-theft]
+
+stealer:
+  title: Stealers and fake downloads
+  match: 'stealers?|infostealers?|clickfix|filefix|fake (?:update|installer|captcha|browser|chrome|download)|impersonating a legitimate|legitimate software|browser extensions?|malvertis|session cookies|cookie hijack|trojan|\brats?\b|loader'
+  why: The user downloads or pastes something that looks useful. Within minutes it copies saved passwords, cookies and wallets, and a stolen cookie works without a password or a second factor.
+  logs: [Process and file logs on computers, DNS and proxy logs, Sign-in logs of cloud services]
+  look:
+    - A shell or a script host started from the Run window or by a browser.
+    - A program in Downloads or Temp that reads browser profiles.
+    - An unsigned DLL beside a signed program in a user folder.
+    - A cloud session that continues from a new address without a new sign-in.
+    - A new browser extension that came from outside the store.
+  rules: [Suspicious ClickFix/FileFix Execution Pattern, Suspicious Explorer Process with Whitespace Padding - ClickFix/FileFix, Potential Browser Data Stealing, Browser Spawning Suspicious Applications - Potential Exploit or Social Engineering, Suspicious Double Extension File Execution]
+  guides: [credential-theft, persistence, built-in-downloaders]
+
+phishing:
+  title: Phishing and stolen sign-ins
+  match: 'phish\w*|social engineering|aitm|device code|credentials? (?:stolen|theft|harvest\w*)|stolen credentials|employee (?:accounts?|credentials)|password spray\w*|\bmfa\b|business email|entra'
+  why: With a working sign-in, an attacker needs no malware. They read mail, set up rules to hide answers, register their own second factor and give an application lasting access.
+  logs: [Sign-in logs, Mail audit log, Directory audit log, Mail gateway]
+  look:
+    - A sign-in from a hosting provider or from a country that the user never used.
+    - A new second factor or a new device a few minutes after such a sign-in.
+    - A mail rule that deletes messages or moves them to a folder nobody reads.
+    - Consent for an application that no one else in the organization uses.
+    - A mass download from file storage in the first hours of a session.
+  rules: [Possible AiTM Phishing Attempt Against Microsoft Entra ID, Malicious Inbox Rule, Rare application consent, Password spray attack against Microsoft Entra ID application, SharePointFileOperation via previously unseen IPs]
+
+tokens:
+  title: Stolen keys, tokens and customer data
+  match: 'api keys?|access tokens?|oauth|master key|app secrets|customer secrets|breach\w*|data (?:theft|stolen)|stole\b.*data|exfiltrat\w*|leak(?:ed|s)?\b|exposed|token theft|hijack'
+  not: 'statistics|year in review|what is|biggest'
+  why: After a breach at a supplier, its customers are next. Keys, tokens and contact data from the supplier open accounts at other companies, often weeks later.
+  logs: [Sign-in logs of applications and service accounts, Directory audit log, Audit log of the affected service, Proxy logs for large uploads]
+  look:
+    - Whether you use the affected service, and which keys it holds.
+    - Use of these keys from an address that is not one of the service.
+    - A new secret or certificate on an application in your directory.
+    - Exports and mass downloads since the first known day of the breach.
+    - Mail to your users that uses real details from the stolen data.
+  rules: [New access credential added to Application or Service Principal, First access credential added to Application or Service Principal where no credential was present, Rare application consent, Anomalous sign-in location by user account and authenticating application, Office365 Sharepoint File transfer above threshold]
+  guides: [data-staging]
+
+cloud:
+  title: Break-ins in the cloud
+  match: '\baws\b|\bazure\b|\bgcp\b|google cloud|\bs3\b|kubernetes|cloud (?:account|breach|intrusion|wallets?)|litellm|container (?:registry|escape)|\bsaas\b'
+  why: In the cloud an attacker uses the same interface as your administrators. The order of steps gives them away. They ask who they are, list everything, create a key, then copy data.
+  logs: [AWS CloudTrail or the audit log of your cloud, Sign-in logs, Logs of container clusters]
+  look:
+    - A call that asks for the own identity, followed by many listing calls from one key.
+    - A key used from a new address or with the name of a scanning tool.
+    - A new access key, a login profile or a policy with full rights.
+    - Logging switched off in an account or a region.
+    - Machines started in a region that you do not use.
+  rules: [AWSCloudTrail - High Volume of Enumeration Events, AWSCloudTrail - IAM CreateLoginProfile Activity, AWSCloudTrail - Monitor AWS Credential abuse or hijacking, AWSCloudTrail - Activity in unused or unsupported cloud regions, New access credential added to Application or Service Principal]
+
+linux:
+  title: Linux servers and devices
+  match: '\blinux\b|\bglibc\b|\bkernel\b|botnets?|cryptomin\w*|\bminer\b|\bssh\b|\bvim\b|systemd|\bbpf|almalinux|debian|ubuntu|\biot\b|rekoobe|container users?'
+  why: On Linux, attackers come in through a service or a weak password, become root, and stay with a cron job, a service or a key. Miners and botnets do the same thing at scale.
+  logs: [auditd or process logs, Sign-in logs for SSH, cron and systemd logs, Firewall logs for outgoing traffic]
+  look:
+    - A shell, curl or wget started by a service account.
+    - A program that runs from /tmp, /var/tmp or /dev/shm.
+    - A new cron file, service or line in authorized_keys.
+    - A process that became root without sudo or su.
+    - Long connections to one outside address on an unusual port.
+  rules: [Suspicious Download and Execute Pattern via Curl/Wget, Python Reverse Shell Execution Via PTY And Socket Modules, New Cron File Created, Suspicious Web Server Child Process - Linux, Linux Recon Indicators]
+  guides: [persistence, built-in-downloaders]
+
+web:
+  title: Attacks on a web application or server
+  match: 'unauthenticated|remote code execution|\brce\b|auth(?:entication)? bypass|web ?shells?|zero-?day|0-day|exploited|exploit(?:ing|ation)?\b|actively|sharepoint|exchange server|\biis\b|apache|nginx|tomcat|\bphp\b|laravel|cacti|mantis\w*|papercut|glpi|livewire|activemq|critical (?:\w+ ){0,3}(?:flaw|vulnerabilit\w+)|vulnerabilit(?:y|ies) in'
+  why: A flaw in a server lets an attacker run code as the service behind it. The service then starts a shell, writes a file into the web folder or adds an account, and that is what stays visible after the patch.
+  logs: [Access logs of the web server or the proxy before it, Process logs of the server, File logs of the web folder, Logs of the application itself]
+  look:
+    - The web server or Java starting cmd, PowerShell or a shell.
+    - A new script file in a folder that the web server serves.
+    - Requests from one address to a path that normal users never open, with an answer of 200.
+    - A new administrator in the application itself.
+    - Discovery commands such as whoami under the account of the service.
+  rules: [Suspicious Process By Web Server Process, Suspicious Web Server Child Process Reconnaissance Activity, Suspicious Web Server Child Process - Linux, Suspicious Java Children Processes, Possible webshell drop, Potential Webshell Creation On Static Website]
+  guides: [persistence, domain-discovery]
+
+agents:
+  title: AI agents and their tools
+  match: '\bai (?:\w+ )?agents?|agentic|\bllms?\b|ai-(?:run|assisted|powered|driven) (?:\w+ )?(?:attacks?|cyberattacks?|ransomware|hackers)|prompt injection'
+  why: An agent acts with the rights of the person who started it. Text in a web page or a repository can steer it, and attackers also use agents to try many known steps very fast.
+  logs: [Process logs of developer computers, Audit logs of the AI service, Proxy logs, Web server logs]
+  look:
+    - A coding agent that starts a shell command nobody asked for.
+    - An agent that reads keys or files outside its project folder.
+    - Many different attack techniques from one address within minutes.
+    - A new tool server in the configuration of an agent.
+  rules: [AI coding CLI launched with permission bypass by a package manager process, Potentially Suspicious Inline JavaScript Execution via NodeJS Binary, Suspicious Web Server Child Process Reconnaissance Activity]
+
+intrusion:
+  title: An attack without known details
+  match: 'cyber-?attacks?|\bhack(?:s|ed|ers)?\b|intrusion|backdoor|malware|threat (?:actor|group)|\bapt\d+|espionage|banks? .*attack'
+  not: 'ahead|biggest|lessons|statistics|predict\w*|budget|survey'
+  why: The article does not say how the attackers came in. Most break-ins still share the same few steps, so these are worth a look when the story is about your sector or a supplier.
+  logs: [Sign-in logs, Process logs on servers, Proxy and DNS logs, VPN logs]
+  look:
+    - A sign-in with a valid account from a hosting provider.
+    - A server that starts discovery commands such as whoami, nltest or net group.
+    - Remote access software that appears on a server.
+    - Large uploads to a storage service at night.
+    - Security tools stopped, or a new exclusion.
+  rules: [Anomalous sign-in location by user account and authenticating application, Suspicious Web Server Child Process Reconnaissance Activity, Rclone Config File Creation, Shadow Copies Deletion Using Operating Systems Utilities]
+  guides: [domain-discovery, remote-access, defense-tampering]

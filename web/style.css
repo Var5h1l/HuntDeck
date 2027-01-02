@@ -203,6 +203,9 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 
 /* The daily page */
 .triage.lead header { grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 17rem) } .triage.lead header h2 { font-size: clamp(1.875rem, 4.1vw, 4.25rem); line-height: .96; text-wrap: balance } .triage.lead .mark { width: clamp(2.5rem, 4.6vw, 4.75rem); font-size: clamp(1.75rem, 3.6vw, 3.75rem) }
+.triage.lead h2 a { text-decoration: none } .triage.lead h2 a:hover { text-decoration: underline; text-decoration-thickness: 4px }
+.apart.searches strong { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em } .apart.searches a:has(strong) { text-decoration: none } .apart.searches a:hover strong { text-decoration: underline }
+.page-head .tags { margin-top: 1.25rem } .card .advice .plain { padding: 0 } section > .card + .card { margin-top: 1.25rem } section:has(> .actions:last-child) + .card { margin-top: 2rem }
 .page-head:has(+ .triage) { margin-bottom: 0 } .since { margin: 0; font-weight: 700; font-size: 1.125rem }
 .searches { margin-top: 2rem } .searches a { text-decoration: none } .searches a:hover code { text-decoration: underline; text-decoration-thickness: 3px } .searches code { font-size: clamp(1.0625rem, 1.5vw, 1.5rem) } .searches li { padding: .75rem 0; align-items: start } .searches p { font-size: 1.125rem }
 .t-serious .from, .t-check .from { max-width: 60rem; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; font-weight: 500 } .byline-in { white-space: nowrap; font-weight: 700 } .more-on { margin: 1.25rem 0 0; font-weight: 600 }

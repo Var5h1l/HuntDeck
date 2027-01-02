@@ -4,11 +4,11 @@ HuntDeck answers one question: what should I hunt for today? It reads public thr
 
 ## Start here
 
-1. Open [Today](https://huntdeck.tech/). The story at the top has the strongest evidence and something to search for in your logs.
-2. Choose "Open this hunt". The page has a tested query in KQL, Sigma, Splunk and ES|QL, every command, and the public rules that find them.
+1. Open [Today](https://huntdeck.tech/). The story at the top is recent, has strong evidence and gives you something to search for.
+2. Choose "Open the whole story". The page has the articles, and whatever there is to hunt with: a tested query in KQL, Sigma, Splunk and ES|QL, public queries, commands, names, addresses and a starting point.
 3. Search your own logs. A command that no public rule finds is the best place to start, because no alert would have told you.
 4. Use the buttons above the other stories to see only Windows, Linux, cloud or whatever you look after. HuntDeck remembers the choice in this browser and marks what is new since your last visit.
-5. Use "Copy for an AI chat" on any report to take the whole page with you as text, for your notes or for an assistant of your choice.
+5. Use "Copy for an AI chat" on any story to take the whole page with you as text, for your notes or for an assistant of your choice.
 6. If you were away, [This week](https://huntdeck.tech/week/) has seven days on one page, with links to the weeks before.
 
 ## How the stories are sorted

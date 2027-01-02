@@ -17,13 +17,6 @@
   },
   {
    "kind": "command",
-   "platform": "linux",
-   "raw": "npx skillstore add <publisher>/<skill>",
-   "program": "npx",
-   "section": "Are you affected?"
-  },
-  {
-   "kind": "command",
    "platform": "windows",
    "raw": "node .agents/skills/react/scripts/check-react.mjs --json || node \"$HOME/.agents/skills/react/scripts/check-react.mjs\" --json || node \"%USERPROFILE%/.agents/skills/react/scripts/check-react.mjs\" --json || node .claude/skills/react/scripts/check-react.mjs --json || node .cursor/skills/react/scripts/check-react.mjs --json",
    "program": "node.exe",

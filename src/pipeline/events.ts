@@ -46,7 +46,7 @@ customer customers user users company companies people million billion affect af
 security cyber attack attacks attackers attacker hackers hacker data breach breaches threat threats malware vulnerability vulnerabilities flaw flaws critical exploited exploit exploits exploitation actively
 confirms warns discloses report reports january february march april june july august september october november december`.split(/\s+/).map(stem))
 /** Names that are in the news every week, so they say nothing about one event. */
-const GIANTS = new Set('microsoft windows google android chrome apple iphone ios macos cisco amazon aws azure github linux openai anthropic claude chatgpt gemini cloudflare crowdstrike cisa fbi'.split(' ').map(stem))
+const GIANTS = new Set('citrix vmware oracle adobe fortinet ivanti sonicwall endpoint endpoints microsoft windows google android chrome apple iphone ios macos cisco amazon aws azure github linux openai anthropic claude chatgpt gemini cloudflare crowdstrike cisa fbi'.split(' ').map(stem))
 const tokens = (text: string): string[] => text.replaceAll('\u2019', "'").match(/[a-z0-9][a-z0-9.+'-]*[a-z0-9+]/gi) ?? []
 const words = (text: string): Set<string> => new Set(tokens(text.toLowerCase()).map(stem).filter(word => word.length > 2 && !COMMON.has(word) && !/^\d+$/.test(word)))
 
