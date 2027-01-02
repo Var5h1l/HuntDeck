@@ -28,7 +28,7 @@ To read each article first, remove the `schedule` trigger and start the workflow
 
 ## Schedule
 
-The workflow is scheduled every two hours, at 37 minutes past, in UTC. GitHub does not promise a time: in December 2026, runs started five to ten hours late. With twelve a day, the site stays fresh even when some are late or dropped. Each run refreshes the data, and it writes a brief only if there is none for the day. A run takes about five minutes. Standard runners are free for public repositories.
+The workflow is scheduled every two hours, at 37 minutes past, in UTC. GitHub does not promise a time: in December 2026, runs started five to ten hours late. It also skips many: of the first nine that were due, two ran. More start times give it more chances, and none is certain. Each run refreshes the data, and it writes a brief only if there is none for the day. A run takes about five minutes. Standard runners are free for public repositories.
 
 ## Articles
 

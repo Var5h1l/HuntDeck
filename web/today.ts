@@ -8,10 +8,28 @@ const rows = [...document.querySelectorAll<HTMLElement>('[data-story]')]
 const chips = document.getElementById('areas')
 const none = document.getElementById('none')
 
-function show(area: string): void {
-  for (const chip of chips!.querySelectorAll<HTMLElement>('[data-area]')) chip.setAttribute('aria-pressed', String(chip.dataset.area === area))
-  for (const row of rows) row.hidden = area !== '' && !row.dataset.areas!.split('|').includes(area)
+const field = document.querySelector<HTMLInputElement>('#news-filters input')
+let chosen = ''
+
+function show(area = chosen): void {
+  chosen = area
+  const query = (field?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  if (chips) for (const chip of chips.querySelectorAll<HTMLElement>('[data-area]')) chip.setAttribute('aria-pressed', String(chip.dataset.area === area))
+  for (const row of rows) {
+    const text = query.length ? row.textContent!.toLowerCase() : ''
+    row.hidden = (area !== '' && !row.dataset.areas!.split('|').includes(area)) || !query.every(word => text.includes(word))
+  }
+  for (const section of document.querySelectorAll<HTMLElement>('[data-subject]')) {
+    section.hidden = ![...section.querySelectorAll<HTMLElement>('[data-story]')].some(row => !row.hidden)
+    const more = section.querySelector('details')
+    if (more) more.open = Boolean(area || query.length)
+  }
   if (none) none.hidden = rows.some(row => !row.hidden)
+}
+if (field) {
+  field.form!.hidden = false
+  field.form!.addEventListener('submit', event => event.preventDefault())
+  field.addEventListener('input', () => show())
 }
 if (chips) {
   chips.hidden = false

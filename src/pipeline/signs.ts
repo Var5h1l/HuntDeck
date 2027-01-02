@@ -34,7 +34,7 @@ export const defang = (text: string): string => (/^[a-z]+:\/\//i.test(text)
   ? text.replace(/\b(https?|ftp|wss?|tcp|udp):\/\/([^/\s?#&]+)/gi, (_, scheme: string, host: string) => `${scheme.replace(/^http/i, 'hxxp')}://${defangHost(host)}`) : defangHost(text))
 
 /** File endings that also look like the end of a domain. */
-const FILE_ENDING = /\.(?:exe|dll|sys|ps1|psm1|vbs|vbe|js|jse|jar|bat|cmd|lnk|hta|zip|rar|gz|iso|img|msi|doc|docx|docm|xls|xlsx|xlsm|pdf|txt|log|php|asp|aspx|ashx|jsp|html?|json|xml|csv|png|jpe?g|gif|svg|css|py|pl|rs|md|so|bin|dat|tmp|cfg|conf|ini|plist|dylib|elf|yml|yaml|scr|com\.exe|local|internal|lan|corp|test|example|invalid)$/i
+const FILE_ENDING = /\.(?:exe|dll|sys|ps1|psm1|vbs|vbe|js|jse|jar|bat|cmd|lnk|hta|zip|rar|gz|iso|img|msi|doc|docx|docm|xls|xlsx|xlsm|pdf|txt|log|php|asp|aspx|ashx|jsp|html?|json|xml|csv|png|jpe?g|gif|svg|css|py|pl|rs|md|so|bin|dat|tmp|cfg|conf|config|ini|plist|dylib|elf|yml|yaml|scr|com\.exe|local|internal|lan|corp|test|example|invalid)$/i
 
 const isPublicAddress = (ip: string): boolean => {
   const parts = ip.split('.').map(Number)
