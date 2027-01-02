@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "commits": {
   "sigma": "86223ef5ee00a64404d07253280f726a5ec75d73",
   "elastic": "ac02ecf0d4129ee9aacb4d547982ae06c8d5435a",
   "splunk": "f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba",
-  "hearth": "bb286bd1ceb79ad838ac09f2b1aa69f6a007bcc9",
+  "hearth": "025f08b0f341be209f7bc72d59a7ccd5b07221e7",
   "microsoft": "5b26624302d06d18fa02486cd372dc50f6eafff5"
  },
  "entries": {
