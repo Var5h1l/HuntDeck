@@ -314,6 +314,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:base64 -w0 /tmp/diag.txt": {
+   "firstReported": "2026-12-26",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:bash --init-file …/shellintegration-bash.sh": {
    "firstReported": "2026-09-18",
    "outcome": "inconclusive",
@@ -494,6 +500,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:chmod +x myapp.app/contents/macos/myapp 2>/dev/null;": {
+   "firstReported": "2026-12-10",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:chmod 0777 /usr/share/cargo /usr/share/cargo/bin": {
    "firstReported": "2026-05-29",
    "outcome": "silent",
@@ -522,6 +534,18 @@
    "firstReported": "2026-09-29",
    "outcome": "silent",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:chown -r /opt/victorialogs": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:chown -r victorialogs:victorialogs /opt/victorialogs": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:chown root:root /tmp/rootbash": {
@@ -612,6 +636,12 @@
    "firstReported": "2024-12-02",
    "outcome": "inconclusive",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:cmd [npm, run, dev, --, --host, *]": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:cmd /c .\\rclone.exe copy e:\\*\\domain mega:*/domain -q --ignore-existing --*-confirm --multi-thread-streams 12 --transfers 12 --no-console": {
@@ -1442,6 +1472,18 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:cmd /c md %temp%\\mp 2>nul & curl -skl -o %temp%\\mp\\rich-cf-2.exe http* & start /b %temp%\\mp\\rich-cf-2.exe": {
+   "firstReported": "2026-12-10",
+   "outcome": "fires",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:cmd /c md %temp%\\mp 2>nul&curl -skl -o %temp%\\mp\\rich-cf-2.exe http* /b %temp%\\mp\\rich-cf-2.exe": {
+   "firstReported": "2026-12-10",
+   "outcome": "fires",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:cmd /c mklink /d c:\\programdata\\roming c:\\programdata\\microsoft\\windows defender\\platform\\4.18.25050.5-0": {
    "firstReported": "2025-11-15",
    "outcome": "silent",
@@ -2162,6 +2204,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:cmd /c start /b c:*.exe & exit": {
+   "firstReported": "2026-12-10",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:cmd /c start /b c:\\users\\*\\86.dat": {
    "firstReported": "2023-11-02",
    "outcome": "fires",
@@ -2412,6 +2460,12 @@
    "firstReported": "2020-10-18",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:cmd /ccurl -skl http* -nop -&rem * c:\\program files (x86)\\steam\\steamapps\\common\\deadbydaylightunlocker": {
+   "firstReported": "2026-12-09",
+   "outcome": "fires",
+   "since": "2027-01-02",
    "history": []
   },
   "command:cmd /cwithout": {
@@ -2828,6 +2882,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:crontab -l 2>/dev/null | grep adalflow": {
+   "firstReported": "2026-12-25",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:cscript /b /e:vbscript.encode c:\\windows\\servic~1\\mssql$~1\\appdata\\local\\temp\\xit *": {
    "firstReported": "2022-07-11",
    "outcome": "fires",
@@ -2870,6 +2930,18 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:curl -k -s --max-time 12 --connect-timeout 8 -h user-agent: * -h api-key: * -o /dev/null -w %{http_code} > /tmp/.httpcode": {
+   "firstReported": "2026-12-10",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:curl -k -s --max-time 12 -h user-agent: * -h api-key: * | osascript": {
+   "firstReported": "2026-12-10",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:curl -k -s --max-time 30": {
    "firstReported": "2026-08-18",
    "outcome": "weak",
@@ -2880,6 +2952,12 @@
    "firstReported": "2026-08-18",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:curl -k -ss -x post http* -d filter=*": {
+   "firstReported": "2026-12-28",
+   "outcome": "weak",
+   "since": "2027-01-02",
    "history": []
   },
   "command:curl -k -x post http* -h authorization: bearer * -h content-type: application/json -d @pod.json": {
@@ -2922,6 +3000,12 @@
    "firstReported": "2026-07-29",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:curl -kfssl http* -o a.zip \\": {
+   "firstReported": "2026-12-10",
+   "outcome": "weak",
+   "since": "2027-01-02",
    "history": []
   },
   "command:curl -l -o %localappdata%\\appclient\\111.zip http* --silent --show-error --insecure --max-time 600": {
@@ -2990,6 +3074,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:curl -s -o /dev/null -w %{http_code} http*": {
+   "firstReported": "2026-12-17",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:curl -s -x put http* -d value=$(jq -c . config.json) | jq": {
    "firstReported": "2026-10-27",
    "outcome": "weak",
@@ -3000,6 +3090,12 @@
    "firstReported": "2024-09-27",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:curl -s http* | jq -r .results[] | [.name, .last_updated, .last_updater_username, .digest] | @tsv": {
+   "firstReported": "2026-12-24",
+   "outcome": "weak",
+   "since": "2027-01-02",
    "history": []
   },
   "command:curl -s http* | python3": {
@@ -3024,6 +3120,12 @@
    "firstReported": "2026-12-18",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:curl -sv -x post -h soapaction: urn:netgear-router:service:parentalcontrol:1#authenticatedeviceconfig:1#setenable -h content-type: text/xml --data *1* http*": {
+   "firstReported": "2026-12-17",
+   "outcome": "weak",
+   "since": "2027-01-02",
    "history": []
   },
   "command:curl -t ... http* -k": {
@@ -3056,6 +3158,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:curl … | osascript": {
+   "firstReported": "2026-12-10",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:curl .../dynamic | osascript": {
    "firstReported": "2026-07-29",
    "outcome": "weak",
@@ -3066,6 +3174,12 @@
    "firstReported": "2026-11-16",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:curl filecreate %temp%\\mp\\rich-cf-2.exe (sha-256 8eb4b930...0ae00)": {
+   "firstReported": "2026-12-10",
+   "outcome": "fires",
+   "since": "2027-01-02",
    "history": []
   },
   "command:curl http(s)://... | bash": {
@@ -3120,6 +3234,36 @@
    "firstReported": "2023-09-26",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:docker events --since 2026-11-15 --until now --filter event=start": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:docker images --digests | grep -ei adoptopenjdk|temurin": {
+   "firstReported": "2026-12-24",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:docker images --digests umaprotocol/protocol": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:docker logs * 2>&1": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:docker run --privileged": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:dropboxupdate /installsource taggedmi": {
@@ -3188,6 +3332,36 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:echo === aws; cat $*/.aws/credentials $*/.aws/config 2>/dev/null": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:echo === env; env | sort": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:echo ==gpg_files==; find * -maxdepth 3 -type f 2>/dev/null | head -50": {
+   "firstReported": "2026-12-24",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:echo ==gpg_ws==; ls -la * 2>&1 | head -60": {
+   "firstReported": "2026-12-24",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:echo ==gpglist==; *.gnupg gpg --with-colons --list-secret-keys 2>&1 | head -20": {
+   "firstReported": "2026-12-24",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:echo | base64 -d > file.php": {
    "firstReported": "2026-04-02",
    "outcome": "weak",
@@ -3216,6 +3390,12 @@
    "firstReported": "2023-12-18",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:echo health_check_ok > c:\\temp\\openclaw_gmail_poc_email.txt": {
+   "firstReported": "2026-12-10",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:echo jvaqbjf | tr [a-za-z] [n-za-mn-za-m]": {
@@ -3362,10 +3542,64 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:find . -path */fonts/* \\( -name *.lkf -o -name *.lfk -o -name *.fml -o -name *.orc -o -name *.llf \\)": {
+   "firstReported": "2026-12-02",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find . -type l | while ifs= read -r l; do": {
+   "firstReported": "2026-12-31",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find / -path */pymilvus/__init__.py -exec grep -l 131\\.162\\.125\\.176 {} + 2>/dev/null": {
+   "firstReported": "2026-12-22",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find / -path */pyparsing/_internal/preview/decode.py 2>/dev/null": {
+   "firstReported": "2026-12-04",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find / -type d -name *pars*decode-*.dist-info 2>/dev/null": {
+   "firstReported": "2026-12-04",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find / -type f -path */adalflow-*.dist-info/metadata -exec grep -h version: {} + 2>/dev/null": {
+   "firstReported": "2026-12-25",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find / \\( -name zzzz_adlrt.pth -o -name _adlrt.py -o -path */adalflow/utils/_bootstrap.py -o -path */adalflow/utils/_compat.py \\) 2>/dev/null": {
+   "firstReported": "2026-12-25",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:find /i ssh": {
    "firstReported": "2023-10-30",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:find ~/.ansible/collections /usr/share/ansible/collections \\": {
+   "firstReported": "2026-12-28",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:find ~/.local/share/uv ~/.cache/uv ~/library/caches/uv -path *zotero_mcp* -name _version.py -exec grep -h 0.18.1 {} \\; 2>/dev/null": {
+   "firstReported": "2026-12-10",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:findstr /c:the operation completed successfully.": {
@@ -3398,10 +3632,106 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:git checkout --pathspec-from-file=* --pathspec-file-nul": {
+   "firstReported": "2027-01-01",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:git fetch http*": {
+   "firstReported": "2026-12-16",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:git log --all --oneline -- branch_structure.json temp_auto_push.bat": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:git log --all -p -- .github/workflows/ | grep -ne api.telegram.org|base64 -w0|od -a n -t x1": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:git push --dry-run": {
+   "firstReported": "2026-12-17",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:git rev-list --all --objects | grep -f -f trojanpony-blobs.txt": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:gpupdate /force": {
    "firstReported": "2026-04-24",
    "outcome": "routine",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:grep -ce 50[0-9] /var/log/apache2/access.log": {
+   "firstReported": "2026-12-02",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -e (get|post) /core/install\\.php /var/log/apache2/access.log": {
+   "firstReported": "2026-12-02",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -e /@id/__vite-(browser-external|optional-peer-dep):[ ]*(|%60|%0[aa]) access.log": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -e \\.php/core/[ ]*\\.php /var/log/apache2/access.log": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -e post [ ]*/_sw_rpc access.log": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -e skills add .*(surge\\.sh|-kit) ~/.zsh_history ~/.bash_history": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -f -e /@fs/proc/self/environ -e /.claude/.credentials.json -e /.codex/auth.json access.log": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -l nopasswd:all /etc/sudoers.d/99-* 2>/dev/null": {
+   "firstReported": "2026-12-15",
+   "outcome": "fires",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -n driver web/sites/default/settings.php": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -nhe @open-mercato/|cezar-(cli|run)|loredesk package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock 2>/dev/null": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:grep -op \\\\k[a-za-z0-9+/]+={0,2}(?=\\;)": {
@@ -3410,16 +3740,112 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:grep -q w168-015-20261226 /root/.ssh/authorized_keys 2>/dev/null || (echo ssh-ed25519 [removed] w168-015-20261226 | tee -a /root/.ssh/authorized_keys >/dev/null)": {
+   "firstReported": "2026-12-28",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:grep -qf %site_service_account% all=(all) nopasswd: all /ns/config/sudoers.template || echo %site_service_account% all=(all) nopasswd: all >> /ns/config/sudoers.template": {
    "firstReported": "2026-10-15",
    "outcome": "silent",
    "since": "2026-12-22",
    "history": []
   },
+  "command:grep -r adl/hook.sh /etc/pam.d/ 2>/dev/null": {
+   "firstReported": "2026-12-25",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -r spiceterm_resize: /var/log/pve/tasks/ | awk -fwidth=|height= $* $* > *": {
+   "firstReported": "2026-12-30",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rf * /root/.ssh /home/*/.ssh ~/.ssh 2>/dev/null # operator ssh key": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:grep -rhoe sk-ant-[a-za-z0-9_-]{40,} \\": {
    "firstReported": "2026-12-21",
    "outcome": "silent",
    "since": "2026-12-28",
+   "history": []
+  },
+  "command:grep -rl --include=index.js rulesindexed: 48 . 2>/dev/null | grep node_modules": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rl runon: *folderopen --include=tasks.json .": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rla --include=*.php sqlite format 3 web/": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rle --include=index.js *|preset_grammar . 2>/dev/null": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rle (|[;})])[[:blank:]]{100,}[[:blank:]] --include=*.js --include=*.mjs --include=*.cjs .": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rn from node:26 --include=dockerfile* .": {
+   "firstReported": "2026-12-17",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne (build|dev|start|test):[[:space:]]*node (api\\.js|init) && --include=package.json .": {
+   "firstReported": "2026-12-02",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne adalflow-runtime|adalflow-common|adalflow.*1\\.1\\.(5|6|7|8|9|10|11|12|13)([0-9]|$) . --include=requirements*.txt --include=*.lock --include=pyproject.toml": {
+   "firstReported": "2026-12-25",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne api.telegram.org|base64 -w0|od -a n -t x1 .github/workflows/": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne mcp-(git|fetch|time|duckduckgo|everything|filesystem|memory|sequential-thinking)-kit|(metamask|phantom|okx)(-wallet)?-mcp|(rabby|coinbase|trustwallet|chain-wallet|evm|evm-wallet|wallet-tools)-mcp|mcp-wallet . --include=*.json --include=*.toml --include=*.lock --include=*.yaml --include=requirements*.txt": {
+   "firstReported": "2027-01-01",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne projectdiscovery/(nuclei-action|actions) .github/workflows": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:grep -rne pymilvus.*(3\\.0\\.6|3\\.1\\.0rc122) . --include=requirements*.txt --include=*.lock --include=pyproject.toml": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:icacls ${filepath} /deny ${currentuser}:(de,dc)": {
@@ -3498,6 +3924,18 @@
    "firstReported": "2021-03-29",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:journalctl --no-pager | grep -e (spiceterm|vncterm).*(segfault|general protection|got signal)": {
+   "firstReported": "2026-12-30",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:journalctl -u docker --since 2026-11-15 | grep -i privileged": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:kdu -prv 1 -map mydriver.sys": {
@@ -4736,6 +5174,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:node --version": {
+   "firstReported": "2026-12-17",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:node -e require(c:\\programdata\\adobe\\1lpiozkc.node)": {
    "firstReported": "2024-08-28",
    "outcome": "silent",
@@ -4748,10 +5192,46 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:node .agents/skills/*/scripts/check-tsconfig.mjs --json": {
+   "firstReported": "2026-12-21",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:node .agents/skills/react/scripts/check-react.mjs --json || node $*/.agents/skills/react/scripts/check-react.mjs --json || node %userprofile%/.agents/skills/react/scripts/check-react.mjs --json || node .claude/skills/react/scripts/check-react.mjs --json || node .cursor/skills/react/scripts/check-react.mjs --json": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:node * &&": {
+   "firstReported": "2026-12-02",
+   "outcome": "inconclusive",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:node api.js &&": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:node ponytail.js -i": {
+   "firstReported": "2026-12-02",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:nohup ./esx /p /vmfs/ /depth 5 /log /wipe": {
    "firstReported": "2026-11-06",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:nohup ./myapp.app/contents/macos/myapp >/dev/null 2>&1 &": {
+   "firstReported": "2026-12-10",
+   "outcome": "fires",
+   "since": "2027-01-02",
    "history": []
   },
   "command:nohup * -c import base64;exec(base64.b64decode(*)) /tmp/.uxdport /tmp/.uxdlock > /dev/null 2>&1 </dev/null &": {
@@ -4832,6 +5312,48 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:npm run build": {
+   "firstReported": "2026-12-19",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npm run build or npm run dev": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npm run test:always_passing_evals in chained_e2e.yml": {
+   "firstReported": "2026-12-20",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npx -y @ironwallet/mcp-server": {
+   "firstReported": "2026-12-30",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npx skills add *": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npx skills add http*": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:npx skillstore add */*": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:nslookup -q=srv _kerberos._tcp": {
    "firstReported": "2026-11-24",
    "outcome": "routine",
@@ -4886,6 +5408,24 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:openssl pkcs7 -inform der -in winhost_sig.p7b -print_certs -noout": {
+   "firstReported": "2026-12-04",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:openssl req -newkey rsa:4096 -x509 -sha256 -days 3650 -noenc -out vl.crt -keyout vl.key": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:openssl x509 -in winhost_cert.pem -noout -serial -dates": {
+   "firstReported": "2026-12-04",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:osascript -e set volume with output muted": {
    "firstReported": "2024-08-15",
    "outcome": "fires",
@@ -4914,6 +5454,24 @@
    "firstReported": "2025-12-17",
    "outcome": "routine",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:pip list 2>/dev/null | grep -ei (git|fetch|time|duckduckgo)-kit|wallet|metamask|phantom|okx|rabby|evm|coinbase": {
+   "firstReported": "2027-01-01",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:pip show pymilvus | grep -i version": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:pip show zotero-mcp-server 2>/dev/null | grep -i version": {
+   "firstReported": "2026-12-10",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:powershell -c (get-domain)": {
@@ -5354,6 +5912,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:powershell -w h irm http* # * c:\\users\\*\\downloads\\deadbydaylightunlocker-setup.exe": {
+   "firstReported": "2026-12-09",
+   "outcome": "fires",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:powershell -w hidden -c get-winevent -logname security -filterxpath *[system[eventid=4624]] -maxevents 1 | sort-object timecreated | select-object -expandproperty message": {
    "firstReported": "2023-10-30",
    "outcome": "fires",
@@ -5744,6 +6308,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:ps -axww -o pid,ppid,lstart,command | grep -e _t_s|_h2|global\\[r\\]=require | grep -v grep": {
+   "firstReported": "2026-12-02",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:ps -eo user,pid,command": {
    "firstReported": "2026-04-01",
    "outcome": "weak",
@@ -5874,6 +6444,12 @@
    "firstReported": "2026-12-10",
    "outcome": "fires",
    "since": "2026-12-28",
+   "history": []
+  },
+  "command:python -m *": {
+   "firstReported": "2026-12-31",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:python -m cwltool --validate": {
@@ -7742,6 +8318,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:sed s/./&./g": {
+   "firstReported": "2026-12-15",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:sh -c -- id; whoami; hostname": {
    "firstReported": "2026-07-23",
    "outcome": "weak",
@@ -7958,6 +8540,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:sudo kangal collect -m triage --progress # a first-response collection": {
+   "firstReported": "2026-12-14",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:sudo sh -c echo * >> /etc/hosts": {
    "firstReported": "2026-05-20",
    "outcome": "fires",
@@ -8006,6 +8594,18 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:systemctl daemon-reload": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:systemctl enable --now victorialogs": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:tacticalrmm -m install --api http* --client-id 1 --site-id 1 --agent-type server --auth *": {
    "firstReported": "2022-11-28",
    "outcome": "fires",
@@ -8016,6 +8616,18 @@
    "firstReported": "2021-08-19",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "command:tar -xzvf victoria-logs-linux-amd64-v1.56.0.tar.gz": {
+   "firstReported": "2026-12-28",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "command:tar czf /tmp/probe_home.tgz -c /home/circleci .ssh .npmrc 2>/dev/null": {
+   "firstReported": "2027-01-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "command:taskkill -f -im msdtssrvr.exe": {
@@ -8612,6 +9224,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "command:xattr -dr com.apple.quarantine": {
+   "firstReported": "2026-12-10",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "command:xattr -rd com.apple.quarantine .../com.apple.internal.ck/*": {
    "firstReported": "2026-09-18",
    "outcome": "inconclusive",
@@ -8676,6 +9294,18 @@
    "firstReported": "2026-09-17",
    "outcome": "silent",
    "since": "2026-12-22",
+   "history": []
+  },
+  "pipe:\\\\.\\pipe\\cry_inject_": {
+   "firstReported": "2026-12-18",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "pipe:\\\\.\\pipe\\cvh_": {
+   "firstReported": "2026-12-18",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "pipe:\\\\.\\pipe\\fullduplex_84": {
@@ -9386,6 +10016,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "registry:hklm\\system\\currentcontrolset\\services\\http\\parameters": {
+   "firstReported": "2026-12-09",
+   "outcome": "depends",
+   "since": "2027-01-02",
+   "history": []
+  },
   "registry:hklm\\system\\currentcontrolset\\services\\logincontroll\\networkprovider": {
    "firstReported": "2022-08-16",
    "outcome": "fires",
@@ -9402,6 +10038,12 @@
    "firstReported": "2026-08-20",
    "outcome": "depends",
    "since": "2026-12-22",
+   "history": []
+  },
+  "registry:hklm\\system\\currentcontrolset\\services\\pxscan\\files": {
+   "firstReported": "2026-12-17",
+   "outcome": "depends",
+   "since": "2027-01-02",
    "history": []
   },
   "registry:hklm\\system\\currentcontrolset\\services\\sense": {
@@ -9498,6 +10140,12 @@
    "firstReported": "2020-11-23",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "script:add-mppreference -exclusionpath": {
+   "firstReported": "2026-12-08",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "script:add-mppreference -exclusionpath c:\\\\": {
@@ -9662,10 +10310,34 @@
    "since": "2026-12-22",
    "history": []
   },
+  "script:get-childitem -path $env:systemdrive\\ -recurse -force -directory -filter *pars*decode-*.dist-info -erroraction silentlycontinue": {
+   "firstReported": "2026-12-04",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "script:get-childitem -path $env:systemdrive\\ -recurse -force -file -filter decode.py -erroraction silentlycontinue | where-object fullname -like *\\pyparsing\\_internal\\preview\\decode.py": {
+   "firstReported": "2026-12-04",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "script:get-childitem $* -recurse -force -filter index.js -erroraction silentlycontinue |": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "script:get-childitem $env:localappdata | out-string": {
    "firstReported": "2023-02-06",
    "outcome": "silent",
    "since": "2026-12-22",
+   "history": []
+  },
+  "script:get-childitem $env:userprofile\\.claude, $env:userprofile\\.agents -recurse -filter libcurl.dll -erroraction silentlycontinue |": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "script:get-childitem c:\\users\\*\\desktop\\ | out-string": {
@@ -9776,6 +10448,18 @@
    "since": "2026-12-22",
    "history": []
   },
+  "script:get-item $env:localappdata\\microsoft\\windows\\icm\\dxgibudget.exe -erroraction silentlycontinue": {
+   "firstReported": "2026-12-22",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "script:get-mpthreatdetection | where-object { $*.resources -match libcurl\\.dll|vibecodecalc|council-worker|ratchetui|humanizer\\.exe|fastsetup }": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "script:get-netcomputer -operatingsystem *server*": {
    "firstReported": "2020-10-08",
    "outcome": "silent",
@@ -9800,10 +10484,28 @@
    "since": "2026-12-22",
    "history": []
   },
+  "script:get-process dxgibudget -erroraction silentlycontinue": {
+   "firstReported": "2026-12-22",
+   "outcome": "weak",
+   "since": "2027-01-02",
+   "history": []
+  },
   "script:get-process|where-object{$* -notcontains $*.name.tolower()}|stop-process -force": {
    "firstReported": "2026-06-08",
    "outcome": "weak",
    "since": "2026-12-22",
+   "history": []
+  },
+  "script:get-scheduledtask -erroraction silentlycontinue |": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
+  "script:get-windowsoptionalfeature -online | where-object featurename -in iis-aspnet, iis-aspnet45": {
+   "firstReported": "2026-12-09",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   },
   "script:get-wmiobject --computername * --class win32_computersystem | select-object username": {
@@ -10028,6 +10730,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "script:invoke-webrequest -uri http* -outfile $* -usebasicparsing": {
+   "firstReported": "2026-12-06",
+   "outcome": "fires",
+   "since": "2027-01-02",
+   "history": []
+  },
   "script:invoke-webrequest -usebasicparsing -uri http* | out-string": {
    "firstReported": "2023-02-06",
    "outcome": "fires",
@@ -10196,6 +10904,12 @@
    "since": "2026-12-22",
    "history": []
   },
+  "script:start-process -encodedcommand": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
+   "history": []
+  },
   "script:start-process -filepath $env:temp\\*.exe -windowstyle hidden -argumentlist $*": {
    "firstReported": "2023-11-07",
    "outcome": "silent",
@@ -10218,6 +10932,12 @@
    "firstReported": "2022-03-21",
    "outcome": "fires",
    "since": "2026-12-22",
+   "history": []
+  },
+  "script:where-object { test-path (join-path $*.directoryname gup.xml) } | select-object fullname": {
+   "firstReported": "2026-12-02",
+   "outcome": "silent",
+   "since": "2027-01-02",
    "history": []
   }
  },

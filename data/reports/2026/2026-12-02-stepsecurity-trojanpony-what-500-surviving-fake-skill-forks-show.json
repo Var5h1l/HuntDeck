@@ -1,0 +1,78 @@
+{
+ "id": "2026-12-02-stepsecurity-trojanpony-what-500-surviving-fake-skill-forks-show",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "TrojanPony: What 500 Surviving Fake Skill Forks Show",
+ "url": "https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis",
+ "published": "2026-12-02",
+ "summary": "All 500 known TrojanPony skill forks are still on GitHub. 307 of their owners were registered in 100 minutes, and their history holds 11 loader builds.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "node ponytail.js -i",
+   "program": "node.exe",
+   "section": "How Each Fake Skill Starts the Executable"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Start-Process -EncodedCommand",
+   "section": "How Each Fake Skill Starts the Executable"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem \"$env:USERPROFILE\\.claude\", \"$env:USERPROFILE\\.agents\" -Recurse -Filter libcurl.dll -ErrorAction SilentlyContinue |",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Where-Object { Test-Path (Join-Path $_.DirectoryName 'gup.xml') } | Select-Object FullName",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ScheduledTask -ErrorAction SilentlyContinue |",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-MpThreatDetection | Where-Object { $_.Resources -match 'libcurl\\.dll|vibecodecalc|council-worker|ratchetui|humanizer\\.exe|fastsetup' }",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "git rev-list --all --objects | grep -F -f trojanpony-blobs.txt",
+   "program": "git.exe",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rnE \"api.telegram.org|base64 -w0|od -A n -t x1\" .github/workflows/",
+   "program": "grep",
+   "section": "Am I Affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "git log --all -p -- .github/workflows/ | grep -nE \"api.telegram.org|base64 -w0|od -A n -t x1\"",
+   "program": "git.exe",
+   "section": "Am I Affected?"
+  }
+ ]
+}

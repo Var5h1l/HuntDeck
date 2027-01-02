@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-21-safedep-malicious-agent-skills-on-skillssh-drop-a-windows-stealer",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "Malicious Agent Skills on skills.sh Drop a Windows Stealer",
+ "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+ "published": "2026-12-21",
+ "summary": "Ten GitHub repositories listed on skills.sh publish 120 AI agent skills that tell Claude Code, Cursor, Codex and Windsurf to run a fake \"tsconfig check\". The check loads a fake @tsconfig/strictest package. Its code downloads and starts a Windows infostealer and sends your IP, hostname and username to the attacker.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "node .agents/skills/<skill>/scripts/check-tsconfig.mjs --json",
+   "program": "node.exe",
+   "section": "The instruction in SKILL.md"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Microsoft\\Windows\\ICM\\dxgibudget.exe",
+   "section": "Stage 1 downloader"
+  }
+ ]
+}

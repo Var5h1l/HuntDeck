@@ -1,0 +1,28 @@
+{
+ "id": "2027-01-01-safedep-projectdiscovery-supply-chain-incident-what-nuclei-templates",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "ProjectDiscovery Supply Chain Incident: What Nuclei Templates v10.5.6 and nuclei-action@v3 Exposed",
+ "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+ "published": "2027-01-01",
+ "summary": "On 1 January 2027, a pull request exposed the classic PAT of ProjectDiscovery's pdteamx account in the nuclei-templates CI. Pushes made with the token published Nuclei Templates v10.5.6 with a signed credential stealer, made nuclei-action@v3 and projectdiscovery/actions@v1 print workflow secrets, and printed the template signing key in a CI log. SafeDep Threat Intel published the first public technical report at 05:30 UTC. ProjectDiscovery later said the activity was its own red team.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/pr-files.txt",
+   "section": "How a file name exposed the token"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "git checkout --pathspec-from-file=<file> --pathspec-file-nul",
+   "program": "git",
+   "truncated": true,
+   "section": "Lessons for maintainers"
+  }
+ ]
+}

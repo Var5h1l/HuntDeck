@@ -1,0 +1,33 @@
+{
+ "id": "2027-01-02-safedep-leaderboardcoup-reaches-a-curated-skill-store-46-skills-one",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "LeaderboardCoup Reaches a Curated Skill Store: 46 Skills, One Hidden Loader, a Three-Layer Packer",
+ "url": "https://safedep.io/blog/leaderboardcoup-skill-store",
+ "published": "2027-01-02",
+ "summary": "On 1 January 2027, the Skillstore bot published 46 AI agent skills that its own audit rated critical and blocked. Each skill tells Claude Code, Cursor or Codex to run a check script that drops blegatt.exe on Windows and WSL. SafeDep Threat Intel decoded the loader, unpacked the payload and measured how far the skills spread. At 13:36 UTC on 2 January all 46 were still live.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Microsoft\\Windows\\ICM\\blegatt.exe"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "npx skillstore add <publisher>/<skill>",
+   "program": "npx",
+   "section": "Are you affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "windows",
+   "raw": "node .agents/skills/react/scripts/check-react.mjs --json || node \"$HOME/.agents/skills/react/scripts/check-react.mjs\" --json || node \"%USERPROFILE%/.agents/skills/react/scripts/check-react.mjs\" --json || node .claude/skills/react/scripts/check-react.mjs --json || node .cursor/skills/react/scripts/check-react.mjs --json",
+   "program": "node.exe",
+   "section": "How a skill gets the agent to run code"
+  }
+ ]
+}

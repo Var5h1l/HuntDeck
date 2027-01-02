@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-25-stepsecurity-adalflow-compromised-on-pypi-versions-115-to-1113-ship-a",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
+ "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+ "published": "2026-12-25",
+ "summary": "StepSecurity detected a malicious release of AdalFlow, a Python framework for building LLM applications, within minutes of publication. The attacker went on to publish nine backdoored versions, 1.1.5 to 1.1.13. Importing any of them downloads and runs a credential stealer that targets AI API keys, cloud credentials, SSH keys and other developer secrets. Version 1.1.4 is the last clean release.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/cron.d/dbus-session-helper",
+   "section": "Step 6: Persistence"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "find / -type f -path '*/adalflow-*.dist-info/METADATA' -exec grep -H '^Version:' {} + 2>/dev/null",
+   "program": "find",
+   "section": "Developer Machines"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "find / \\( -name 'zzzz_adlrt.pth' -o -name '_adlrt.py' -o -path '*/adalflow/utils/_bootstrap.py' -o -path '*/adalflow/utils/_compat.py' \\) 2>/dev/null",
+   "program": "find",
+   "section": "Developer Machines"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "crontab -l 2>/dev/null | grep adalflow",
+   "program": "crontab",
+   "section": "Developer Machines"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/systemd/system/dbus-session-helper.service",
+   "section": "Developer Machines"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -r 'adl/hook.sh' /etc/pam.d/ 2>/dev/null",
+   "program": "grep",
+   "section": "Developer Machines"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rnE \"adalflow-runtime|adalflow-common|adalflow.*1\\.1\\.(5|6|7|8|9|10|11|12|13)([^0-9]|$)\" . --include='requirements*.txt' --include='*.lock' --include=pyproject.toml",
+   "program": "grep",
+   "section": "Code Repositories"
+  }
+ ]
+}

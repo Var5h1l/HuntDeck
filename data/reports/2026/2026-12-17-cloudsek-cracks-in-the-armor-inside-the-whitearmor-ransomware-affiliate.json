@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-17-cloudsek-cracks-in-the-armor-inside-the-whitearmor-ransomware-affiliate",
+ "source": "cloudsek",
+ "sourceName": "CloudSEK",
+ "title": "Cracks in the Armor: Inside the WhiteArmor Ransomware Affiliate Panel",
+ "url": "https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations",
+ "published": "2026-12-17",
+ "summary": "A newly emerged ransomware group, WhiteArmor, has claimed over two dozen victims, including Maersk and Foxconn, with ransom demands reaching $20 million. CloudSEK gained access to its private affiliate panel, uncovering its extortion operations and destructive capabilities that could leave victims unable to recover data even after paying the ransom. Authors : CloudSEK TRIAD",
+ "techniques": [
+  "T1059",
+  "T1547.001",
+  "T1053",
+  "T1543",
+  "T1068",
+  "T1562.001",
+  "T1070",
+  "T1480",
+  "T1497.001",
+  "T1135",
+  "T1048.003",
+  "T1486",
+  "T1485",
+  "T1490",
+  "T1489"
+ ],
+ "cves": [
+  "CVE-2025-60349"
+ ],
+ "queries": [
+  {
+   "language": "YARA",
+   "title": "YARA",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\System\\CurrentControlSet\\Services\\pxscan\\Files",
+   "section": "EDR blinding"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Temp\\svc.exe",
+   "section": "Propagation and persistence"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Temp\\del.bat",
+   "section": "Ransom note and post-execution"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\Temp\\tmp.dmp",
+   "section": "Ransom note and post-execution"
+  }
+ ]
+}

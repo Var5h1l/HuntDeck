@@ -1,0 +1,27 @@
+{
+ "id": "2027-01-02-stepsecurity-projectdiscovery-ci-compromise-leaked-token-backdoored-github",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "ProjectDiscovery CI Compromise: Leaked Token, Backdoored GitHub Actions and Signed Probe Templates",
+ "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+ "published": "2027-01-02",
+ "summary": "ProjectDiscovery CI compromise: timeline, affected GitHub Actions and nuclei templates, and which secrets to rotate.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/pr-files.txt",
+   "section": "How it happened"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rnE \"projectdiscovery/(nuclei-action|actions)\" .github/workflows",
+   "program": "grep",
+   "section": "Affected GitHub Actions"
+  }
+ ]
+}

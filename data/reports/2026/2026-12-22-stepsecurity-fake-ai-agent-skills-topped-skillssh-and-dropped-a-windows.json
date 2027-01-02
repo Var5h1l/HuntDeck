@@ -1,0 +1,67 @@
+{
+ "id": "2026-12-22-stepsecurity-fake-ai-agent-skills-topped-skillssh-and-dropped-a-windows",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "Fake AI Agent Skills Topped skills.sh and Dropped a Windows Infostealer",
+ "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+ "published": "2026-12-22",
+ "summary": "Thousands of fake agent skills on skills.sh delivered a Windows infostealer. How they looked popular, what they do, takedown status and how to check.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "npx skills add <where the skill lives>",
+   "program": "npx",
+   "section": "Fake AI Agent Skills Topped skills.sh and Dropped a Windows Infostealer"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "npx skills add https://<site-name>.surge.sh",
+   "program": "npx",
+   "section": "Where the fake skills lived: surge.sh sites and GitHub"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -E \"skills add .*(surge\\.sh|-kit)\" ~/.zsh_history ~/.bash_history",
+   "program": "grep",
+   "section": "Am I affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rlE --include=index.js 'hydratePresetGrammar|PRESET_GRAMMAR' . 2>/dev/null",
+   "program": "grep",
+   "section": "Am I affected?"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -rl --include=index.js 'rulesIndexed: 48' . 2>/dev/null | grep node_modules",
+   "program": "grep",
+   "section": "Am I affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-ChildItem $HOME -Recurse -Force -Filter index.js -ErrorAction SilentlyContinue |",
+   "section": "Am I affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\ICM\\dxgibudget.exe\" -ErrorAction SilentlyContinue",
+   "section": "Am I affected?"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Get-Process dxgibudget -ErrorAction SilentlyContinue",
+   "section": "Am I affected?"
+  }
+ ]
+}

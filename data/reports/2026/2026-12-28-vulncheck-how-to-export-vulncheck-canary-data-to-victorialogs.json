@@ -1,0 +1,78 @@
+{
+ "id": "2026-12-28-vulncheck-how-to-export-vulncheck-canary-data-to-victorialogs",
+ "source": "vulncheck",
+ "sourceName": "VulnCheck",
+ "title": "How to Export VulnCheck Canary Data to VictoriaLogs",
+ "url": "https://www.vulncheck.com/blog/vlogs_tutorial",
+ "published": "2026-12-28",
+ "summary": "The amount of attack data our Canaries see is vast. Read on to lear how to install VictoriaLogs and import VulnCheck Canary backups to do all kinds analysis.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-142748"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "wget https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/v1.56.0/victoria-logs-linux-amd64-v1.56.0.tar.gz",
+   "program": "wget",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "tar -xzvf victoria-logs-linux-amd64-v1.56.0.tar.gz",
+   "program": "tar",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "openssl req -newkey rsa:4096 -x509 -sha256 -days 3650 -noenc -out vl.crt -keyout vl.key",
+   "program": "openssl",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chown -R victorialogs:victorialogs /opt/victorialogs",
+   "program": "chown",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "chown -R /opt/victorialogs",
+   "program": "chown",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/etc/systemd/system/victorialogs.service",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "systemctl daemon-reload",
+   "program": "systemctl",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "systemctl enable --now victorialogs",
+   "program": "systemctl",
+   "section": "Installing VictoriaLogs"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -k -sS -X POST 'https://localhost:9428/delete/run_task' -d 'filter=*'",
+   "program": "curl",
+   "section": "Alternatively, GOTTAGOFAST"
+  }
+ ]
+}

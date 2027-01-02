@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-17-safedep-how-a-failed-conda-install-leaked-julias-ci-keys-to-an-ai",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "How a Failed Conda Install Leaked Julia's CI Keys to an AI Attack Agent",
+ "url": "https://safedep.io/blog/julia-sciml-ci-compromise",
+ "published": "2026-12-17",
+ "summary": "A failed Conda install printed the Buildkite job environment, with the key that decrypts Julia ecosystem CI secrets, into a public SciML benchmark page. SafeDep traced the 19 commits and 21 workflow runs that followed.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "git push --dry-run",
+   "program": "git",
+   "section": "Secrets by name and the deploy key"
+  }
+ ]
+}

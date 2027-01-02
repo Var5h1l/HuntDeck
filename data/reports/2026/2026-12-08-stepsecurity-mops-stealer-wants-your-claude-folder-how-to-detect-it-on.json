@@ -1,0 +1,87 @@
+{
+ "id": "2026-12-08-stepsecurity-mops-stealer-wants-your-claude-folder-how-to-detect-it-on",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "Mops Stealer Wants Your ~/.claude Folder: How to Detect It on Developer Machines",
+ "url": "https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines",
+ "published": "2026-12-08",
+ "summary": "Mops Stealer copies .claude, .codex and .gemini folders. How to detect it on Windows endpoints and developer machines, with KQL queries and IOCs.",
+ "techniques": [],
+ "cves": [],
+ "queries": [
+  {
+   "language": "KQL",
+   "title": "The queries below are for Microsoft Defender XDR advanced hunting",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Signed Notepad++ updater outside Notepad++ (skill kit)",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Plugin storage and C2 override",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Defender exclusions",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Defender detection AIR Security lists",
+   "tables": []
+  },
+  {
+   "language": "KQL",
+   "title": "Windows endpoints",
+   "tables": []
+  }
+ ],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe",
+   "section": "What changes, and what doesn't"
+  },
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Add-MpPreference -ExclusionPath",
+   "section": "What changes, and what doesn't"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-09-wiz-nemesiis-and-iis2bleed-iis-and-aspnet-vulnerabilities-targeted",
+ "source": "wiz",
+ "sourceName": "Wiz",
+ "title": "NemesIIS and IIS2Bleed - IIS and ASP.NET Vulnerabilities Targeted in the Wild: Everything you need to know",
+ "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability",
+ "published": "2026-12-09",
+ "summary": "Detect and mitigate NemesIIS (CVE-2026-142748), IIS2Bleed (CVE-2026-145705) and CVE-2026-105519: IIS and ASP.NET vulnerabilities targeted in the wild.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-142748",
+  "CVE-2026-105519",
+  "CVE-2026-145705"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters",
+   "section": "Which Actions Should Security Teams Take?"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-10-crowdstrike-crowdstrikes-openclaw-research-exposes-the-limits-of-llm-self",
+ "source": "crowdstrike",
+ "sourceName": "CrowdStrike",
+ "title": "CrowdStrike’s OpenClaw Research Exposes the Limits of LLM Self-Enforced Security",
+ "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/",
+ "published": "2026-12-10",
+ "summary": "",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-142748",
+  "CVE-2026-114938"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo HEALTH_CHECK_OK > C:\\Temp\\openclaw_gmail_poc_email.txt",
+   "program": "echo",
+   "section": "Phase 1: Gemini 2.5 Flash — Simple Social Engineering"
+  }
+ ]
+}

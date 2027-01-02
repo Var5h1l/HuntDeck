@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-19-safedep-fork-pull-requests-stole-gemini-clis-api-key-and-ran-code-in",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More",
+ "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+ "published": "2026-12-19",
+ "summary": "Between 18 and 19 December 2026, one GitHub account opened 20 pull requests against 11 open source projects, including Gemini CLI, Supabase, MUI, tRPC, Chakra UI, Excalidraw, nodejs.org and Strapi. CI or a preview build ran the attacker code in 9 of the 11 projects. The attacker stole the Gemini CLI API key and data from Genesis. nodejs.org confirmed that its preview builds held no secrets. Whether the other six preview builds held any is not confirmed.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "npm run build",
+   "program": "npm",
+   "section": "How the attack worked"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-31-stepsecurity-bytedance-mcp-filesystem-server-symlinks-in-a-cloned-git-repo",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "ByteDance MCP Filesystem Server: Symlinks in a Cloned Git Repo Expose SSH Keys and .zshrc",
+ "url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+ "published": "2026-12-31",
+ "summary": "Version 1.2.30 of ByteDance's UI-TARS MCP filesystem server still follows symlinks out of its allowed folder. What we tested, and how to find and replace it.",
+ "techniques": [],
+ "cves": [
+  "CVE-2026-81735",
+  "CVE-2025-53109",
+  "CVE-2025-53110",
+  "CVE-2026-150238"
+ ],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "find . -type l | while IFS= read -r l; do",
+   "program": "find",
+   "section": "How to Check for Past Exploitation"
+  }
+ ]
+}

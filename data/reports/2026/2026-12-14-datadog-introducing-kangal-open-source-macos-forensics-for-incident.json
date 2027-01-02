@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-14-datadog-introducing-kangal-open-source-macos-forensics-for-incident",
+ "source": "datadog",
+ "sourceName": "Datadog Security Labs",
+ "title": "Introducing Kangal: Open source macOS forensics for incident response and threat hunting",
+ "url": "https://securitylabs.datadoghq.com/articles/introducing-kangal-open-source-macos-forensics/",
+ "published": "2026-12-14",
+ "summary": "We're open-sourcing Kangal, a complete macOS forensics collector that gets documented triage evidence to investigators in under a minute.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "sudo kangal collect -m triage --progress # a first-response collection",
+   "program": "sudo",
+   "section": "Get Kangal"
+  }
+ ]
+}

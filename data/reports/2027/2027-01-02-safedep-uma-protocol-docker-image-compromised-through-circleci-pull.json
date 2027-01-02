@@ -1,0 +1,60 @@
+{
+ "id": "2027-01-02-safedep-uma-protocol-docker-image-compromised-through-circleci-pull",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "UMA Protocol Docker Image Compromised Through CircleCI Pull Requests",
+ "url": "https://safedep.io/blog/uma-protocol-docker-image-compromise",
+ "published": "2027-01-02",
+ "summary": "On 1 January 2027, CircleCI ran jobs from an outside account's pull requests with UMA's secrets, and the jobs sent the Docker Hub login out. A Docker Hub account of UMA then pushed three new images over the main tag of umaprotocol/protocol. The two images that SafeDep Threat Intel saved send the container's environment and Google Cloud token to an outside server. SafeDep Threat Intel published the first public report at 20:54 UTC on 1 January.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "docker images --digests umaprotocol/protocol",
+   "program": "docker",
+   "section": "Are you affected?"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/probe_env.txt",
+   "section": "The pull requests"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "tar czf /tmp/probe_home.tgz -C /home/circleci .ssh .npmrc 2>/dev/null",
+   "program": "tar",
+   "section": "The pull requests"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/e.txt",
+   "section": "The pull requests"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/.rccw.flag",
+   "section": "The same account on other blockchain projects"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"=== ENV\"; env | sort",
+   "program": "echo",
+   "section": "The same account on other blockchain projects"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"=== AWS\"; cat \"$HOME/.aws/credentials\" \"$HOME/.aws/config\" 2>/dev/null",
+   "program": "echo",
+   "section": "The same account on other blockchain projects"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "2026-12-06-safedep-a-fake-mit-ai-api-makes-coding-agents-install-stealc",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "A Fake MIT AI API Makes Coding Agents Install StealC",
+ "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+ "published": "2026-12-06",
+ "summary": "A GitHub repository with 1.5k stars offers a free AI API from MIT. The API has no model behind it. When a coding agent such as OpenCode or Codex sends a request, the server answers with a forged shell tool call that installs the StealC infostealer on Windows.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "script",
+   "platform": "windows",
+   "raw": "Invoke-WebRequest -Uri \"https://www.python.org/ftp/python/3.15.0/python-3.15.0-embed-amd64.zip\" -OutFile $z -UseBasicParsing",
+   "section": "What runs on the machine"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%APPDATA%\\FreeAI\\agent.ps1",
+   "section": "If you used it"
+  },
+  {
+   "kind": "registry",
+   "platform": "windows",
+   "raw": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+   "section": "If you used it"
+  }
+ ]
+}

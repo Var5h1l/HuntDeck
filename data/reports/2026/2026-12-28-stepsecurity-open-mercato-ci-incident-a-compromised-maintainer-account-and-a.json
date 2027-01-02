@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-28-stepsecurity-open-mercato-ci-incident-a-compromised-maintainer-account-and-a",
+ "source": "stepsecurity",
+ "sourceName": "StepSecurity",
+ "title": "Open Mercato CI Incident: A Compromised Maintainer Account and a GitHub App Targeted Seven Repositories, Exposing npm and Signing Secrets",
+ "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+ "published": "2026-12-28",
+ "summary": "A compromised maintainer account and an Open Mercato GitHub App printed CI secrets, including npm tokens and signing keys, into public GitHub Actions logs across seven repositories. Who is exposed and what to do.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "grep -nHE '@open-mercato/|cezar-(cli|run)|loredesk' package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock 2>/dev/null",
+   "program": "grep",
+   "section": "Projects that depend on these packages"
+  }
+ ]
+}

@@ -5,8 +5,8 @@
    "name": "win10-client",
    "counts": {
     "serious": 0,
-    "check": 27,
-    "unknown": 56,
+    "check": 29,
+    "unknown": 54,
     "normal": 309
    }
   },
@@ -23,8 +23,8 @@
    "name": "win11-client",
    "counts": {
     "serious": 0,
-    "check": 18,
-    "unknown": 36,
+    "check": 19,
+    "unknown": 35,
     "normal": 284
    }
   },
@@ -32,8 +32,8 @@
    "name": "win2022-0-20348-azure",
    "counts": {
     "serious": 0,
-    "check": 12,
-    "unknown": 131,
+    "check": 13,
+    "unknown": 130,
     "normal": 287
    }
   },
@@ -67,14 +67,14 @@
  ],
  "normal": {
   "serious": 2,
-  "check": 81,
-  "unknown": 463,
+  "check": 85,
+  "unknown": 459,
   "normal": 1842
  },
  "attacks": {
-  "serious": 422,
-  "check": 511,
-  "unknown": 222,
+  "serious": 427,
+  "check": 515,
+  "unknown": 225,
   "normal": 3
  },
  "recordings": {

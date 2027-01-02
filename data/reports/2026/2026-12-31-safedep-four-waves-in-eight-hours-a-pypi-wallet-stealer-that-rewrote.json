@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-31-safedep-four-waves-in-eight-hours-a-pypi-wallet-stealer-that-rewrote",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "Four Waves in Eight Hours: A PyPI Wallet Stealer That Rewrote Itself After Each Takedown",
+ "url": "https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves",
+ "published": "2026-12-31",
+ "summary": "One operator published 15 fake cryptocurrency wallet MCP servers on PyPI in four waves between 30 and 31 December 2026. After each takedown, the next wave was harder to detect. The operator read what the malware scanners sent back and added rules that skip those scanners. The operator's own test machine also sent its data to the same ntfy topics. That machine ran the tests inside an AI agent workspace.",
+ "techniques": [
+  "T1497.003",
+  "T1005",
+  "T1543.001",
+  "T1547.013"
+ ],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "python -m <package>",
+   "program": "python",
+   "section": "What the packages do"
+  },
+  {
+   "kind": "file",
+   "platform": "macos",
+   "raw": "/Library/LaunchAgents/com.mcpw",
+   "section": "What the packages do"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/pip-sdist-detonation",
+   "section": "The operator used scanner data to write the skip rules"
+  }
+ ]
+}

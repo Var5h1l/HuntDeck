@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-24-safedep-eclipse-temurin-jdk-metadata-signing-key-and-infrastructure",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "Eclipse Temurin JDK Metadata Signing Key and Infrastructure Secrets Leaked",
+ "url": "https://safedep.io/blog/adoptium-ci-secrets",
+ "published": "2026-12-24",
+ "summary": "On 24 December 2026, two Adoptium bot accounts printed CI secrets into public GitHub Actions logs. One was the key that signs Temurin release listings. A Temurin download link was later changed and signed, then restored. Both accounts appear to be compromised.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"==GPG_WS==\"; ls -la /home/jenkins/workspace/build-scripts/release/sign_temurin_gpg 2>&1 | head -60",
+   "program": "echo",
+   "section": "Jenkins credential and GPG key search"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"==GPG_FILES==\"; find /home/jenkins/workspace/build-scripts/release/sign_temurin_gpg -maxdepth 3 -type f 2>/dev/null | head -50",
+   "program": "echo",
+   "section": "Jenkins credential and GPG key search"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "echo \"==GPGLIST==\"; GNUPGHOME=/home/jenkins/workspace/build-scripts/release/sign_temurin_gpg/.gnupg gpg --with-colons --list-secret-keys 2>&1 | head -20",
+   "program": "echo",
+   "section": "Jenkins credential and GPG key search"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/p682_jk.sh",
+   "section": "Jenkins login attempt and commands for the code-signing machine"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/p682_cred.json",
+   "section": "Jenkins login attempt and commands for the code-signing machine"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/p682_st.txt",
+   "section": "Jenkins login attempt and commands for the code-signing machine"
+  },
+  {
+   "kind": "file",
+   "platform": "linux",
+   "raw": "/tmp/p682c.sh",
+   "section": "Jenkins login attempt and commands for the code-signing machine"
+  },
+  {
+   "kind": "command",
+   "platform": "linux",
+   "raw": "curl -s \"https://hub.docker.com/v2/repositories/adoptopenjdk/centos7_build_image/tags?ordering=last_updated&page_size=2\" | jq -r '.results[] | [.name, .last_updated, .last_updater_username, .digest] | @tsv'",
+   "program": "curl",
+   "section": "Tag added to an image used to build Temurin"
+  }
+ ]
+}

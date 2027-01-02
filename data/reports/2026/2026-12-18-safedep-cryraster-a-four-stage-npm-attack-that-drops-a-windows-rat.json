@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-18-safedep-cryraster-a-four-stage-npm-attack-that-drops-a-windows-rat",
+ "source": "safedep",
+ "sourceName": "SafeDep",
+ "title": "CryRaster: A Four-Stage npm Attack That Drops a Windows RAT",
+ "url": "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+ "published": "2026-12-18",
+ "summary": "CryRaster is a new npm attack. Its author split a Windows malware chain across three packages that look harmless on their own. raster-svg hides an encrypted installer inside an SVG logo, and raster-decode decrypts it. The chain ends in CryBound, a paid remote access trojan that steals Discord accounts, browser data and cryptocurrency wallets.",
+ "techniques": [],
+ "cves": [],
+ "queries": [],
+ "artifacts": [
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "%LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\advapi32.dll",
+   "section": "Stage 2: an injector in V8 bytecode"
+  },
+  {
+   "kind": "file",
+   "platform": "windows",
+   "raw": "C:\\Windows\\System32\\mpnotify.exe",
+   "section": "Stage 2: an injector in V8 bytecode"
+  },
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\cry_inject_",
+   "section": "How to detect it"
+  },
+  {
+   "kind": "pipe",
+   "platform": "windows",
+   "raw": "\\\\.\\pipe\\cvh_",
+   "section": "How to detect it"
+  }
+ ]
+}
