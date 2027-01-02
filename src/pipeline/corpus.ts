@@ -85,8 +85,61 @@ const WATCHES: [RegExp, string][] = [
 /** What a rule watches, read from the folder it lives in. */
 export const areaOf = (file: string): string => WATCHES.find(([pattern]) => pattern.test(file))?.[1] ?? 'Other'
 
+/** Every published rule and query, for any kind of log, to look up by name. HuntDeck does not run these. */
+export interface PublicRule {
+  source: 'Sigma' | 'Elastic' | 'Splunk' | 'Microsoft'
+  /** The Sigma ID. */
+  id?: string
+  title: string
+  url: string
+  hunt: boolean
+  area: string
+  cves: string[]
+  /** Title and description in lower case. */
+  words: string
+  /** Where the file with the query lies. Only for Microsoft, whose license allows showing it. */
+  file?: string
+}
+
+const CATALOGUE: [id: string, source: PublicRule['source'], web: string, extension: RegExp, folders: string[]][] = [
+  ['sigma', 'Sigma', 'https://github.com/SigmaHQ/sigma/blob/master', /\.yml$/, ['rules', 'rules-emerging-threats', 'rules-threat-hunting']],
+  ['elastic', 'Elastic', 'https://github.com/elastic/detection-rules/blob/main', /\.toml$/, ['rules', 'hunting']],
+  ['splunk', 'Splunk', 'https://github.com/splunk/security_content/blob/develop', /\.yml$/, ['detections']],
+  ['microsoft', 'Microsoft', 'https://github.com/Azure/Azure-Sentinel/blob/master', /\.yaml$/, ['Detections', 'Hunting Queries', 'Solutions']],
+]
+/** Rules that only look up another product's list of indicators or its own alerts. They say nothing about a technique. */
+const LOOKUP = /^(?:TI map|threat ?connect|cyfirma|cyble|infoblox|dugganusa|deprecated|nrt )|\btest rule\b/i
+
+/** Parsing 13,000 files takes a minute, so the few fields are read as text. */
+async function catalogueOf(base: string): Promise<PublicRule[]> {
+  const out = new Map<string, PublicRule>()
+  for (const [id, source, web, extension, folders] of CATALOGUE) for (const folder of folders) for await (const file of walk(path.join(base, id, folder), extension)) {
+    if (/_?deprecated/.test(file)) continue
+    const text = (await readFile(file, 'utf8')).replace(/\r/g, '')
+    const title = /^\s*(?:title|name)\s*[:=]\s*(.+)$/m.exec(text)?.[1]?.trim().replace(/^(["'])(.*)\1$/, '$2').trim()
+    const query = id !== 'microsoft' || /^query\s*:/m.test(text)
+    if (!title || title.length < 5 || LOOKUP.test(title) || !query || out.has(`${source} ${title}`)) continue
+    const relative = path.relative(path.join(base, id), file).split(path.sep)
+    const about = /^\s*description\s*[:=]\s*([\s\S]{0,500}?)(?=\n\w|\n\[|$(?![\s\S]))/m.exec(text)?.[1] ?? ''
+    const sigma = id === 'sigma' ? /^id:\s*([\w-]{36})/m.exec(text)?.[1] : undefined
+    out.set(`${source} ${title}`, {
+      source, ...(sigma && { id: sigma }), title, url: `${web}/${relative.map(encodeURIComponent).join('/')}`, hunt: /hunt/i.test(relative.slice(0, -1).join('/')) || /^type:\s*Hunting/m.test(text),
+      area: areaOf(path.join('/', ...relative)), cves: unique((text.match(/\bCVE-\d{4}-\d{4,7}\b/gi) ?? []).map(cve => cve.toUpperCase())).slice(0, 12),
+      words: `${title} ${about}`.toLowerCase().replace(/[\s"'|>]+/g, ' ').slice(0, 420), ...(id === 'microsoft' && { file: path.relative(base, file) }),
+    })
+  }
+  return [...out.values()]
+}
+
+/** The text of a query from Microsoft's repository, which is under the MIT license. */
+export async function microsoftQuery(rule: PublicRule, base = process.env.HUNTDECK_CORPUS ?? CORPUS_DIR): Promise<string> {
+  const doc = parseYaml(await readFile(path.join(base, rule.file!), 'utf8')) as { query?: unknown }
+  return String(doc?.query ?? '').trim()
+}
+
 export interface Corpus {
   fresh: FreshRule[]
+  catalogue: PublicRule[]
   commits: Record<string, string>
   rules: Rule[]
   references: Reference[]
@@ -268,7 +321,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
   const cached = await readFile(cacheFile, 'utf8').catch(() => null)
   if (cached) return JSON.parse(cached) as Corpus
 
-  const [{ rules, skipped }, fresh] = await Promise.all([sigmaRules(path.join(base, 'sigma')), freshRules(base)])
+  const [{ rules, skipped }, fresh, catalogue] = await Promise.all([sigmaRules(path.join(base, 'sigma')), freshRules(base), catalogueOf(base)])
   if (rules.length < 1500) throw new Error(`only ${rules.length} Sigma rules compiled; refusing to publish verdicts`)
   const microsoft = await microsoftReferences(path.join(base, 'microsoft'))
   const references = [
@@ -277,7 +330,7 @@ export async function loadCorpus(base = process.env.HUNTDECK_CORPUS ?? CORPUS_DI
     ...await hearthReferences(path.join(base, 'hearth')),
     ...microsoft.references,
   ]
-  const corpus: Corpus = { commits, fresh, rules, references, microsoft: microsoft.queries, programs: programsIn(rules), skipped }
+  const corpus: Corpus = { commits, fresh, catalogue, rules, references, microsoft: microsoft.queries, programs: programsIn(rules), skipped }
   await mkdir('.cache', { recursive: true })
   await writeFile(cacheFile, JSON.stringify(corpus))
   return corpus

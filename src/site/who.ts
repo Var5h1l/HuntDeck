@@ -9,7 +9,7 @@ import { huntCard, type Dossier } from './dossier.ts'
 import type { Page } from './html.ts'
 import { escape, icon } from './text.ts'
 
-export interface Mention { url: string; title: string; source: string; date: string; /** Its page here, when it has one. */ id?: string; /** One of the names the report uses most. */ central: boolean }
+export interface Mention { url: string; title: string; source: string; date: string; /** Its page here, when it has one. */ id?: string; /** The page of the story, when the news has it. */ page?: string; /** One of the names the report uses most. */ central: boolean }
 export interface Who { slug: string; name: string; kind: NameKind; entry?: Entry; reports: Mention[] }
 
 export interface Article { url: string; title: string; source: string; date: string }
@@ -21,7 +21,7 @@ const KINDS: Record<NameKind, [title: string, about: string, one: string]> = {
 }
 
 /** Everyone and everything that the reports are about, most recent first. */
-export function collectWho(named: NamesByUrl, entries: Entry[], articles: Iterable<Article>, dossiers: ReadonlyMap<string, Dossier>): Map<string, Who> {
+export function collectWho(named: NamesByUrl, entries: Entry[], articles: Iterable<Article>, dossiers: ReadonlyMap<string, Dossier>, storyOf: (url: string) => string | undefined = () => undefined): Map<string, Who> {
   const byId = new Map(entries.map(entry => [entry.id, entry]))
   const pages = new Map([...dossiers].map(([id, item]) => [item.about.url, id]))
   const out = new Map<string, Who>()
@@ -30,7 +30,8 @@ export function collectWho(named: NamesByUrl, entries: Entry[], articles: Iterab
     const entry = id ? byId.get(id) : undefined
     const who = out.get(slug) ?? { slug, name, kind, ...(entry && { entry }), reports: [] }
     const page = pages.get(article.url)
-    who.reports.push({ ...article, title: plainTypography(article.title), ...(page && { id: page }), central: i < 3 })
+    const story = storyOf(article.url)
+    who.reports.push({ ...article, title: plainTypography(article.title), ...(page && { id: page }), ...(story && { page: story }), central: i < 3 })
     out.set(slug, who)
   })
   for (const who of out.values()) who.reports.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
@@ -50,7 +51,7 @@ export function huntsFor(who: Who, dossiers: ReadonlyMap<string, Dossier>): Hunt
   return unique.map((hunt, i) => ({ hunt, i })).sort((a, b) => Number(says(b.hunt)) - Number(says(a.hunt)) || (a.hunt.normal ?? 0) - (b.hunt.normal ?? 0) || a.i - b.i).slice(0, MOST).map(({ hunt }) => hunt)
 }
 
-const reportList = (reports: Mention[]): string => `<ul class="rows">${reports.map(item => `<li><a href="${item.id ? `{root}reports/${item.id}/` : escape(item.url)}"${item.id ? '' : ' rel="noopener"'}><strong>${escape(item.title)}</strong><span>${escape(item.source)}</span></a><time class="meta" datetime="${item.date}">${longDate(item.date)}</time></li>`).join('')}</ul>`
+const reportList = (reports: Mention[]): string => `<ul class="rows">${reports.map(item => `<li><a href="${item.page ? `{root}${item.page}` : item.id ? `{root}reports/${item.id}/` : escape(item.url)}"${item.page || item.id ? '' : ' rel="noopener"'}><strong>${escape(item.title)}</strong><span>${escape(item.source)}</span></a><time class="meta" datetime="${item.date}">${longDate(item.date)}</time></li>`).join('')}</ul>`
 
 export interface WhoData {
   who: ReadonlyMap<string, Who>

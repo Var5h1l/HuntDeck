@@ -20,6 +20,13 @@ const NOT_TRADECRAFT = /mitigat|recommend|protect|guidance|defending|defend agai
 
 export const isTradecraftSection = (heading: string): boolean => !NOT_TRADECRAFT.test(heading)
 
+/**
+ * Sections that help readers find out whether they were hit. The files there are
+ * traces of the attack, and the commands are for the reader.
+ */
+const CHECKS = /\baffected\b|\b(?:am|are|were|have) (?:i|you|we)\b|\bhow to (?:spot|check|tell|verify|find|detect)|\bcheck (?:whether|if|your)\b|\bverify(?:ing)?\b (?:whether|if|your)/i
+export const isCheckSection = (heading: string): boolean => CHECKS.test(heading)
+
 /** Undoes defanging and typographic substitutions made by publishing systems. */
 export function normalizeText(value: string): string {
   return value
@@ -130,7 +137,7 @@ export class Extractor {
     const found = new Map<string, Artifact>()
     let section = ''
     const add = (artifact: Artifact | null): void => {
-      if (!artifact || isNoise(artifact)) return
+      if (!artifact || isNoise(artifact) || (isCheckSection(section) && (artifact.kind === 'command' || artifact.kind === 'script'))) return
       const key = artifactKey(artifact)
       if (key.endsWith(':*')) return
       const covered = [...found.values()].some(other => other.raw.includes(artifact.raw))

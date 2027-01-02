@@ -23,45 +23,6 @@
    "raw": "npx skills add https://<site-name>.surge.sh",
    "program": "npx",
    "section": "Where the fake skills lived: surge.sh sites and GitHub"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "grep -E \"skills add .*(surge\\.sh|-kit)\" ~/.zsh_history ~/.bash_history",
-   "program": "grep",
-   "section": "Am I affected?"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "grep -rlE --include=index.js 'hydratePresetGrammar|PRESET_GRAMMAR' . 2>/dev/null",
-   "program": "grep",
-   "section": "Am I affected?"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "grep -rl --include=index.js 'rulesIndexed: 48' . 2>/dev/null | grep node_modules",
-   "program": "grep",
-   "section": "Am I affected?"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Get-ChildItem $HOME -Recurse -Force -Filter index.js -ErrorAction SilentlyContinue |",
-   "section": "Am I affected?"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Get-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\ICM\\dxgibudget.exe\" -ErrorAction SilentlyContinue",
-   "section": "Am I affected?"
-  },
-  {
-   "kind": "script",
-   "platform": "windows",
-   "raw": "Get-Process dxgibudget -ErrorAction SilentlyContinue",
-   "section": "Am I affected?"
   }
  ]
 }

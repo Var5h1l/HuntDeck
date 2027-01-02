@@ -42,6 +42,8 @@ export interface Page {
   wide?: boolean
   /** Address below the site root that replaced this page. */
   redirect?: string
+  /** Has little of its own, so search engines may skip it. */
+  quiet?: boolean
 }
 
 export const NAV: [group: string, items: [href: string, text: string, icon: Icon][]][] = [
@@ -89,7 +91,7 @@ export function layout(page: Page, site: Site, assets: string): string {
 <link rel="stylesheet" href="${root}style.css?${assets}">
 <link rel="alternate" type="application/rss+xml" title="${escape(site.name)} briefs" href="${root}feed.xml">
 <link rel="alternate" type="application/rss+xml" title="${escape(site.name)} hunts" href="${root}hunts.xml">
-${page.redirect ? `<meta http-equiv="refresh" content="0; url=${root}${page.redirect}"><meta name="robots" content="noindex">` : ''}
+${page.quiet ? '<meta name="robots" content="noindex">' : ''}${page.redirect ? `<meta http-equiv="refresh" content="0; url=${root}${page.redirect}"><meta name="robots" content="noindex">` : ''}
 ${structured ? `<script type="application/ld+json">${structured}</script>` : ''}
 </head>
 <body data-root="${root}"${page.bodyAttributes ? ` ${page.bodyAttributes}` : ''}>

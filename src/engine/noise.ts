@@ -50,7 +50,8 @@ export function isNoise({ kind, platform, raw }: Pick<Artifact, 'kind' | 'platfo
   // A message printed by a script. Writing or piping it somewhere is different.
   if (/^echo\s/.test(raw) && !/[|>]/.test(bare) && !/%\w+%/.test(raw)) return true
   if (/^openssl\s+list\b|<[\w-]*interface>/.test(raw)) return true
-  if (/^docker\s+build\b|^export\s[^&;]*$/.test(raw)) return true
+  // The last three are what a victim runs to see whether it was hit.
+  if (/^docker\s+(?:build|images|logs|events)\b|^export\s[^&;]*$/.test(raw)) return true
   // `chmod +x "$dispatcher_file"` depends on a script that is not shown.
   if (platform !== 'windows' && /\$\{?(?!HOME\b|USER\b|PWD\b|PATH\b|SHELL\b|TMPDIR\b|env:)[A-Za-z_]\w*/.test(raw)) return true
   // `cmd /c 1.bat` names a file and nothing about what it does.

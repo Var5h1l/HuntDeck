@@ -15,7 +15,8 @@ import type { StoredBrief } from '../pipeline/briefs.ts'
 import type { Attack, Hunt, Knowledge, ProgramNote } from '../pipeline/knowledge.ts'
 import { isTracked, type Behaviour, type Stats } from '../pipeline/ledger.ts'
 import type { ReportRecord } from '../pipeline/store.ts'
-import type { FreshRule } from '../pipeline/corpus.ts'
+import type { FreshRule, PublicRule } from '../pipeline/corpus.ts'
+import type { Start } from '../pipeline/starts.ts'
 import { nameSlug, type Entry, type NamesByUrl } from '../pipeline/names.ts'
 import type { Sighting } from '../pipeline/signs.ts'
 import type { News } from '../pipeline/stories.ts'
@@ -23,6 +24,7 @@ import { markdown, type Page } from './html.ts'
 import { copyNotes, dossiers, huntCard, nowPage, sightingPages, signsPage, type Dossier } from './dossier.ts'
 import type { Hunts } from './hunts.ts'
 import { techniquesNow, type Now } from './now.ts'
+import { buildStories, storyPages, type Book, type StoryData } from './story.ts'
 import { todayPages } from './today.ts'
 import { collectWho, whoPages, type Who } from './who.ts'
 import { LANGUAGES } from '../engine/hunt.ts'
@@ -43,6 +45,9 @@ export interface SiteData {
   sightings: Sighting[]
   /** Rules that Sigma, Elastic and Splunk added lately. */
   fresh: FreshRule[]
+  /** Every published rule by title, and where to start for each kind of attack. */
+  catalogue: PublicRule[]
+  starts: Start[]
   /** Groups, malware and tools by article, and what ATT&CK knows about them. */
   named: NamesByUrl
   entries: Entry[]
@@ -255,9 +260,22 @@ export function dossiersOf(data: SiteData): Map<string, Dossier> {
 const people = new WeakMap<SiteData, Map<string, Who>>()
 export function whoOf(data: SiteData): Map<string, Who> {
   let all = people.get(data)
-  if (!all) people.set(data, all = collectWho(data.named, data.entries, [...data.news.stories, ...data.sightings, ...data.reports].map(item => ({ url: item.url, title: item.title, source: item.sourceName, date: item.published })), dossiersOf(data)))
+  if (!all) people.set(data, all = collectWho(data.named, data.entries, [...data.news.stories, ...data.sightings, ...data.reports].map(item => ({ url: item.url, title: item.title, source: item.sourceName, date: item.published })), dossiersOf(data), url => storiesOf(data).of.get(url)?.path))
   return all
 }
+
+const books = new WeakMap<SiteData, { book: Book; data: StoryData }>()
+function storyWork(data: SiteData): { book: Book; data: StoryData } {
+  let work = books.get(data)
+  if (!work) {
+    const own: StoryData = { news: data.news, reports: data.reports, commandsOf: report => ownCommands(report, data), dossiers: dossiersOf(data), named: data.named, entries: data.entries, attack: data.attack, catalogue: data.catalogue, starts: data.starts, guides: data.hunts, queries: data.queries, rules: data.rules, normal: data.written.normal }
+    books.set(data, work = { book: buildStories(own), data: own })
+  }
+  return work
+}
+/** The page of each event in the news. */
+export const storiesOf = (data: SiteData): Book => storyWork(data).book
+export const storyDataOf = (data: SiteData): StoryData => storyWork(data).data
 
 /** Every tested hunt, for the page that puts them together. Newest first, and what no rule finds before the rest of its day. */
 export function shippedHunts(data: SiteData) {
@@ -638,7 +656,7 @@ export function allPages(data: SiteData, texts: Record<string, string>): Page[] 
   const { briefs, tracked, reports } = data
   const article = (source: string): string => `<div class="article">${markdown(source)}</div>`
   return [
-    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), fresh: data.fresh, named: data.named, sightings: data.sightings, attack: data.attack, url: data.site.url, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent, dossiers: dossiersOf(data), epss: data.news.epss ?? {} }),
+    ...todayPages({ news: data.news, reports, commandsOf: report => ownCommands(report, data), fresh: data.fresh, named: data.named, sightings: data.sightings, attack: data.attack, url: data.site.url, hunts: Object.keys(data.hunts).length, missed: data.stats.outcomes.silent, book: storiesOf(data), epss: data.news.epss ?? {} }), ...storyPages(storiesOf(data), storyDataOf(data)),
     ...sightingPages(dossiersOf(data), new Set(reports.map(report => report.id))), signsPage(data.sightings, data.news.updated),
     nowPage(nowOf(data), data, id => ({ rules: data.rules.filter(rule => rule.techniques.some(other => other.startsWith(id.slice(0, 5)))).length, hunts: tracked.filter(b => techniquesOf(b).some(other => other.startsWith(id.slice(0, 5)))).length })),
     ...whoPages({ who: whoOf(data), dossiers: dossiersOf(data), attack: data.attack, normal: data.written.normal, updated: data.news.updated, rulesFor: id => data.rules.filter(rule => rule.techniques.some(other => other === id || other.startsWith(`${id}.`) || other === id.slice(0, 5))).length }),

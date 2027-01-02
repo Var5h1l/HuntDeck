@@ -57,6 +57,7 @@ That command turns off a Microsoft Defender driver. It comes from a [2021 ransom
 
 ## For hunters and rule writers
 
+- **Open a story.** Each one has its own page with the articles, a tested hunt if the report shows commands, public queries that fit, names and addresses to search for, and a starting point for that kind of attack.
 - **Test a command or a whole report against public rules.** Paste it on the site. The rules run in your browser and nothing is sent.
 - **Check your logs.** Open a CSV or JSON export from Defender, Sysmon, Security 4688, Splunk or Elastic. You see which commands match a public rule or a real attack, and which are rare. The file stays on your computer.
 - **Check your rules.** Test your own KQL queries or Sigma files against 1,600+ attacker commands and see which public rules would add the most.

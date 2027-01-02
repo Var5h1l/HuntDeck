@@ -46,20 +46,6 @@
    "section": "The malware hidden in the CLI"
   },
   {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "pip show zotero-mcp-server 2>/dev/null | grep -i ^version",
-   "program": "pip",
-   "section": "Are you affected?"
-  },
-  {
-   "kind": "command",
-   "platform": "macos",
-   "raw": "find ~/.local/share/uv ~/.cache/uv ~/Library/Caches/uv -path '*zotero_mcp*' -name _version.py -exec grep -H 0.18.1 {} \\; 2>/dev/null",
-   "program": "find",
-   "section": "Are you affected?"
-  },
-  {
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/.httpcode",
@@ -69,14 +55,6 @@
    "kind": "file",
    "platform": "linux",
    "raw": "/tmp/mp",
-   "section": "Are you affected?"
-  },
-  {
-   "kind": "command",
-   "platform": "linux",
-   "raw": "curl … | osascript",
-   "program": "curl",
-   "truncated": true,
    "section": "Are you affected?"
   },
   {

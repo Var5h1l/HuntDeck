@@ -4,7 +4,7 @@ import { escape } from '../src/site/text.ts'
 import { $, copyText, csv, failed, load, matches, readLanguage, root, save, syncForm, toast, writeLanguage } from './shared.ts'
 
 /** Addresses and hashes on the page of one report, or all of them on their own page. */
-interface Entry { kind: SignKind; value: string; reports: { id: string; title: string; source: string; date: string }[] }
+interface Entry { kind: SignKind; value: string; reports: { id: string; /** Where its page is, when that is not below `reports`. */ page?: string; title: string; source: string; date: string }[] }
 type Shipped = { id: string; title: string; source: string; date: string; signs: Partial<Record<SignKind, string[]>> }[]
 
 const real = (text: string): string => text.replaceAll('[.]', '.').replace(/^hxxp/i, 'http')
@@ -20,7 +20,7 @@ function copyQuery(entries: Entry[], about: About, language: Language): void {
   setTimeout(() => toast(`Copied ${n.toLocaleString('en-US')} ${n === 1 ? 'entry' : 'entries'} as ${LANGUAGES[language]}${n === MOST ? ', the most that fit in one query' : ''}`), 50)
 }
 const table = (entries: Entry[]): string => csv([['kind', 'value', 'first reported', 'reports', 'links'],
-  ...entries.map(({ kind, value, reports }) => [kind, real(value), reports.at(-1)!.date, reports.map(item => item.title).join('; '), reports.map(item => item.id && `https://huntdeck.tech/reports/${item.id}/`).filter(Boolean).join(' ')])])
+  ...entries.map(({ kind, value, reports }) => [kind, real(value), reports.at(-1)!.date, reports.map(item => item.title).join('; '), reports.map(item => item.page ?? (item.id && `https://huntdeck.tech/reports/${item.id}/`)).filter(Boolean).join(' ')])])
 const listed = (entries: Entry[]): string => entries.map(({ value }) => real(value)).join('\n')
 
 const card = document.querySelector<HTMLElement>('[data-signs]')
@@ -28,7 +28,7 @@ if (card) {
   const title = document.querySelector('h1')!.textContent!
   const { signs: link = '', source = '', date = '' } = card.dataset
   const id = location.pathname.split('/').filter(Boolean).at(-1) ?? ''
-  const entries = [...card.querySelectorAll<HTMLElement>('[data-sign]')].map((node): Entry => ({ kind: node.dataset.sign as SignKind, value: node.textContent!, reports: [{ id, title, source, date }] }))
+  const entries = [...card.querySelectorAll<HTMLElement>('[data-sign]')].map((node): Entry => ({ kind: node.dataset.sign as SignKind, value: node.textContent!, reports: [{ id, page: `https://huntdeck.tech${location.pathname}`, title, source, date }] }))
   card.querySelector<HTMLElement>('[data-sign-actions]')!.hidden = false
   card.addEventListener('click', event => {
     const button = (event.target as Element).closest('button')

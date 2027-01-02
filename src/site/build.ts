@@ -13,7 +13,9 @@ import { byInterest } from '../editorial/compose.ts'
 import { plainTypography } from '../editorial/style.ts'
 import { Engine } from '../engine/verdict.ts'
 import { loadBriefs, type StoredBrief } from '../pipeline/briefs.ts'
-import { loadCorpus } from '../pipeline/corpus.ts'
+import { loadCorpus, microsoftQuery } from '../pipeline/corpus.ts'
+import { loadStarts } from '../pipeline/starts.ts'
+import { offers, storyNotes } from './story.ts'
 import { loadTranslations, queriesFor } from '../pipeline/kql.ts'
 import { queryText } from './queries.ts'
 import { selective } from '../engine/published.ts'
@@ -30,7 +32,7 @@ import { loadNormal, writeHunts } from './hunts.ts'
 import { select } from './today.ts'
 import { layout, markdown, NAV } from './html.ts'
 import { escape } from './text.ts'
-import { allPages, commandsIn, dossiersOf, nowOf, queryFiles, collectPrograms, shippedHunts, slug, techniquesOf, whoOf, type SiteData } from './views.ts'
+import { allPages, commandsIn, dossiersOf, storiesOf, storyDataOf, nowOf, queryFiles, collectPrograms, shippedHunts, slug, techniquesOf, whoOf, type SiteData } from './views.ts'
 
 const DIST = 'dist'
 const SCRIPTS = ['app', 'check', 'library', 'rules', 'list', 'toolbox', 'filter', 'logs', 'worker', 'ownrules', 'logging', 'triage', 'today', 'signs', 'build']
@@ -57,6 +59,7 @@ function searchIndex(data: SiteData) {
     ...[...whoOf(data).values()].map(who => ({ group: 'Groups and malware', title: who.name, hint: who.entry?.also?.slice(0, 6).join(', ') ?? '', href: `who/${who.slug}/` })),
     ...[...programs.values()].map(({ name, items }) => ({ group: 'Attacker tools', title: name, hint: `${items.length} commands`, href: `programs/${slug(name)}/` })),
     ...Object.entries(attack.techniques).filter(([id]) => covered.has(id)).map(([id, { name }]) => ({ group: 'ATT&CK', title: `${id} ${name}`, hint: '', href: `techniques/${id}/` })),
+    ...storiesOf(data).items.filter(item => item.story.published >= new Date(Date.parse(data.news.updated) - 90 * 86_400_000).toISOString().slice(0, 10)).map(item => ({ group: 'News', title: plainTypography(item.story.title), hint: [item.story.sourceName, ...offers(item).map(offer => offer.text)].join(', '), href: item.path })),
     ...reports.map(report => ({ group: 'Reports', title: plainTypography(report.title), hint: report.sourceName, href: `reports/${report.id}/` })),
   ]
 }
@@ -85,12 +88,12 @@ function navigatorNow(data: SiteData) {
 }
 
 export async function buildSite(): Promise<void> {
-  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy, news, sightings, normal, named, entries] = await Promise.all([
+  const [corpus, reports, briefs, ledger, knowledge, site, translations, attack, hunts, picks, texts, parts, extension, baseline, accuracy, news, sightings, normal, named, entries, starts] = await Promise.all([
     loadCorpus(), loadReports(), loadBriefs(), loadLedger(), loadKnowledge(),
     readFile('config/site.json', 'utf8').then(text => JSON.parse(text) as Site), loadTranslations(), loadAttack(), loadHunts(), loadPicks(),
     Promise.all(['guide', 'method', 'about', 'compare', 'connect'].map(async name => [name, await readFile(`content/pages/${name}.md`, 'utf8')] as const)).then(Object.fromEntries<string>), loadParts(),
     Promise.all(['manifest.json', 'background.js', 'icon-48.png', 'icon-128.png'].map(async name => ({ name, data: await readFile(`extension/${name}`) }))),
-    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined), loadNews(), loadSigns(), loadNormal(), loadNamed(), loadNames(),
+    readFile(BASELINE, 'utf8').then(text => JSON.parse(text) as Baseline), readFile(ACCURACY, 'utf8').then(text => JSON.parse(text) as Accuracy, () => undefined), loadNews(), loadSigns(), loadNormal(), loadNamed(), loadNames(), loadStarts(),
   ])
   const commit = corpus.commits.sigma!
   const rules = corpus.rules.map(rule => ({ ...rule, title: plainTypography(rule.title) }))
@@ -110,7 +113,7 @@ export async function buildSite(): Promise<void> {
   const notes = { ...knowledge.all, sigmaOnly: [...sigmaOnly] }
   const desk = openDesk({ rules: { commit, programs: corpus.programs, rules }, behaviors: library as DeskFiles['behaviors'], parts, microsoft: { queries: microsoft }, baseline, notes }, engine)
   const data: SiteData = {
-    desk, baseline, accuracy, site, queries, microsoft, briefs, news, sightings, fresh: corpus.fresh, named, entries, written, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
+    desk, baseline, accuracy, site, queries, microsoft, briefs, news, sightings, fresh: corpus.fresh, catalogue: corpus.catalogue, starts, named, entries, written, behaviours, tracked, reports, stats, rules, knowledge, attack, hunts, picks, commit, updated: ledger.updated,
     since: b => ledger.entries[b.key]?.since, programs: collectPrograms(tracked, knowledge),
   }
 
@@ -122,11 +125,13 @@ export async function buildSite(): Promise<void> {
     entryPoints: SCRIPTS.map(name => `web/${name}.ts`), bundle: true, minify: true, format: 'esm', target: 'es2022',
     outdir: DIST, logLevel: 'warning',
   })
+  const book = storiesOf(data)
+  const shown = new Map(await Promise.all([...book.microsoft].map(async ([file, rule]) => [file, await microsoftQuery(rule)] as const)))
   const pages = allPages(data, texts)
   const repeated = pages.find((page, i) => pages.findIndex(other => other.path === page.path) !== i)
   if (repeated) throw new Error(`two pages share the address ${repeated.path}`)
   const stories = select({ news, reports, commandsOf: report => commandsIn(report, data) }).all
-  const today = todayJson(stories, dossiersOf(data), news, site, named)
+  const today = todayJson(stories, book.of, news, site, named)
   const api: Record<string, unknown> = {
     today,
     hunts: shippedHunts(data),
@@ -157,7 +162,7 @@ export async function buildSite(): Promise<void> {
   const names = (text: string): string[] => text.match(/[\w-]+(?:\.[\w-]+)+/g) ?? []
   const shield = new Shield(behaviours.map(b => b.artifact.raw), sightings.flatMap(item => [...item.signs.ip ?? [], ...item.signs.domain ?? []]),
     [new URL(site.url).hostname, 'attack.mitre.org', 'nvd.nist.gov', ...[...new Set([...reports, ...news.stories, ...sightings].map(item => siteOf(new URL(item.url).hostname)))]],
-    [...[...written.of.values()].flatMap(hunt => hunt.all.flatMap(names)), ...Object.values(queries).flatMap(query => names(query.kql.toLowerCase()))])
+    [...[...written.of.values()].flatMap(hunt => hunt.all.flatMap(names)), ...Object.values(queries).flatMap(query => names(query.kql.toLowerCase())), ...[...shown.values()].flatMap(query => names(query.toLowerCase()))])
   const write = async (file: string, text: string | Buffer): Promise<void> => {
     const body = typeof text === 'string' && /\.(?:html|md|xml|txt|json)$/.test(file) && !/^api\/(?:rules|kql|microsoft|parts|baseline|notes)\.json$/.test(file) ? shield.clean(text) : text
     const target = path.join(DIST, file)
@@ -168,6 +173,8 @@ export async function buildSite(): Promise<void> {
   await Promise.all([
     ...Object.entries(queries).map(([id, query]) => write(`kql/${id}.kql`, `${queryText(query, commit)}\n`)),
     ...queryFiles(data).map(file => write(file.path, file.text)),
+    ...[...shown].map(([file, query]) => { const rule = book.microsoft.get(file)!; return write(`kql/${file}.kql`, `// ${rule.title}\n// (c) Microsoft Corporation and contributors, MIT License\n// Source: ${rule.url}\n// Written for Microsoft Sentinel. HuntDeck has not run it.\n${query}\n`) }),
+    ...book.items.map(item => write(`${item.path}hunt.md`, storyNotes(item, storyDataOf(data), shown))),
     write('style.css', css),
     write('theme.js', theme),
     copyFile('content/proxylogon.jsonl', path.join(DIST, 'sample/proxylogon.jsonl')),
@@ -180,7 +187,7 @@ export async function buildSite(): Promise<void> {
     ...(site.indexNow ? [write(`${site.indexNow}.txt`, site.indexNow)] : []),
     write('security.txt', `Contact: ${site.repository}/security/advisories/new\nExpires: ${new Date(Date.now() + 180 * 86_400_000).toISOString().slice(0, 10)}T00:00:00Z\nPreferred-Languages: en\nCanonical: ${site.url}/security.txt\nPolicy: ${site.repository}/blob/main/SECURITY.md\n`),
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`),
-    write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html' && !page.redirect).map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),
+    write('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(page => page.path !== '404.html' && !page.redirect && !page.quiet).map(page => `<url><loc>${site.url}/${page.path}</loc></url>`).join('')}</urlset>\n`),
     ...Object.entries(json).map(([name, text]) => write(`api/${name}.json`, text)),
     copyFile('web/favicon.svg', path.join(DIST, 'favicon.svg')),
     copyFile('web/social.png', path.join(DIST, 'social.png')),

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { ReportRecord } from '../src/pipeline/store.ts'
 import { areasOf, isPromotion, mainCves, rank, readCatalog, teaser, updateNews, type News, type Story } from '../src/pipeline/stories.ts'
+import type { Ranked } from '../src/pipeline/stories.ts'
 import { todayPages } from '../src/site/today.ts'
+import { dayBoard, weekBoard } from '../src/site/board.ts'
 
 const TODAY = '2026-12-28'
 const story = (change: Partial<Story>): Story => ({
@@ -78,10 +80,30 @@ test('text from a feed cannot place markup or script links on the page', () => {
 
 test('a day without news says so, and an unread list is not an empty one', () => {
   const html = page({ updated: TODAY, catalog: '', exploited: [], stories: [] })
-  assert.match(html, /No report of the last seven days has a command/)
+  assert.match(html, /No story of the last seven days has something/)
   assert.match(html, /The list could not be read yet/)
   assert.doesNotMatch(html, /Nothing was added/)
   assert.match(page({ updated: TODAY, catalog: TODAY, exploited: [], stories: [] }), /Nothing was added in the last 14 days/)
+})
+
+test('the cards of a day fill their rows, and the story at the top is not the large one', () => {
+  const event = (n: number): Ranked => ({ ...story({ url: `https://example.org/${n}`, title: `Story ${n}` }), also: [], kind: 'flaw' }) as unknown as Ranked
+  const entries = Array.from({ length: 11 }, (_, i) => ({ story: event(i), event: event(i) }))
+  const [open = '', folded = ''] = dayBoard(entries, event(0)).split('<details')
+  assert.equal(open.match(/<li class="tile/g)?.length, 9)
+  assert.match(open, /class="tile k-flaw big">[^]*?Story 1</)
+  assert.match(folded, /2 more[^]*Story 0</)
+  assert.equal(dayBoard(entries.slice(0, 3)).match(/<li class="tile/g)?.length, 3)
+  const bad = { ...event(1), url: 'javascript:alert(1)', title: '<img src=x>' } as Ranked
+  assert.doesNotMatch(dayBoard([{ story: bad, event: bad }]), /javascript:|<img/)
+})
+
+test('the week in short counts every command once, and leaves out what it does not know', () => {
+  const html = weekBoard({ from: TODAY, to: TODAY, flaws: { total: 0, products: [] }, names: [], techniques: [], commands: { total: 5, silent: 2 } })
+  assert.equal(html.match(/<rect/g)?.length, 5)
+  assert.equal(html.match(/class="on"/g)?.length, 2)
+  assert.doesNotMatch(html, /Patch first|Hunt first|In the reports|Most used/)
+  assert.match(weekBoard({ from: TODAY, to: TODAY, flaws: { total: 0, products: [] }, names: [], techniques: [], commands: { total: 0, silent: 0 } }), /Nothing to sum up/)
 })
 
 test('today lists what was published last, also when nothing in it can be hunted', () => {

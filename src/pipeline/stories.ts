@@ -21,8 +21,8 @@ export interface Story {
   exploited: string[]
   /** From a newspaper. HuntDeck shows the headline and the teaser of its feed, and never opens the article. */
   press?: true
-  /** The article itself was read for addresses, hashes and techniques. */
-  read?: true
+  /** The article itself was read for addresses, hashes and techniques. The number says by which version of the reader. */
+  read?: true | number
 }
 
 /** One entry of CISA's Known Exploited Vulnerabilities catalog, which is in the public domain. */
@@ -119,6 +119,8 @@ export interface Ranked extends Story {
   /** Other articles about the same event. */
   also: Story[]
   score: number
+  /** The score before its age counts. */
+  value: number
   /** Something in it helps a defender act. The rest is general reading. */
   useful: boolean
   /** Why it ranks where it does, in words. */
@@ -141,7 +143,7 @@ const usual = (kinds: Kind[]): Kind => kinds.reduce((best, kind) => (kinds.filte
  * exploited first, then public exploit code, then a real intrusion with commands
  * to search for. Every day costs points.
  */
-export function rank(stories: Story[], commandsOf: (story: Story) => { commands: number; platforms: string[] }, today: string, events = new Events(stories)): Ranked[] {
+export function rank(stories: Story[], commandsOf: (story: Story) => { commands: number; platforms: string[] }, today: string, events = new Events(stories), perDay = 4): Ranked[] {
   const ranked = stories.map((story): Ranked => {
     const { commands, platforms } = commandsOf(story)
     const text = `${story.title}. ${story.summary}`
@@ -162,8 +164,9 @@ export function rank(stories: Story[], commandsOf: (story: Story) => { commands:
     if (OWN_PRODUCT.test(text)) add(-15)
     if (commands) add(20 + Math.min(commands, 10))
     const useful = score > 0
-    add(-4 * Math.max(0, daysBetween(story.published, today)))
-    return { ...story, kind, areas: areasOf(text, platforms), commands, also: [], score, useful, reasons }
+    const value = score
+    add(-perDay * Math.max(0, daysBetween(story.published, today)))
+    return { ...story, kind, areas: areasOf(text, platforms), commands, also: [], score, value, useful, reasons }
   }).sort((a, b) => b.score - a.score || b.published.localeCompare(a.published) || a.url.localeCompare(b.url))
   // Four publishers on one event are one story. The research leads, because it has what to search for.
   const out: Ranked[] = []
@@ -175,9 +178,9 @@ export function rank(stories: Story[], commandsOf: (story: Story) => { commands:
     const [lead, more] = swap ? [story, first] : [first, story]
     out[at] = {
       ...lead, also: [...first.also, ...(swap ? [{ ...more, also: [] }] : [more])], areas: AREAS.filter(area => lead.areas.includes(area) || more.areas.includes(area)),
-      kind: usual([kindOf(lead), ...[...first.also, more].map(kindOf)]), score: first.score, useful: first.useful || story.useful,
+      kind: usual([kindOf(lead), ...[...first.also, more].map(kindOf)]), score: first.score, value: Math.max(lead.value, more.value), useful: first.useful || story.useful,
       cves: [...new Set([...lead.cves, ...more.cves])], exploited: [...new Set([...lead.exploited, ...more.exploited])],
-      reasons: [...new Set([...first.reasons, ...story.reasons])],
+      reasons: [...new Set([...first.reasons, ...story.reasons])].filter((reason, _, all) => reason !== 'Exploited, says the report' || !all.includes('Exploited, says CISA')),
     }
   }
   return out

@@ -10,6 +10,7 @@ const script = (raw: string) => isNoise({ kind: 'script', platform: 'windows', r
 
 test('sentences, templates and script plumbing are not evidence', () => {
   for (const raw of [
+    'docker images --digests umaprotocol/protocol', 'docker logs web 2>&1',
     'PowerShell -> RunPE -> Installer -> Malicious extension',
     "PowerShell Defender Threat Severity Default Action Set to 'Allow' or 'NoAction'",
     'C:\\Windows\\system32\\cmd.exe /C cmd.exe /c', 'rundll32 <dll>,<export>', 'cmd.exe wmiexec.exe :NTLM_HASH admin@dc_ip', 'cmd.exe /c "C:Users<user>AppDataTemp1.exe"',

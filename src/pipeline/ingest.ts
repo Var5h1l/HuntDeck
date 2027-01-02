@@ -5,6 +5,7 @@ import { parseReport, type ParsedReport } from './report.ts'
 import { loadNamed, loadNames, Names, saveNamed, type Named } from './names.ts'
 import { countSigns, loadSigns, mergeSigns, saveSigns, signsIn, type Sighting } from './signs.ts'
 import { CATALOG, FORECAST, isPromotion, KEPT_DAYS, loadNews, mainCves, readCatalog, readForecast, saveNews, teaser, updateNews, type News, type Story } from './stories.ts'
+import { checksIn, cluesIn, countClues } from './clues.ts'
 import { daysBetween } from './ledger.ts'
 import { loadReports, loadSeen, saveReport, saveSeen, slugify, type ReportRecord } from './store.ts'
 
@@ -17,6 +18,9 @@ export const cleanTitle = (title: string, source: string): string =>
 /** Feeds that carry less than this many characters are treated as teasers. */
 const FULL_TEXT = 4000
 
+/** What the reader takes from an article. A higher number makes it open the articles of the last weeks once more. */
+const READ = 2
+
 type Found = Omit<Story, 'added' | 'exploited'>
 
 /** Every article counts as news, with or without commands to replay. */
@@ -25,18 +29,21 @@ function toStory(item: FeedItem, sourceName: string, parsed?: ParsedReport): Fou
   return {
     url: item.url, source: item.source, sourceName, title, published: item.published,
     summary: teaser(item.summary, parsed?.blocks.filter(block => block.form === 'prose').slice(0, 12).map(block => block.text)),
-    cves: mainCves(title, item.summary), ...(parsed && item.html.length >= FULL_TEXT && { read: true as const }),
+    cves: mainCves(title, item.summary), ...(parsed && item.html.length >= FULL_TEXT && { read: READ }),
   }
 }
 
 const idOf = (item: Pick<FeedItem, 'published' | 'source' | 'title'>): string => `${item.published}-${item.source}-${slugify(item.title)}`
 
-/** The facts of an article that a search can use. None when it names no address, hash or technique. */
+/** The facts of an article that a search can use. None when it names no address, hash, technique or file. */
 export function toSighting(item: Pick<FeedItem, 'published' | 'source' | 'title' | 'url' | 'summary'>, sourceName: string, parsed: ParsedReport): Sighting | null {
   const title = cleanTitle(item.title, sourceName)
   const signs = signsIn(parsed.blocks.map(block => block.text).join('\n'), new URL(item.url).hostname.split('.').slice(-2).join('.'))
-  if (isLabPost(item.title) || (!countSigns(signs) && !parsed.techniques.length)) return null
-  return { id: idOf(item), url: item.url, source: item.source, sourceName, title, published: item.published, cves: mainCves(title, item.summary), techniques: parsed.techniques, signs }
+  const clues = cluesIn(parsed.blocks)
+  const named = countClues(clues)
+  const checks = checksIn(parsed.blocks)
+  if (isLabPost(item.title) || (!countSigns(signs) && !parsed.techniques.length && !named && !checks.length)) return null
+  return { id: idOf(item), url: item.url, source: item.source, sourceName, title, published: item.published, cves: mainCves(title, item.summary), techniques: parsed.techniques, signs, ...(named && { clues }), ...(checks.length && { checks }) }
 }
 
 /** The running text of an article. Commands and tables name files and not people. */
@@ -117,7 +124,7 @@ async function forecast(news: News): Promise<News> {
 const PRESS_TEASER = 200
 
 /** Old articles opened in one run, so that a run stays short. */
-const AGAIN = 60
+const AGAIN = 90
 
 /**
  * Reads each feed and skips anything already seen. Every article goes into the
@@ -196,8 +203,8 @@ export async function ingest(sources: Source[], extractor: Extractor, pages = 1,
     found.push({ url: report.url, source: report.source, sourceName: report.sourceName, title: report.title, published: report.published, summary: teaser(report.summary), cves: mainCves(report.title, report.summary) })
   }
   const next = updateNews(news, found, exploited, today)
-  const unread = next.stories.filter(story => !story.read && !story.press && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
-  sighted.push(...await readAgain(unread, (story, parsed) => { story.read = true; name(story.url, story.title, parsed) }))
+  const unread = next.stories.filter(story => story.read !== READ && !story.press && daysBetween(story.published, today) <= KEPT_DAYS).slice(0, AGAIN)
+  sighted.push(...await readAgain(unread, (story, parsed) => { story.read = READ; name(story.url, story.title, parsed) }))
   await Promise.all([saveSeen(seen), saveNamed(named), saveNews({ ...await forecast(next), checked: new Date().toISOString().slice(0, 16) + 'Z' }), saveSigns(mergeSigns(signs, sighted, today))])
   return results
 }

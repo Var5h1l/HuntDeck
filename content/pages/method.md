@@ -116,6 +116,18 @@ They do not change the result, which is about Sigma. Most of them are hunting qu
 
 The reader is checked against the converted Sigma rules. For every rule, the KQL and the Sigma version have to match the same commands in the library. They differ only for the rules with a wildcard, described above.
 
+## What a story page shows
+
+HuntDeck reads the article and takes out what you can search for. Each part says where it comes from.
+
+- **The hunt** is written by HuntDeck from the commands in the report, and tested against them.
+- **Names to search for** are files, packages, web paths and user agents that the article sets in code type. Some can be harmless files that the attackers used.
+- **Commands to check your systems** come from the publisher. HuntDeck has not run them.
+- **Public queries that fit** come from Sigma, Microsoft, Elastic and Splunk. They are chosen because their title or text names the same flaw, malware or product, and each one says which.
+- **Where to start** is general advice for that kind of attack, written by hand and kept in `knowledge/starts.yml`. It does not come from the article.
+
+Of a newspaper, HuntDeck only has the headline and the teaser, so those pages have less.
+
 ## Who writes the blog
 
 Software does. A program picks the subject, counts what the sources say, computes the verdicts and assembles the text from sentences and notes kept in the repository. A language model may draft one section, the summary of the source report. That draft is rejected if it contains a name, number or file that the source does not, or if it copies ten words in a row. When it is used, the brief says so.
