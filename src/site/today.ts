@@ -55,6 +55,9 @@ const RULES: Record<string, string> = {
   fires: 'Public rules would alert on this. Check that yours do.',
 }
 
+/** One article from each other publisher on the same event. */
+const others = (story: Ranked): Story[] => story.also.filter((other, i, all) => other.source !== story.source && all.findIndex(item => item.source === other.source) === i)
+
 /** The story that leads the page, taken apart like an answer: each command beside what it means for you. */
 function leadStory(story: Ranked, report: ReportRecord, items: Behaviour[], dossier?: Dossier): string {
   const commands = huntable(items)
@@ -65,7 +68,7 @@ function leadStory(story: Ranked, report: ReportRecord, items: Behaviour[], doss
 <p class="from">${text(story.summary)} <span class="byline-in">${outside(story.url, escape(story.sourceName))}, ${longDate(story.published)}</span></p>
 <ol class="apart searches">${commands.slice(0, 3).map(b => `<li><a href="{root}behaviors/${b.id}/"><code>${escape(b.artifact.raw.length > 190 ? `${b.artifact.raw.slice(0, 186)} ...` : b.artifact.raw)}</code></a><p>${RULES[b.verdict.outcome]!}</p></li>`).join('')}</ol>
 <div class="actions"><a class="primary" href="${page}">Open this hunt</a>${copyButton(asComment(story.title, commands), commands.length === 1 ? 'Copy the command' : `Copy ${commands.length} commands`)}${outside(story.url, 'Read the report', 'ghost')}</div>
-${story.also.length ? `<p class="more-on">Also on this: ${story.also.slice(0, 5).map(other => outside(other.url, escape(other.sourceName))).join(', ')}</p>` : ''}
+${others(story).length ? `<p class="more-on">Also on this: ${others(story).slice(0, 5).map(other => outside(other.url, escape(other.sourceName))).join(', ')}</p>` : ''}
 </div></article>`
 }
 
@@ -76,7 +79,7 @@ function storyRow(story: Ranked, reports: Map<string, ReportRecord>, pages: Read
   // A small chance is no news.
   const chance = story.exploited.length ? 0 : Math.max(0, ...story.cves.map(cve => epss[cve] ?? 0))
   const title = `<strong>${text(story.title)}</strong>`
-  const also = story.also.filter((other, i, all) => other.source !== story.source && all.findIndex(item => item.source === other.source) === i)
+  const also = others(story)
   return `<li data-story="${story.added}" data-areas="${escape(story.areas.join('|'))}"><div>${report ? `<a href="{root}reports/${report}/">${title}</a>` : outside(story.url, title)}
 <p>${text(story.summary)}</p>
 <p class="tags">${story.reasons.map((reason, i) => `<span class="tag ${i ? '' : 'rare'}">${escape(reason)}</span>`).join('')}${story.commands ? `<span class="tag hunt">${story.commands} ${plural(story.commands, 'command')} to hunt</span>` : ''}${signs ? `<span class="tag">${signs} ${plural(signs, 'address or hash', 'addresses and hashes')}</span>` : ''}${chance >= .1 ? `<span class="tag">${Math.round(chance * 100)}% chance of exploitation in 30 days</span>` : ''}${(named.get(story.url) ?? []).filter(item => item.kind !== 'tool').slice(0, 2).map(item => `<a class="tag" href="{root}who/${nameSlug(item.name)}/">${escape(item.name)}</a>`).join('')}${story.areas.slice(0, 3).map(area => `<span class="tag">${area}</span>`).join('')}</p>
