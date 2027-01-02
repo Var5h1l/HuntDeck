@@ -214,6 +214,29 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 .areas { margin: 0 0 1.5rem } .areas [aria-pressed=true] { background: var(--ink); color: var(--ground) }
 .exploited .card { margin: 0; display: flex; flex-direction: column; gap: .75rem } .exploited h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em } .exploited p { margin: 0 } .exploited .tag { background: var(--routine) } .exploited .tag.rare { background: var(--silent) } .exploited .meta { margin-top: auto }
 
+/* The cards of a day. Each subject has its color and its sign. */
+:root { --k-flaw: #ffb8a6; --k-breach: #a9d3fa; --k-campaign: #cdbffc; --k-law: #ffd991; --k-research: #b2e4d6; --k-other: #dedae9 }
+:root[data-theme=dark] { --k-flaw: #7c2414; --k-breach: #0f4672; --k-campaign: #4c2f8f; --k-law: #624004; --k-research: #0d4f48; --k-other: #33303f }
+.k-flaw { --tone: var(--k-flaw) } .k-breach { --tone: var(--k-breach) } .k-campaign { --tone: var(--k-campaign) } .k-law { --tone: var(--k-law) } .k-research { --tone: var(--k-research) } .k-other { --tone: var(--k-other) }
+.board { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(15rem, auto) } .board.few { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)) }
+.tile { position: relative; display: flex; flex-direction: column; gap: .875rem; padding: 1.25rem; border-radius: var(--r); background: var(--tone); transition: rotate .2s, translate .2s, box-shadow .2s } .tile.big { grid-area: span 2 / span 2; padding: clamp(1.25rem, 2.4vw, 2.25rem) }
+.tile h3 { margin: 0; font-size: 1.3125rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.14; text-wrap: pretty } .tile.big h3 { font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance } .tile > p { margin: 0; font-size: 1.125rem; font-weight: 500 }
+.tile h3 a { text-decoration: none } .tile h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit } .tile h3 a:focus-visible { outline: 0 } .tile:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px }
+.tile:is(:hover, :focus-within) { rotate: -1.25deg; translate: 0 -.375rem; z-index: 1 } .tile:nth-child(even):is(:hover, :focus-within) { rotate: 1.25deg } .tile.big:is(:hover, :focus-within) { rotate: -.5deg }
+.suit { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .9375rem } .tile.big .suit { font-size: 1.125rem } .tile.big .suit .icon { width: 2.25rem; height: 2.25rem }
+.foot { margin-top: auto; display: grid; gap: .75rem } .by { font-size: .9375rem; font-weight: 600; margin: 0 }
+.has { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem } .has li { font-size: .8125rem; font-weight: 700; line-height: 1.5rem; padding: 0 .5625rem; border-radius: 99px; background: color-mix(in srgb, var(--ground) 45%, transparent) } .has .strong { background: var(--ink); color: var(--ground) } .big .has li, .block .has li { font-size: .9375rem; line-height: 1.75rem; padding: 0 .75rem }
+
+/* The week as blocks. They grow until each row is full. */
+.week-board { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem }
+.block { flex: 1 1 20rem; min-width: 0; display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.25rem, 2.2vw, 2rem); border-radius: var(--r); background: var(--sheet) } .block.first { flex: 2 1 32rem; background: var(--idle) } .block.silent { flex: 2 1 30rem; background: var(--silent) }
+.block h3 { margin: 0; font-size: 1.125rem } .block p { margin: 0 } .block .by, .block > .has { margin-top: auto } .block .has li { background: var(--routine) }
+.say { font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance } .about { font-size: 1.125rem; font-weight: 500; max-width: 40rem } .say a { text-decoration: none } .say a:hover { text-decoration: underline; text-decoration-thickness: 3px }
+.figure b { display: block; font-size: clamp(4.5rem, 8.5vw, 8rem); font-weight: 850; letter-spacing: -.06em; line-height: .8; margin-bottom: 1rem; font-variant-numeric: tabular-nums } .figure span { display: block; max-width: 18rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3 }
+.silent > div { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; justify-content: space-between } .silent .figure { flex: 1 1 13rem } .hands { flex: 2 1 14rem; max-width: 40rem } .hands rect { fill: none; stroke: var(--ink); stroke-width: 1.2 } .hands .on { fill: var(--ink) }
+.names ul, .used ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem } .names li { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere } .names small { font-size: .9375rem; font-weight: 600; letter-spacing: 0; color: var(--soft); white-space: nowrap }
+.used li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; font-weight: 700 } .used small { font-weight: 500; color: var(--soft) } .used svg { grid-column: 1 / -1; width: 100%; height: .5rem } .used rect { fill: var(--ink) }
+
 /* Hunts, addresses and techniques */
 .actions + :is(.card, .now, .commands, section) { margin-top: 1.5rem } .hunt-card > .more { margin-bottom: 1rem } .card.signs { margin-top: 2rem }
 .hunt-card { padding: clamp(1.25rem, 2.5vw, 2rem) } .hunt-card > p:first-of-type { font-size: 1.125rem; font-weight: 600 } .hunt-card .langs { margin: 1.25rem 0 1rem } .query + h3, .query + h4 { margin-top: 2rem } .query pre { max-height: 26rem; overflow-y: auto; margin-bottom: .875rem }
@@ -244,6 +267,8 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
   & .reach button:hover { background: var(--ink); color: var(--ground) } & .reach button:focus-visible { outline-color: var(--ink) }
   & :is(.card, .empty, .modes a[aria-current], .article blockquote, .notice) { background: var(--glass); border: 1px solid var(--shine); box-shadow: var(--lift) }
   & .modes a[aria-current] { border-radius: var(--r) }
+  & :is(.tile, .block) { border: 1px solid var(--shine); box-shadow: var(--lift) } & .tile { background: linear-gradient(150deg, var(--tone), color-mix(in srgb, var(--tone) 52%, rgb(255 255 255 / .5))) }
+  & .block { background: var(--glass) } & .block.first { background: linear-gradient(130deg, rgb(178 190 252 / .92), rgb(214 204 252 / .6)) } & .block.silent { background: linear-gradient(130deg, rgb(255 154 130 / .9), rgb(255 205 190 / .6)) }
   & a.card:hover { background: rgb(197 205 251 / .8) } & .card:is(.s-clean) { background: rgb(147 223 181 / .72) } & .card:is(.s-found) { background: rgb(255 154 130 / .72) }
   & :is(pre, .card pre, .result .command) { background: rgb(255 255 255 / .6); border: 1px solid var(--shine) }
   & .role { border: 1px solid var(--shine); box-shadow: var(--lift); background: rgb(255 255 255 / .58); color: var(--ink) } & .role:nth-child(1) { background: rgb(255 208 191 / .72) } & .role:nth-child(2) { background: rgb(190 200 252 / .86); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
@@ -256,7 +281,11 @@ ul.seen { list-style: none; padding: 0; margin: 0 } .seen li { display: grid; gr
 
 @media (max-width: 64rem) { .triage header, .triage.lead header { grid-template-columns: auto minmax(0, 1fr) } .triage header :is(ul, div) { grid-column: 1 / -1 } .deck { grid-template-columns: auto 1fr auto; gap: .5rem; padding: 0 .75rem } .hand { justify-self: center } .hand :is(summary, .pull) { width: 5.75rem } .brand { padding-right: .625rem; font-size: 0; gap: 0 } .find span, .find kbd { display: none } }
 @media (max-width: 52rem) { .columns, .evidence { grid-template-columns: minmax(0, 1fr) } .evidence aside { position: static } .roles { grid-template-columns: minmax(0, 1fr) } .role { min-height: 0; gap: 1.5rem } .role + .role { margin: -.75rem 0 0 !important } }
+@media (max-width: 64rem) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)) } .tile.big { grid-row: span 1 } }
 @media (max-width: 40rem) {
+  /* The cards of a day lie side by side, to swipe through. */
+  .board { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); margin-inline: calc(-1 * var(--pad)); padding: .5rem var(--pad) 3rem; margin-bottom: -2rem } .big .has li:nth-child(n + 4) { display: none } .tile { flex: 0 0 82%; scroll-snap-align: start; min-height: 17rem } .tile.big h3 { font-size: 1.75rem } .tile.big > p { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden } .tile:is(:hover, :focus-within) { rotate: none !important; translate: 0 }
+  .block, .block.first, .block.silent { flex-basis: 100% }
   /* The hand takes the whole lower edge. The logo and the tools move to the top of the page. */
   .deck { display: contents } .brand, .reach { position: absolute; top: .75rem; z-index: 5 } .brand { left: 1rem; font-size: 1.0625rem; gap: .5rem; padding-right: 1rem } .reach { right: 1rem }
   .hand { position: fixed; z-index: 6; inset: auto 0 0; width: 100%; padding: 0 1rem; pointer-events: none } .hand > * { flex: 1; pointer-events: auto; margin-left: -.25rem } .hand details { position: static } .hand :is(summary, .pull) { width: auto; font-size: .875rem; height: 5rem } .hand > :first-child { margin-left: 0 } .hand details > div { left: .75rem; right: .75rem; width: auto; translate: 0; bottom: 4.5rem } @keyframes pull { from { translate: 0 4rem; opacity: 0 } }

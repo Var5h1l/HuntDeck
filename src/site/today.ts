@@ -11,6 +11,7 @@ import type { Sighting } from '../pipeline/signs.ts'
 import type { Attack } from '../pipeline/knowledge.ts'
 import type { Page } from './html.ts'
 import { copyButton } from './result.ts'
+import { dayBoard, weekBoard, type WeekFacts } from './board.ts'
 import { offers, SUBJECT, type Book, type Item } from './story.ts'
 import { escape } from './text.ts'
 
@@ -159,7 +160,7 @@ const join = (items: string[]): string => (items.length < 2 ? items.join('') : `
 const label = ({ vendor, product }: Exploited): string => (product.toLowerCase().startsWith(vendor.toLowerCase()) ? product : `${vendor} ${product}`)
 
 /** A period in a few sentences. Each is counted from the data, so there is nothing to make up. */
-export function inShort({ from, to, stories, exploited }: Period, { named, sightings, attack, commandsOf, reports, url }: Pick<TodayData, 'named' | 'sightings' | 'attack' | 'commandsOf' | 'reports' | 'url'>, pageOf: (story: Ranked) => string | undefined, lead = stories.find(story => story.commands)): { html: string; text: string } {
+export function inShort({ from, to, stories, exploited }: Period, { named, sightings, attack, commandsOf, reports, url }: Pick<TodayData, 'named' | 'sightings' | 'attack' | 'commandsOf' | 'reports' | 'url'>, pageOf: (story: Ranked) => string | undefined, lead = stories.find(story => story.commands)): { html: string; text: string; facts: WeekFacts } {
   const lines: [title: string, parts: [text: string, href?: string][]][] = []
   if (lead) lines.push(['Hunt first', [[plainTypography(lead.title), pageOf(lead)], [`. ${lead.sourceName}${lead.commands ? `, ${lead.commands} ${plural(lead.commands, 'command')} to search for` : ''}.`]]])
   if (exploited.length) {
@@ -171,7 +172,8 @@ export function inShort({ from, to, stories, exploited }: Period, { named, sight
   const top = [...names.values()].sort((a, b) => b.n - a.n).slice(0, 4)
   if (top.length) lines.push(['In the reports', [...top.flatMap(({ name, n }, i): [string, string?][] => [[i ? (i === top.length - 1 ? ' and ' : ', ') : ''], [name, `who/${nameSlug(name)}/`], [n > 1 ? ` (${n} reports)` : '']]), ['.']]])
   const inside = new Set(stories.flatMap(item => [item, ...item.also]).map(story => story.url))
-  const silent = reports.filter(report => inside.has(report.url)).flatMap(commandsOf).filter(b => b.verdict.outcome === 'silent').length
+  const commands = reports.filter(report => inside.has(report.url)).flatMap(commandsOf)
+  const silent = commands.filter(b => b.verdict.outcome === 'silent').length
   if (silent) lines.push(['Nobody watches', [[`No public Sigma rule finds ${count(silent)} of the commands in these reports`], ['. '], [MORE, 'missed/'], ['.']]])
   const techniques = new Map<string, number>()
   for (const item of sightings) if (item.published >= from && item.published <= to) for (const id of item.techniques) if (attack.techniques[id]) techniques.set(id, (techniques.get(id) ?? 0) + 1)
@@ -180,6 +182,13 @@ export function inShort({ from, to, stories, exploited }: Period, { named, sight
   const days = `${longDate(from).replace(/, \d{4}$/, '')} to ${longDate(to)}`
   return {
     html: `<ul class="known brief-lines">${lines.map(([title, parts]) => `<li><strong>${title}.</strong> ${parts.map(([value, href]) => (href ? `<a href="${/^https?:/.test(href) ? escape(href) : `{root}${href}`}">${escape(value)}</a>` : escape(value))).join('')}</li>`).join('')}</ul>`,
+    facts: {
+      from, to, techniques: used.map(([id, reports]) => ({ id, name: attack.techniques[id]!.name, reports })),
+      ...(lead && { lead: { title: lead.title, summary: lead.summary, source: lead.sourceName, commands: lead.commands, href: pageOf(lead) } }),
+      flaws: { total: exploited.length, products: [...new Set(exploited.map(label))] },
+      names: top.map(({ name, n }) => ({ name, href: `who/${nameSlug(name)}/`, reports: n })),
+      commands: { total: commands.length, silent },
+    },
     text: `Threats, ${days}\n${lines.map(([title, parts]) => `- ${title}: ${parts.map(([value]) => value).join('').replace(`${MORE}.`, '').trim()}${title === 'Hunt first' && lead ? ` ${/^https?:/.test(pageOf(lead) ?? '') ? pageOf(lead) : `${url}/${pageOf(lead) ?? ''}`}` : ''}`).join('\n')}\nMore: ${url}/week/`,
   }
 }
@@ -216,7 +225,11 @@ export function todayPages(data: TodayData): Page[] {
   // The order above is by use, so a quiet day would leave no trace of itself.
   const inWeek = news.stories.filter(story => daysBetween(story.published, today) < WEEK)
   const day = inWeek.map(story => story.published).sort().at(-1)
-  const newest = all.flatMap(story => [story, ...story.also].find(item => item.published === day) ?? [])
+  const newest = all.flatMap(event => {
+    const story = [event, ...event.also].find(item => item.published === day)
+    const item = story && itemOf(story)
+    return story ? [{ story, event, ...(item && { item }) }] : []
+  })
   const line = (story: Story): string => {
     const item = itemOf(story)
     const has = item ? offers(item).map(offer => offer.text) : []
@@ -241,8 +254,8 @@ export function todayPages(data: TodayData): Page[] {
     path: '', title: 'HuntDeck', script: 'today.js', description: 'What to hunt today: new threat reports, exploited vulnerabilities and the commands to search for. Free, no account.',
     body: `${intro}
 ${lead ? leadStory(lead, itemOf(lead)!) : '<div class="empty"><p>No story of the last seven days has something to search for.</p><p>The stories are below, and the <a href="{root}hunts/">ready-made hunts</a> always work.</p></div>'}
-${newest.length ? `<section id="newest"><h2>Published ${day === today ? 'today' : longDate(day!).replace(/, \d{4}$/, '')}</h2><p>Everything from that day in UTC. Each line opens a page with the article, its queries and where to start. Articles about one event are one line.</p><ul class="links">${newest.slice(0, 12).map(line).join('')}</ul>${newest.length > 12 ? `<details class="more"><summary>${newest.length - 12} more</summary><ul class="links">${newest.slice(12).map(line).join('')}</ul></details>` : ''}</section>` : ''}
-<section><h2>The last seven days in short</h2>${short.html}<div class="actions">${copyButton(short.text, 'Copy for your team')}<span class="meta">Plain text for a chat or a stand-up.</span></div></section>
+${newest.length ? `<section id="newest"><h2>Published ${day === today ? 'today' : longDate(day!).replace(/, \d{4}$/, '')}</h2><p>Everything from that day in UTC. Each card opens a page with the article, its queries and where to start. Articles about one event are one card.</p>${dayBoard(newest, lead)}</section>` : ''}
+<section><h2>The last seven days in short</h2>${weekBoard(short.facts)}<div class="actions">${copyButton(short.text, 'Copy for your team')}<span class="meta">Plain text for a chat or a stand-up.</span></div></section>
 <section><h2>Also worth your time</h2>${areaChips(rest.slice(0, 9))}<ul class="rows stories" id="stories">${rest.slice(0, 9).map(row).join('')}</ul><p class="meta" id="none" hidden>Nothing about this in the stories above. The page for the week has more.</p></section>
 ${breaches.length ? `<section><h2>Who was hit</h2><p>Breaches and outages that a victim or a publisher reported. The full list is with <a href="{root}news/#breach">all news by subject</a>.</p><ul class="rows stories brief">${breaches.slice(0, 6).map(row).join('')}</ul></section>
 ` : ''}<section><h2>Attackers use these flaws right now</h2><p>CISA, the US cyber agency, adds a flaw to this list when it has proof that someone exploits it. ${listNote}</p>${since(14).length ? exploitedCards(since(14).slice(0, 9)) : news.catalog ? '<p>Nothing was added in the last 14 days.</p>' : ''}</section>
